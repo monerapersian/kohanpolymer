@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\Captcha;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class AccountSettingsController extends Controller
 {
@@ -16,6 +18,12 @@ class AccountSettingsController extends Controller
 
     public function updatePassword(Request $request)
     {
+        if (!Captcha::validate('password', $request->input('captcha'))) {
+            throw ValidationException::withMessages([
+                'captcha' => 'کد امنیتی واردشده صحیح نیست یا اعتبار آن به پایان رسیده است.',
+            ]);
+        }
+
         $request->validate([
             'current_password' => ['required', 'current_password'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],

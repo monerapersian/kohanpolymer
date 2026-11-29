@@ -880,7 +880,7 @@
                 © تمامی حقوق این وب‌سایت محفوظ است.
             </p>
 
-            <a href="{{ url('/') }}#home" class="footer-back-top">
+            <a href="#" class="footer-back-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">
                 <span>بازگشت به ابتدای صفحه</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 19V5m-7 7 7-7 7 7"/>

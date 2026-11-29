@@ -47,7 +47,7 @@
                     <div class="relative">
                         <p class="text-xs text-white/50">کل درخواست‌ها</p>
                         <p class="mt-1 text-2xl text-white kohan-bold tabular-nums">
-                            {{ number_format($totalInquiries) }}
+                            {{ \App\Support\NumberHelper::toPersian(number_format($totalInquiries)) }}
                         </p>
                     </div>
                 </div>
@@ -64,7 +64,7 @@
                     <div>
                         <p class="text-sm text-[#827875]">همه درخواست‌ها</p>
                         <p class="mt-3 text-3xl text-[#362727] kohan-bold">
-                            {{ number_format($totalInquiries) }}
+                            {{ \App\Support\NumberHelper::toPersian(number_format($totalInquiries)) }}
                         </p>
                     </div>
 
@@ -85,7 +85,7 @@
                             data-unread-stat="{{ $unreadInquiries }}"
                             class="mt-3 text-3xl text-amber-600 kohan-bold"
                         >
-                            {{ number_format($unreadInquiries) }}
+                            {{ \App\Support\NumberHelper::toPersian(number_format($unreadInquiries)) }}
                         </p>
                     </div>
 
@@ -173,7 +173,7 @@
 
                 {{-- Inquiries Table --}}
                 <div class="overflow-x-auto">
-                    <table class="w-full min-w-[760px] text-right text-sm">
+                    <table class="w-full min-w-[800px] text-right text-sm">
 
                         <thead class="bg-[#FAF8F7] text-xs text-[#827875]">
                             <tr>
@@ -183,7 +183,7 @@
                                 <th class="px-5 py-4 font-medium">شماره تماس</th>
                                 <th class="px-5 py-4 font-medium">تاریخ ثبت</th>
                                 <th class="px-5 py-4 text-center font-medium">وضعیت</th>
-                                <th class="px-5 py-4 text-center font-medium">جزئیات</th>
+                                <th class="px-5 py-4 text-center font-medium">عملیات</th>
                             </tr>
                         </thead>
 
@@ -229,7 +229,7 @@
                                     </td>
 
                                     <td class="whitespace-nowrap px-5 py-4 text-[#827875]">
-                                        {{ $inquiry->created_at->format('Y/m/d') }}
+                                        {{ \App\Support\NumberHelper::toPersian(\App\Support\DateHelper::toPersian($inquiry->created_at, 'Y/m/d')) }}
                                     </td>
 
                                     <td class="px-5 py-4 text-center">
@@ -258,17 +258,54 @@
                                         @endif
                                     </td>
 
-                                    <td class="px-5 py-4 text-center">
-                                        <button
-                                            type="button"
-                                            class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E8E1DE] bg-white px-3 py-2 text-xs text-[#674040] transition hover:border-[#d4c1bd] hover:bg-[#FAF8F7]"
-                                        >
-                                            مشاهده
-                                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
-                                                <circle cx="12" cy="12" r="3"/>
-                                            </svg>
-                                        </button>
+                                    {{-- Actions --}}
+                                    <td class="px-5 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+
+                                            {{-- View Button --}}
+                                            <button
+                                                type="button"
+                                                class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E8E1DE] bg-white px-3 py-2 text-xs text-[#674040] transition hover:border-[#d4c1bd] hover:bg-[#FAF8F7]"
+                                            >
+                                                مشاهده
+                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                                                    <circle cx="12" cy="12" r="3"/>
+                                                </svg>
+                                            </button>
+
+                                            {{-- Delete Form --}}
+                                            <form
+                                                action="{{ route('admin.inquiries.destroy', $inquiry) }}"
+                                                method="POST"
+                                                class="inquiry-delete-form"
+                                                onclick="event.stopPropagation()"
+                                                onkeydown="event.stopPropagation()"
+                                            >
+                                                @csrf
+                                                @method('DELETE')
+
+                                                @foreach (request()->only(['search', 'status', 'page']) as $key => $value)
+                                                    @if ($value !== null && $value !== '')
+                                                        <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+                                                    @endif
+                                                @endforeach
+
+                                                <button
+                                                    type="button"
+                                                    onclick="event.stopPropagation(); openInquiryDeleteModal(this)"
+                                                    data-name="{{ $inquiry->full_name }}"
+                                                    class="inline-flex cursor-pointer items-center justify-center rounded-lg border border-red-200 bg-white p-2 text-red-500 transition hover:border-red-300 hover:bg-red-50"
+                                                    title="حذف درخواست"
+                                                    aria-label="حذف درخواست"
+                                                >
+                                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/>
+                                                    </svg>
+                                                </button>
+                                            </form>
+
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach
@@ -344,6 +381,69 @@
         </div>
     </div>
 
+    {{-- Inquiry Delete Modal --}}
+    <div
+        id="inquiryDeleteModal"
+        class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 p-4"
+        onclick="closeInquiryDeleteModal()"
+    >
+        <div
+            class="w-full max-w-md overflow-hidden rounded-2xl border border-[#E8E1DE] bg-white shadow-2xl"
+            onclick="event.stopPropagation()"
+        >
+            <div class="border-b border-[#F0EAE7] px-6 py-5">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-red-500">
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-[#362727]">
+                            تأیید حذف درخواست
+                        </h3>
+                        <p class="mt-1 text-xs text-[#8D7772]">
+                            لطفاً قبل از حذف، اطلاعات را بررسی کنید.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 py-6">
+                <p class="text-sm leading-7 text-[#674040]">
+                    آیا از حذف درخواست
+                    <span
+                        id="inquiryDeleteName"
+                        class="font-bold text-[#362727]"
+                    ></span>
+                    مطمئن هستید؟
+                </p>
+
+                <p class="mt-2 text-xs text-red-500">
+                    پس از حذف، امکان بازیابی این درخواست وجود ندارد.
+                </p>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 border-t border-[#F0EAE7] bg-[#FAF8F7] px-6 py-4">
+                <button
+                    type="button"
+                    onclick="closeInquiryDeleteModal()"
+                    class="cursor-pointer rounded-lg border border-[#E8E1DE] bg-white px-5 py-2.5 text-sm text-[#674040] transition hover:bg-[#F4F0EE]"
+                >
+                    انصراف
+                </button>
+
+                <button
+                    type="button"
+                    onclick="confirmInquiryDelete()"
+                    class="cursor-pointer rounded-lg bg-red-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-red-600"
+                >
+                    بله، حذف شود
+                </button>
+            </div>
+        </div>
+    </div>
 @endsection
 
     @push('scripts')
@@ -610,6 +710,44 @@
             });
 
         })();
+    </script>
+
+    <script>
+        let inquiryDeleteForm = null;
+
+        function openInquiryDeleteModal(button) {
+            inquiryDeleteForm = button.closest('form');
+
+            const name = button.dataset.name;
+
+            document.getElementById('inquiryDeleteName').textContent = name;
+
+            const modal = document.getElementById('inquiryDeleteModal');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInquiryDeleteModal() {
+            const modal = document.getElementById('inquiryDeleteModal');
+
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+
+            inquiryDeleteForm = null;
+        }
+
+        function confirmInquiryDelete() {
+            if (inquiryDeleteForm) {
+                inquiryDeleteForm.submit();
+            }
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeInquiryDeleteModal();
+            }
+        });
     </script>
 
 @endpush

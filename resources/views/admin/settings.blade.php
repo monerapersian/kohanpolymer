@@ -138,6 +138,14 @@
                 >
             </div>
 
+            <!-- Numeric Captcha -->
+            <div class="border-t border-[#EEE8E5] pt-5">
+                <x-numeric-captcha
+                    purpose="password"
+                    label="کد امنیتی تصویر"
+                />
+            </div>
+
             <div class="flex justify-start border-t border-[#EEE8E5] pt-5">
                 <button
                     type="submit"

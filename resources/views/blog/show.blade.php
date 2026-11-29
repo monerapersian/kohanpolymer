@@ -761,7 +761,7 @@
                     @if($blogPost->published_at)
                         <div class="blog-article-meta-item">
                             <span>◷</span>
-                            {{ $blogPost->published_at->format('Y/m/d') }}
+                            {{ \App\Support\NumberHelper::toPersian(\App\Support\DateHelper::toPersian($blogPost->published_at)) }}
                         </div>
                     @endif
 

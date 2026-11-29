@@ -518,7 +518,7 @@
                             >
 
                             <span class="article-date">
-                                {{ $post->published_at ? $post->published_at->format('Y/m/d') : 'مقاله تخصصی' }}
+                                {{ $post->published_at ? \App\Support\NumberHelper::toPersian(\App\Support\DateHelper::toPersian($post->published_at)) : 'مقاله تخصصی' }}
                             </span>
                         </a>
 
@@ -529,7 +529,7 @@
                             </span>
 
                             <h3>
-                                <a href="#articles">{{ $post->title }}</a>
+                                <a href="{{ route('blog.show', $post) }}">{{ $post->title }}</a>
                             </h3>
 
                             <p>
@@ -678,7 +678,7 @@
                                     autocomplete="name"
                                 >
 
-                                @error('name')
+                                @error('fullName')
                                     <span class="contact-error">{{ $message }}</span>
                                 @enderror
                             </div>
@@ -714,7 +714,7 @@
                                     <span>*</span>
                                 </label>
 
-                                 <select
+                                <select
                                     id="contact-subject"
                                     name="subject"
                                     required
@@ -762,6 +762,14 @@
                                 @error('message')
                                     <span class="contact-error">{{ $message }}</span>
                                 @enderror
+                            </div>
+
+                            <!-- Numeric Captcha -->
+                            <div class="contact-field contact-field-full">
+                                <x-numeric-captcha
+                                    purpose="inquiry"
+                                    label="کد امنیتی تصویر"
+                                />
                             </div>
 
                         </div>

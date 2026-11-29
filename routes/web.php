@@ -27,6 +27,12 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\BlogPostController;
 use App\Http\Controllers\PublicBlogPostController;
 use App\Http\Controllers\InquiryController;
+use App\Http\Controllers\CaptchaController;
+
+// Shared Numeric Captcha
+Route::get('/captcha/{purpose}', [CaptchaController::class, 'image'])
+    ->whereIn('purpose', ['login', 'inquiry', 'password'])
+    ->name('captcha.image');
 
 // Public Website Routes
 Route::get('/', function () {
@@ -244,6 +250,9 @@ Route::middleware(['auth', 'permission'])->group(function () {
 
         Route::get('/admin/inquiries/{inquiry}', [InquiryController::class, 'show'])
             ->name('admin.inquiries.show');
+
+        Route::delete('/admin/inquiries/{inquiry}', [InquiryController::class, 'destroy'])
+            ->name('admin.inquiries.destroy');
     });
 
     // Customer Routes

@@ -43,19 +43,13 @@
             -webkit-text-fill-color: #fff;
         }
 
-        .login-field input:focus {  
+        .login-field input:focus {
             border-color: #222222 !important;
             outline: none !important;
             ring: 0 !important;
         }
 
-        .login-field input:focus {  
-            border-color: #222222 !important;
-            outline: none !important;
-            ring: 0 !important;
-        }
-
-        .login-field input {  
+        .login-field input {
             border-color: #222222 !important;
             outline: none !important;
             ring: 0 !important;
@@ -68,10 +62,8 @@
     <div class="login-grid pointer-events-none absolute inset-0"></div>
     <div class="login-glow pointer-events-none absolute inset-0"></div>
 
-
     <main class="relative z-10 w-full max-w-[440px]">
 
-        {{-- Brand --}}
         <header class="mb-8 flex flex-col items-center text-center">
             <a href="{{ url('/') }}" class="group mb-5 flex h-[76px] w-[76px] items-center justify-center rounded-[22px] border border-white/10 bg-white p-3 shadow-2xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-[#a64c55]/50">
                 <img
@@ -92,7 +84,6 @@
             </div>
         </header>
 
-        {{-- Login card --}}
         <section class="overflow-hidden rounded-[24px] border border-white/[0.09] bg-[#272727]/95 shadow-2xl shadow-black/30">
 
             <div class="h-[3px] w-full bg-gradient-to-l from-[#681b21] via-[#a64c55] to-transparent"></div>
@@ -132,7 +123,6 @@
                 <form method="POST" action="{{ route('login') }}" class="space-y-5">
                     @csrf
 
-                    {{-- Email field --}}
                     <div>
                         <label for="email" class="mb-2.5 block text-xs font-semibold text-white/70">
                             آدرس ایمیل
@@ -158,7 +148,6 @@
                         </div>
                     </div>
 
-                    {{-- Password field --}}
                     <div>
                         <div class="mb-2.5 flex items-center justify-between gap-3">
                             <label for="password" class="text-xs font-semibold text-white/70">
@@ -211,6 +200,11 @@
                         </div>
                     </div>
 
+                    {{-- Numeric captcha --}}
+                    <div class="rounded-xl border border-white/[0.08] bg-[#222222]/60 p-4">
+                        <x-numeric-captcha purpose="login" label="کد امنیتی تصویر" />
+                    </div>
+
                     <label for="remember_me" class="flex w-fit cursor-pointer items-center gap-2.5 py-1">
                         <input
                             id="remember_me"
@@ -221,7 +215,6 @@
                         <span class="text-xs text-white/45">مرا به خاطر بسپار</span>
                     </label>
 
-                    {{-- Submit --}}
                     <button
                         type="submit"
                         class="group relative flex h-[54px] w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-[#681b21] px-5 text-sm font-bold text-white transition duration-200 hover:bg-[#7b252d] focus:outline-none focus:ring-4 focus:ring-[#a64c55]/25"

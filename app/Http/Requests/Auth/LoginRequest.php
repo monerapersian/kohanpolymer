@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Auth;
 
 use App\Services\ActivityLogger;
+use App\Support\Captcha;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -34,6 +35,7 @@ class LoginRequest extends FormRequest
         return [
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
+            'captcha' => ['required', 'string'],
         ];
     }
 
@@ -45,6 +47,12 @@ class LoginRequest extends FormRequest
     public function authenticate(): void
     {
         $this->ensureIsNotRateLimited();
+
+        if (!Captcha::validate('login', $this->input('captcha'))) {
+            throw ValidationException::withMessages([
+                'captcha' => 'کد امنیتی واردشده صحیح نیست یا اعتبار آن به پایان رسیده است.',
+            ]);
+        }
 
         if (!Auth::attempt(
             $this->only('email', 'password'),

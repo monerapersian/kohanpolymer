@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Inquiry;
 use App\Services\ActivityLogger;
+use App\Support\Captcha;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -51,6 +52,15 @@ class InquiryController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Captcha::validate('inquiry', $request->input('captcha'))) {
+            return redirect()
+                ->back()
+                ->withErrors([
+                    'captcha' => 'کد امنیتی واردشده صحیح نیست یا اعتبار آن به پایان رسیده است.',
+                ])
+                ->withInput();
+        }
+
         $validated = $request->validate([
             'fullName' => ['required', 'string', 'max:150'],
             'phone' => ['required', 'string', 'max:30'],
@@ -115,5 +125,34 @@ class InquiryController extends Controller
             'is_read' => $inquiry->is_read,
             'created_at' => $inquiry->created_at,
         ]);
+    }
+
+    /**
+     * Delete an inquiry from the admin panel.
+     */
+    public function destroy(Request $request, Inquiry $inquiry)
+    {
+        $inquiryId = $inquiry->id;
+
+        app(ActivityLogger::class)->log(
+            action: 'inquiry_deleted',
+            description: 'یک درخواست همکاری از پنل مدیریت حذف شد.',
+            subject: $inquiry,
+            properties: [
+                'inquiry_id' => $inquiryId,
+                'full_name' => $inquiry->full_name,
+                'phone' => $inquiry->phone,
+                'subject' => $inquiry->subject,
+                'is_read' => $inquiry->is_read,
+            ]
+        );
+
+        $inquiry->delete();
+
+        $query = $request->only(['search', 'status', 'page']);
+
+        return redirect()
+            ->route('admin.inquiries.index', $query)
+            ->with('success', 'درخواست موردنظر با موفقیت حذف شد.');
     }
 }
