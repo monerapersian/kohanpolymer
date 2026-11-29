@@ -64,6 +64,12 @@ class InvoiceController extends Controller
             'payment_type' => ['nullable', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:10000'],
             'is_formal' => ['nullable', 'in:0'],
+            'discount_amount' => [
+                'nullable',
+                'integer',
+                'min:0',
+                'max:9999999999999999',
+            ],
 
             'items' => ['required', 'array', 'min:1'],
             'items.*.description' => ['required', 'string', 'max:500'],
@@ -78,9 +84,35 @@ class InvoiceController extends Controller
             'notes.*.description' => ['required', 'string', 'max:5000'],
         ]);
 
+        $discountAmount = (int) ($validated['discount_amount'] ?? 0);
+
+        $grossTotal = 0;
+
+        foreach ($validated['items'] as $item) {
+            $quantity = (float) $item['quantity'];
+            $unitPrice = (float) $item['unit_price'];
+            $vatPercent = (float) $item['vat_percent'];
+
+            $totalAmount = round($quantity * $unitPrice, 2);
+            $vatAmount = round($totalAmount * $vatPercent / 100, 2);
+
+            $grossTotal += $totalAmount + $vatAmount;
+        }
+
+        if ($discountAmount > $grossTotal) {
+            throw ValidationException::withMessages([
+                'discount_amount' => 'مبلغ تخفیف نمی‌تواند از مبلغ نهایی سند بیشتر باشد.',
+            ]);
+        }
+
         $type = $validated['type'];
 
-        $invoice = DB::transaction(function () use ($validated, $type, $numberService) {
+        $invoice = DB::transaction(function () use (
+            $validated,
+            $type,
+            $numberService,
+            $discountAmount
+        ) {
             $invoice = Invoice::create([
                 'customer_id' => $validated['customer_id'],
                 'document_number' => $numberService->generate($type),
@@ -91,6 +123,7 @@ class InvoiceController extends Controller
                     : null,
                 'payment_type' => $validated['payment_type'] ?? null,
                 'description' => $validated['description'] ?? null,
+                'discount_amount' => $discountAmount,
                 'status' => 'valid',
                 'is_formal' => !isset($validated['is_formal']),
                 'qr_token' => Str::random(64),
@@ -140,6 +173,7 @@ class InvoiceController extends Controller
                     'is_formal' => (bool) $invoice->is_formal,
                     'status' => $invoice->status,
                     'items_count' => count($validated['items']),
+                    'discount_amount' => $invoice->discount_amount,
                 ]
             );
 
@@ -320,6 +354,7 @@ class InvoiceController extends Controller
                 'is_formal' => $source->is_formal,
                 'qr_token' => Str::random(64),
                 'description' => $source->description,
+                'discount_amount' => $source->discount_amount,
             ]);
 
             foreach ($source->items as $item) {
@@ -360,6 +395,7 @@ class InvoiceController extends Controller
                     'new_document_number' => $newInvoice->document_number,
                     'customer_id' => $source->customer_id,
                     'is_formal' => (bool) $newInvoice->is_formal,
+                    'discount_amount' => $newInvoice->discount_amount,
                 ]
             );
 

@@ -271,8 +271,34 @@
                     <span id="vat-display">۰ ریال</span>
                 </div>
 
-                <div class="mt-2 flex justify-between gap-4 border-t border-[#E8E1DE] pt-4 text-[#362727] kohan-bold">
-                    <span>مبلغ نهایی</span>
+                <div class="mt-3 border-t border-[#E8E1DE] pt-3">
+                    <label for="discount_amount" class="mb-2 block text-sm text-[#674040]">
+                        تخفیف (ریال)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="discount_amount"
+                        id="discount_amount"
+                        min="0"
+                        max="9999999999999999"
+                        step="1"
+                        value="{{ old('discount_amount', 0) }}"
+                        placeholder="مبلغ تخفیف به ریال"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                    >
+
+                    <p class="mt-1 text-xs text-[#A99D98]">
+                        در صورت نداشتن تخفیف، مقدار صفر را وارد کنید.
+                    </p>
+
+                    <p id="discount-error" class="mt-2 hidden text-xs text-rose-600">
+                        مبلغ تخفیف نمی‌تواند از مبلغ نهایی سند بیشتر باشد.
+                    </p>
+                </div>
+
+                <div class="mt-3 flex justify-between gap-4 border-t border-[#E8E1DE] pt-4 text-[#362727] kohan-bold">
+                    <span>مبلغ نهایی پس از تخفیف</span>
                     <span id="grand-total-display" class="text-lg text-[#542b2e]">
                         ۰ ریال
                     </span>
@@ -349,6 +375,7 @@
 
         const itemsContainer = document.getElementById('items-container');
         const notesContainer = document.getElementById('notes-container');
+        const discountInput = document.getElementById('discount_amount');
 
         const oldItems = @json(old('items', []));
         const oldNotes = @json(old('notes', []));
@@ -612,10 +639,20 @@
                 row.querySelector('.item-total').textContent = formatRial(lineTotal);
             });
 
+            const grossTotal = subtotal + totalVat;
+            const discount = Math.max(0, Number(discountInput.value) || 0);
+            const finalTotal = Math.max(0, grossTotal - discount);
+
+            const discountError = document.getElementById('discount-error');
+
+            discountError.classList.toggle('hidden', discount <= grossTotal);
+
             document.getElementById('subtotal-display').textContent = formatRial(subtotal);
             document.getElementById('vat-display').textContent = formatRial(totalVat);
-            document.getElementById('grand-total-display').textContent = formatRial(subtotal + totalVat);
+            document.getElementById('grand-total-display').textContent = formatRial(finalTotal);
         }
+
+        discountInput.addEventListener('input', calculateTotals);
 
         document.getElementById('add-item').addEventListener('click', () => createItemRow());
 

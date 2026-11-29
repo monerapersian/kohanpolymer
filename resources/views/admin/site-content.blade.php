@@ -1075,7 +1075,7 @@
                                         </td>
 
                                         <td class="px-4 py-4 text-[#8E7D78]">
-                                            {{ $blogPost->published_at?->format('Y/m/d') ?? '—' }}
+                                            {{ $blogPost->published_at ? \App\Support\NumberHelper::toPersian(\App\Support\DateHelper::toPersian($blogPost->published_at, 'Y/m/d')) : '—' }}
                                         </td>
 
                                         <td class="px-4 py-4">

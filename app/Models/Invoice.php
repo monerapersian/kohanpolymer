@@ -21,6 +21,7 @@ class Invoice extends Model
         'is_formal',
         'qr_token',
         'description',
+        'discount_amount',
     ];
 
     protected function casts(): array
@@ -29,6 +30,7 @@ class Invoice extends Model
             'issue_date' => 'date',
             'valid_until' => 'date',
             'is_formal' => 'boolean',
+            'discount_amount' => 'integer',
         ];
     }
 

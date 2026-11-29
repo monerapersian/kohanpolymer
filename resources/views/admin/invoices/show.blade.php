@@ -980,6 +980,47 @@
         </div>
     </section>
 
+    {{-- Document Discount --}}
+    @if((int) $invoice->discount_amount > 0)
+        @php
+            $discountAmount = (int) $invoice->discount_amount;
+            $payableTotal = max(0, $grandTotal - $discountAmount);
+        @endphp
+
+        <section class="overflow-hidden rounded-2xl border border-[#E8E1DE] bg-white shadow-sm">
+
+            <div class="border-b border-[#EEE8E5] p-5 sm:p-6">
+                <h2 class="text-lg text-[#362727] kohan-bold">
+                    تخفیف سند
+                </h2>
+            </div>
+
+            <div class="space-y-4 p-5 sm:p-6">
+
+                <div class="flex items-center justify-between gap-4">
+                    <span class="text-sm text-[#8D6666]">
+                        مبلغ تخفیف
+                    </span>
+
+                    <span class="whitespace-nowrap text-sm text-[#674040] kohan-bold">
+                        {{ $formatNumber($discountAmount) }} ریال
+                    </span>
+                </div>
+
+                <div class="flex items-center justify-between gap-4 border-t border-[#EEE8E5] pt-4">
+                    <span class="text-base text-[#362727] kohan-bold">
+                        مبلغ نهایی پس از تخفیف
+                    </span>
+
+                    <span class="whitespace-nowrap text-lg text-[#674040] kohan-bold">
+                        {{ $formatNumber($payableTotal) }} ریال
+                    </span>
+                </div>
+
+            </div>
+        </section>
+    @endif
+
     {{-- Additional Notes --}}
     @if($invoice->notes->isNotEmpty())
         <section class="rounded-2xl border border-[#E8E1DE] bg-white p-5 shadow-sm sm:p-6">
@@ -1089,7 +1130,7 @@
 
                     <div class="mt-3 flex flex-wrap items-baseline gap-2">
                         <span class="text-2xl text-[#362727] kohan-bold">
-                            {{ $formatNumber($grandTotal) }}
+                            {{ $formatNumber(max(0, $grandTotal - (int) $invoice->discount_amount)) }}
                         </span>
 
                         <span class="text-sm text-[#827875]">
@@ -1687,6 +1728,19 @@
         </section>
     @endif
 
+
+    @php
+        $finalInvoiceTotal = max(
+            0,
+            (float) $grandTotal - (float) $invoice->discount_amount
+        );
+
+        $paymentBalance = $finalInvoiceTotal - (float) $paidAmount;
+
+        $remainingAmount = max(0, $paymentBalance);
+
+        $creditAmount = max(0, -$paymentBalance);
+    @endphp
     {{-- Invoice Payments --}}
     @if($invoice->type === 'invoice')
         <section class="overflow-hidden rounded-2xl border border-[#E8E1DE] bg-white shadow-sm">
@@ -1713,7 +1767,7 @@
                 <div class="rounded-xl border border-[#EEE8E5] bg-[#FAF8F7] p-4">
                     <p class="text-xs text-[#827875]">مبلغ کل فاکتور</p>
                     <p class="mt-2 text-base text-[#362727] kohan-bold">
-                        {{ $formatNumber($grandTotal) }}
+                        {{ $formatNumber($finalInvoiceTotal) }}
                         <span class="text-xs">ریال</span>
                     </p>
                 </div>
@@ -2207,21 +2261,21 @@
 
         <div class="print-main-title">
             <h1 class="print-document-heading kohan-bold">{{ $documentType }}</h1>
-            @if($invoice->is_formal)
+            <!-- @if($invoice->is_formal)
                 <div class="print-document-number kohan-bold">
                     شماره {{ $invoice->type === 'invoice' ? 'فاکتور' : 'پیش‌فاکتور' }}:
                     <span dir="ltr">{{ $formatDigits($invoice->document_number) }}</span>
                 </div>
-            @endif
+            @endif -->
         </div>
 
         <div class="print-document-meta">
-            <div class="print-meta-row kohan-bold">
+            <!-- <div class="print-meta-row kohan-bold">
                 <strong>تاریخ صدور:</strong>
                 <span class="print-meta-value">
                     {{ $invoice->issue_date ? $formatDate($invoice->issue_date) : '—' }}
                 </span>
-            </div>
+            </div> -->
 
             @if($invoice->type === 'proforma')
                 <div class="print-meta-row kohan-bold">
@@ -2243,10 +2297,10 @@
                 </div>
             @endif
 
-            <div class="print-meta-row kohan-bold">
+            <!-- <div class="print-meta-row kohan-bold">
                 <strong>نوع پرداخت:</strong>
                 <span class="print-meta-value">{{ $invoice->payment_type ?: '—' }}</span>
-            </div>
+            </div> -->
         </div>
     </section>
 
@@ -2314,8 +2368,8 @@
                 @endif
 
                 <div class="print-info-row">
-                    <span class="print-info-label">وضعیت:</span>
-                    <span class="print-info-value">{{ $statusText }}</span>
+                    <span class="print-info-label">نوع پرداخت:</span>
+                    <span class="print-info-value">{{ $invoice->payment_type ?: '—' }}</span>
                 </div>
             </div>
         </div>
@@ -2426,9 +2480,25 @@
                     <strong>{{ $formatNumber($totalVatAmount) }} ریال</strong>
                 </div>
 
-                <div class="print-total-row print-grand-total">
+                <div class="print-total-row">
                     <span>مبلغ کل</span>
                     <strong>{{ $formatNumber($grandTotal) }} ریال</strong>
+                </div>
+
+                @if((int) $invoice->discount_amount > 0)
+                    <div class="print-total-row">
+                        <span>تخفیف</span>
+                        <strong>
+                            {{ $formatNumber($invoice->discount_amount) }} ریال
+                        </strong>
+                    </div>
+                @endif
+
+                <div class="print-total-row print-grand-total">
+                    <span>مبلغ نهایی پس از تخفیف</span>
+                    <strong>
+                        {{ $formatNumber(max(0, $grandTotal - (int) $invoice->discount_amount)) }} ریال
+                    </strong>
                 </div>
             </div>
         </div>
@@ -2507,6 +2577,7 @@
         کیفیت امروز، اعتماد فردا
     </div> -->
 </div>
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const form = document.getElementById('invoice-profit-form');
@@ -2525,7 +2596,7 @@
 
         const previewValue = document.getElementById('profit-preview-value');
 
-        const invoiceTotal = Number(@json((float) $grandTotal));
+        const invoiceTotal = Number(@json((float) max(0, $grandTotal - (int) $invoice->discount_amount)));
 
         const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
         const arabicDigits = '٠١٢٣٤٥٦٧٨٩';

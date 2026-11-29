@@ -93,7 +93,12 @@ class CustomerController extends Controller
         $totalDebt = 0;
 
         foreach ($financialInvoices as $invoice) {
-            $invoiceTotal = (float) $invoice->items->sum('grand_total');
+            $invoiceTotal = max(
+                0,
+                (float) $invoice->items->sum('grand_total')
+                - (float) $invoice->discount_amount
+            );
+
             $invoicePaid = (float) $invoice->payments->sum('amount');
 
             $totalPurchases += $invoiceTotal;
@@ -195,6 +200,8 @@ class CustomerController extends Controller
                         WHERE invoice_items.invoice_id = invoices.id
                     ), 0)
                     -
+                    COALESCE(invoices.discount_amount, 0)
+                    -
                     COALESCE((
                         SELECT SUM(invoice_payments.amount)
                         FROM invoice_payments
@@ -277,7 +284,12 @@ class CustomerController extends Controller
             ->get();
 
         foreach ($documents as $document) {
-            $document->report_total = (float) $document->items->sum('grand_total');
+            $document->report_total = max(
+                0,
+                (float) $document->items->sum('grand_total')
+                - (float) $document->discount_amount
+            );
+
             $document->report_paid = (float) $document->payments->sum('amount');
 
             if ($document->type === 'proforma') {

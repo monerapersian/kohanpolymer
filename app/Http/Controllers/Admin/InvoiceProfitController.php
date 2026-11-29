@@ -21,9 +21,13 @@ class InvoiceProfitController extends Controller
 
         $totalAmount = (float) $invoice->items()->sum('grand_total');
 
-        if ($totalAmount <= 0) {
+        $discountAmount = (float) ($invoice->discount_amount ?? 0);
+
+        $finalAmount = max(0, $totalAmount - $discountAmount);
+
+        if ($finalAmount <= 0) {
             throw ValidationException::withMessages([
-                'profit' => 'مبلغ فاکتور معتبر نیست و امکان ثبت سود وجود ندارد.',
+                'profit' => 'مبلغ فاکتور پس از کسر تخفیف معتبر نیست و امکان ثبت سود وجود ندارد.',
             ]);
         }
 
@@ -44,7 +48,7 @@ class InvoiceProfitController extends Controller
                 'required_if:profit_input_type,amount',
                 'numeric',
                 'min:0',
-                'max:' . $totalAmount,
+                'max:' . $finalAmount,
             ],
         ], [
             'profit_input_type.required' => 'روش تعیین سود را انتخاب کنید.',
@@ -56,7 +60,7 @@ class InvoiceProfitController extends Controller
             'profit_amount.required_if' => 'مبلغ سود را وارد کنید.',
             'profit_amount.numeric' => 'مبلغ سود باید عددی باشد.',
             'profit_amount.min' => 'مبلغ سود نمی‌تواند منفی باشد.',
-            'profit_amount.max' => 'مبلغ سود نمی‌تواند بیشتر از مبلغ فاکتور باشد.',
+            'profit_amount.max' => 'مبلغ سود نمی‌تواند بیشتر از مبلغ نهایی فاکتور پس از تخفیف باشد.',
         ]);
 
         $percentage = $validated['profit_input_type'] === 'percentage'
@@ -64,7 +68,7 @@ class InvoiceProfitController extends Controller
             : null;
 
         $profitAmount = $validated['profit_input_type'] === 'percentage'
-            ? round($totalAmount * $percentage / 100, 2)
+            ? round($finalAmount * $percentage / 100, 2)
             : round((float) $validated['profit_amount'], 2);
 
         DB::transaction(function () use (

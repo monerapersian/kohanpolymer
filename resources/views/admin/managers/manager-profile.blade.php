@@ -331,11 +331,11 @@
             </div>
 
             <p class="permission-count mt-4 text-2xl text-[#362727] kohan-bold">
-                {{ $activePermissions }}
+                {{ \App\Support\NumberHelper::toPersian($activePermissions) }}
             </p>
 
             <p class="mt-1 text-xs text-[#9A8E89]">
-                از {{ count($permissions) }} دسترسی موجود
+                از {{ \App\Support\NumberHelper::toPersian($activePermissions) }} دسترسی موجود
             </p>
         </div>
 
@@ -400,7 +400,7 @@
                 </div>
 
                 <span class="rounded-lg bg-[#F3E9E9] px-3 py-1.5 text-xs text-[#674040] kohan-bold">
-                    {{ $activePermissions }} از {{ count($permissions) }}
+                    {{ \App\Support\NumberHelper::toPersian($activePermissions) }} از {{ \App\Support\NumberHelper::toPersian(count($permissions)) }}
                 </span>
             </div>
 

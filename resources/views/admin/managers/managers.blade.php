@@ -85,7 +85,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-xs text-[#827875]">تعداد کل مدیران</p>
-                    <p class="kohan-bold mt-3 text-3xl text-[#362727]">{{ $totalManagers }}</p>
+                    <p class="kohan-bold mt-3 text-3xl text-[#362727]">{{ \App\Support\NumberHelper::toPersian($totalManagers) }}</p>
                     <p class="mt-2 text-[11px] text-[#9A8E89]">مدیر ثبت‌شده در سیستم</p>
                 </div>
                 <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F3E9E9] text-[#674040]">
@@ -102,7 +102,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-xs text-[#827875]">مدیران فعال</p>
-                    <p class="kohan-bold mt-3 text-3xl text-[#362727]">{{ $activeManagers }}</p>
+                    <p class="kohan-bold mt-3 text-3xl text-[#362727]">{{ \App\Support\NumberHelper::toPersian($activeManagers) }}</p>
                     <p class="mt-2 text-[11px] text-[#9A8E89]">دارای حداقل یک دسترسی</p>
                 </div>
                 <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF3EC] text-[#477B55]">
@@ -117,7 +117,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-xs text-[#827875]">بخش‌های قابل دسترسی</p>
-                    <p class="kohan-bold mt-3 text-3xl text-[#362727]">{{ $totalPermissions }}</p>
+                    <p class="kohan-bold mt-3 text-3xl text-[#362727]">{{ \App\Support\NumberHelper::toPersian($totalPermissions) }}</p>
                     <p class="mt-2 text-[11px] text-[#9A8E89]">سطوح دسترسی تعریف‌شده</p>
                 </div>
                 <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F5F0E9] text-[#8D6666]">
@@ -199,7 +199,7 @@
 
                         <div class="my-5 flex items-center justify-between border-y border-[#F0EBE8] py-3">
                             <span class="text-[11px] text-[#827875]">دسترسی‌های اختصاص‌یافته</span>
-                            <span class="kohan-bold text-sm text-[#674040]">{{ count($manager['permissions']) }} از {{ $totalPermissions }}</span>
+                            <span class="kohan-bold text-sm text-[#674040]">{{ \App\Support\NumberHelper::toPersian(count($manager['permissions'])) }} از {{ \App\Support\NumberHelper::toPersian($totalPermissions) }}</span>
                         </div>
 
                         <div class="flex min-h-[66px] flex-wrap content-start gap-2">
