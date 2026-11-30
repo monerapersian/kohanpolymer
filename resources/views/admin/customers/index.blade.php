@@ -306,7 +306,7 @@
 
                 {{-- Pagination --}}
                 <div class="border-t border-[#EEE8E5] px-5 py-4">
-                    {{ $customers->links() }}
+                    {{ $customers->links('vendor.pagination.kohan') }}
                 </div>
 
             @endif
