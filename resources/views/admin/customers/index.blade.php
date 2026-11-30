@@ -54,7 +54,7 @@
 
                 <div class="mt-3 flex items-end justify-between">
                     <span class="text-3xl text-[#362727] kohan-bold">
-                        {{ number_format($totalCustomers) }}
+                        {{ \App\Support\NumberHelper::toPersian(number_format($totalCustomers)) }}
                     </span>
 
                     <span class="rounded-xl bg-[#F3E9E9] p-3 text-[#674040]">
@@ -71,7 +71,7 @@
 
                 <div class="mt-3 flex items-end justify-between">
                     <span class="text-3xl text-[#362727] kohan-bold">
-                        {{ number_format($personCount) }}
+                        {{ \App\Support\NumberHelper::toPersian(number_format($personCount)) }}
                     </span>
 
                     <span class="rounded-xl bg-emerald-50 p-3 text-emerald-700">
@@ -88,7 +88,7 @@
 
                 <div class="mt-3 flex items-end justify-between">
                     <span class="text-3xl text-[#362727] kohan-bold">
-                        {{ number_format($companyCount) }}
+                        {{ \App\Support\NumberHelper::toPersian(number_format($companyCount)) }}
                     </span>
 
                     <span class="rounded-xl bg-rose-50 p-3 text-rose-700">
