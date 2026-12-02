@@ -48,10 +48,12 @@
         \App\Support\NumberHelper::format($value, 0, true);
 
     $formatTaxRate = static fn ($value) =>
-        \App\Support\NumberHelper::format($value, 1, true);
+        \App\Support\NumberHelper::format($value, 0, true);
 
     $formatMeasurement = static fn ($value) =>
-        \App\Support\NumberHelper::format($value, 2, true);
+        \App\Support\NumberHelper::toPersian(
+            rtrim(rtrim(number_format((float) $value, 2, '.', ''), '0'), '.')
+        );
 
     $formatDigits = static fn ($value) =>
         \App\Support\NumberHelper::toPersian($value);
