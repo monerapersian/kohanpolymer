@@ -902,7 +902,7 @@
                             </td>
 
                             <td class="px-4 py-4">
-                                {{ $formatNumber($item->quantity) }}
+                                {{ \App\Support\NumberHelper::toPersian(rtrim(rtrim(number_format((float) $item->quantity, 3, '.', ''), '0'), '.')) }}
                             </td>
 
                             <td class="px-4 py-4">
@@ -2401,7 +2401,7 @@
                     <th>مالیات (%)</th>
                     <th>مالیات (ریال)</th>
                     <th>مبلغ نهایی (ریال)</th>
-                    <th>جزئیات</th>
+                    <th>توضیحات</th>
                 </tr>
             </thead>
 
@@ -2430,14 +2430,14 @@
                             @endif
                         </td>
 
-                        <td>{{ $formatNumber($item->quantity) }}</td>
+                        <td>{{ \App\Support\NumberHelper::toPersian(rtrim(rtrim(number_format((float) $item->quantity, 3, '.', ''), '0'), '.')) }}</td>
                         <td>{{ $item->unit ?: '—' }}</td>
                         <td>{{ $formatNumber($item->unit_price) }}</td>
                         <td>{{ $formatNumber($item->total_amount) }}</td>
                         <td>{{ $formatTaxRate($item->vat_percent) }}٪</td>
                         <td>{{ $formatNumber($item->vat_amount) }}</td>
                         <td>{{ $formatNumber($item->grand_total) }}</td>
-                        <td>ریال</td>
+                        <td></td>
                     </tr>
                 @empty
                     <tr>
@@ -2504,37 +2504,8 @@
         </div>
     </section>
 
-    <!-- <footer class="print-footer print-page-break kohan-bold">
-        <div class="print-footer-brand">
-            <div>کهن پلیمر البرز</div>
-            <div class="print-subtitle">تامین کننده مواد اولیه و محصولات پلیمری</div>
-        </div>
-
-        <div class="print-verification-badge">
-            <span class="print-shield">✓</span>
-            <div>
-                <strong>
-                    @if($isVoided)
-                        این سند باطل شده است
-                    @elseif($isExpired)
-                        اعتبار این سند به پایان رسیده است
-                    @else
-                        وضعیت سند: معتبر
-                    @endif
-                </strong>
-            </div>
-        </div>
-
-        <div class="print-footer-qr kohan-bold">
-            @if(!empty($qrCodeDataUri))
-                <img src="{{ $qrCodeDataUri }}" alt="QR بررسی اصالت">
-            @endif
-
-            <strong>اسکن برای بررسی اصالت</strong>
-        </div>
-    </footer> -->
     @if($invoice->is_formal)
-        <footer class="print-footer print-page-break kohan-bold">
+        <!-- <footer class="print-footer print-page-break kohan-bold">
             <div class="print-footer-brand">
                 <div>کهن پلیمر البرز</div>
                 <div class="print-subtitle">تامین کننده مواد اولیه و محصولات پلیمری</div>
@@ -2562,20 +2533,15 @@
 
                 <strong>اسکن برای بررسی اصالت</strong>
             </div>
-        </footer>
+        </footer> -->
 
         <div class="print-bottom-bar kohan-bold">
             کهن پلیمر البرز
             &nbsp; | &nbsp;
-            کیفیت امروز، اعتماد فردا
+            تامین کننده مواد اولیه و محصولات پلیمری
         </div>
     @endif
 
-    <!-- <div class="print-bottom-bar kohan-bold">
-        کهن پلیمر البرز
-        &nbsp; | &nbsp;
-        کیفیت امروز، اعتماد فردا
-    </div> -->
 </div>
 
 <script>

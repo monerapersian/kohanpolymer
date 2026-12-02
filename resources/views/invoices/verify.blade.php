@@ -931,21 +931,21 @@
                     {{ $documentType }}
                 </h1>
 
-                <div class="print-document-number">
+                <!-- <div class="print-document-number">
                     شماره {{ $documentType }}:
                     <span class="text-white/90" style="direction: ltr; unicode-bidi: isolate; display: inline-block;">
                         {{ $formatDigits($invoice->document_number) }}
                     </span>
-                </div>
+                </div> -->
             </div>
 
             <div class="print-document-meta">
-                <div class="print-meta-row">
+                <!-- <div class="print-meta-row">
                     <strong>تاریخ صدور:</strong>
                     <span class="print-meta-value">
                         {{ $formatDate($invoice->issue_date) }}
                     </span>
-                </div>
+                </div> -->
 
                 @if($invoice->type === 'proforma')
                     <div class="print-meta-row">
@@ -965,12 +965,12 @@
                     </span>
                 </div>
 
-                <div class="print-meta-row">
+                <!-- <div class="print-meta-row">
                     <strong>نوع پرداخت:</strong>
                     <span class="print-meta-value">
                         {{ $invoice->payment_type ?: '—' }}
                     </span>
-                </div>
+                </div> -->
             </div>
         </section>
 
@@ -1038,16 +1038,16 @@
                     @endif
 
                     <div class="print-info-row">
-                        <span class="print-info-label">وضعیت:</span>
-                        <span class="print-info-value">{{ $statusText }}</span>
+                        <span class="print-info-label">نوع پرداخت: </span>
+                        <span class="print-info-value">{{ $invoice->payment_type ?: '—' }}</span>
                     </div>
 
-                    <div class="print-info-row">
+                    <!-- <div class="print-info-row">
                         <span class="print-info-label">نوع صدور:</span>
                         <span class="print-info-value">
                             {{ $invoice->is_formal ? 'رسمی' : 'غیررسمی' }}
                         </span>
-                    </div>
+                    </div> -->
                 </div>
             </div>
         </section>
@@ -1119,7 +1119,7 @@
                                 @endif
                             </td>
 
-                            <td>{{ $formatNumber($quantity) }}</td>
+                            <td>{{ \App\Support\NumberHelper::toPersian(rtrim(rtrim(number_format((float) $item->quantity, 3, '.', ''), '0'), '.')) }}</td>
                             <td>{{ $item->unit ?: '—' }}</td>
                             <td>{{ $formatNumber($unitPrice) }}</td>
                             <td>{{ $formatNumber($lineSubtotal) }}</td>
@@ -1179,48 +1179,10 @@
             </div>
         </section>
 
-        <footer class="print-footer kohan-bold">
-            <div class="print-footer-brand">
-                <div>کهن پلیمر البرز</div>
-                <div class="print-subtitle">تامین کننده مواد اولیه و محصولات پلیمری</div>
-            </div>
-
-            <div class="print-verification-badge">
-                <span class="print-shield">
-                    {{ $isValid ? '✓' : '×' }}
-                </span>
-
-                <div>
-                    <strong>
-                        @if($isVoided)
-                            این سند باطل شده است
-                        @elseif($isExpired)
-                            اعتبار این سند به پایان رسیده است
-                        @else
-                            وضعیت سند: معتبر
-                        @endif
-                    </strong>
-
-                    <small>وضعیت اعتبار در زمان مشاهده بررسی شده است.</small>
-                </div>
-            </div>
-
-            <div class="print-footer-qr">
-                @if(!empty($qrCodeDataUri))
-                    <img
-                        src="{{ $qrCodeDataUri }}"
-                        alt="QR بررسی اصالت"
-                    >
-                @endif
-
-                <strong>بررسی آنلاین اصالت سند</strong>
-            </div>
-        </footer>
-
         <div class="print-bottom-bar kohan-bold">
             کهن پلیمر البرز
             &nbsp; | &nbsp;
-            کیفیت امروز، اعتماد فردا
+            تامین کننده مواد اولیه و محصولات پلیمری
         </div>
     </div>
 </div>
