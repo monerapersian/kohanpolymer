@@ -56,13 +56,15 @@
     $formatNumber = static fn ($value) =>
         \App\Support\NumberHelper::format($value, 0, true);
 
-    // Format VAT rates with one decimal place.
+    // Format VAT rates with no decimal place.
     $formatTaxRate = static fn ($value) =>
-        \App\Support\NumberHelper::format($value, 1, true);
+        \App\Support\NumberHelper::format($value, 0, true);
 
     // Format measurements with up to two decimal places.
     $formatMeasurement = static fn ($value) =>
-        \App\Support\NumberHelper::format($value, 2, true);
+        \App\Support\NumberHelper::toPersian(
+            rtrim(rtrim(number_format((float) $value, 2, '.', ''), '0'), '.')
+        );
 
     // Convert digits to Persian numerals.
     $formatDigits = static fn ($value) =>
