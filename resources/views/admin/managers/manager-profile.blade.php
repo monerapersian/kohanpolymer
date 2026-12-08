@@ -830,7 +830,7 @@
                                     </p>
                                 @endif
 
-                                @if(!empty($visibleProperties))
+                                <!-- @if(!empty($visibleProperties))
                                     <div class="mt-3 space-y-2 rounded-xl border border-[#F0EBE8] bg-[#FAF8F7] p-3">
 
                                         @foreach($visibleProperties as $propertyKey => $propertyValue)
@@ -850,7 +850,7 @@
                                         @endforeach
 
                                     </div>
-                                @endif
+                                @endif -->
 
                                 <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#A99D98]">
 
@@ -866,7 +866,7 @@
                                         </span>
                                     @endif
 
-                                    @if($subjectType)
+                                    <!-- @if($subjectType)
                                         <span>
                                             موضوع:
                                             {{ $subjectType }}
@@ -874,7 +874,7 @@
                                                 #{{ \App\Support\NumberHelper::toPersian($activity->subject_id) }}
                                             @endif
                                         </span>
-                                    @endif
+                                    @endif -->
 
                                 </div>
 
