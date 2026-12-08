@@ -115,8 +115,8 @@
             print-color-adjust: exact !important;
         }
 
-        body * {
-            visibility: hidden !important;
+        body *:not(:has(#invoice-print-sheet)):not(#invoice-print-sheet):not(#invoice-print-sheet *) {
+            display: none !important;
         }
 
         #invoice-print-sheet,
@@ -288,16 +288,31 @@
         }
 
         #invoice-print-sheet .print-main-title {
+            width: 100%;
             min-width: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             text-align: center;
         }
 
         #invoice-print-sheet .print-document-heading {
+            width: 100%;
             margin: 0 0 8px;
             color: #362727;
             font-size: 20pt;
             font-weight: bold;
             line-height: 1.5;
+            text-align: center;
+        }
+
+        #invoice-print-sheet .print-overview-informal .print-main-title {
+            grid-column: 1 / -1;
+            justify-self: stretch;
+        }
+
+        #invoice-print-sheet .print-overview-informal .print-document-meta {
+            grid-column: 1 / -1;
         }
 
         #invoice-print-sheet .print-document-number {
@@ -2173,41 +2188,6 @@
         }
     @endphp
 
-    <!-- <header class="print-header">
-        <div class="print-brand">
-            @if($logoUrl)
-                <img src="{{ $logoUrl }}"
-                     alt="لوگوی کهن پلیمر البرز"
-                     class="print-logo">
-            @endif
-
-            <div>
-                <div class="print-brand-name kohan-bold">کهن پلیمر البرز</div>
-                <div class="print-subtitle">KOHAN POLYMER ALBORZ</div>
-            </div>
-        </div>
-
-        <div class="print-company-info" style="direction: ltr;">
-            @if($printPhone)
-                <div class="print-company-line kohan-bold">
-                    <span class="print-company-icon">☎</span>
-                    <span>{{ $formatDigits($printPhone) }}</span>
-                </div>
-            @endif
-
-            @if($printEmail)
-                <div class="print-company-line kohan-bold">
-                    <span class="print-company-icon">✉</span>
-                    <span>{{ $printEmail }}</span>
-                </div>
-            @endif
-
-            <div class="print-company-line kohan-bold">
-                <span class="print-company-icon">◎</span>
-                <span>{{ $printWebsite }}</span>
-            </div>
-        </div>
-    </header> -->
     @if($invoice->is_formal)
         <header class="print-header">
             <div class="print-brand">
@@ -2263,21 +2243,9 @@
 
         <div class="print-main-title">
             <h1 class="print-document-heading kohan-bold">{{ $documentType }}</h1>
-            <!-- @if($invoice->is_formal)
-                <div class="print-document-number kohan-bold">
-                    شماره {{ $invoice->type === 'invoice' ? 'فاکتور' : 'پیش‌فاکتور' }}:
-                    <span dir="ltr">{{ $formatDigits($invoice->document_number) }}</span>
-                </div>
-            @endif -->
         </div>
 
         <div class="print-document-meta">
-            <!-- <div class="print-meta-row kohan-bold">
-                <strong>تاریخ صدور:</strong>
-                <span class="print-meta-value">
-                    {{ $invoice->issue_date ? $formatDate($invoice->issue_date) : '—' }}
-                </span>
-            </div> -->
 
             @if($invoice->type === 'proforma')
                 <div class="print-meta-row kohan-bold">

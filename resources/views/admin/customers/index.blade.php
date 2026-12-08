@@ -288,6 +288,7 @@
                                                 'name' => $customer->name,
                                                 'phone' => $customer->phone,
                                                 'national_id' => $customer->national_id,
+                                                'address' => $customer->address,
                                                 'description' => $customer->description,
                                             ]) }});"
                                             class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-[#E8E1DE] text-[#827875] transition hover:border-[#8d6666] hover:bg-[#F3E9E9] hover:text-[#542b2e]"
@@ -446,6 +447,22 @@
 
                 </div>
 
+                {{-- Customer Address --}}
+                <div class="space-y-2">
+                    <label for="customer-address" class="text-sm text-[#5F514D]">
+                        آدرس
+                    </label>
+
+                    <textarea
+                        id="customer-address"
+                        name="address"
+                        rows="2"
+                        maxlength="1000"
+                        placeholder="آدرس مشتری (اختیاری)"
+                        class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                    ></textarea>
+                </div>
+
                 {{-- Description --}}
                 <div class="space-y-2">
                     <label for="customer-description" class="text-sm text-[#5F514D]">
@@ -499,6 +516,7 @@
                 const phoneInput = document.getElementById('customer-phone');
                 const nationalIdInput = document.getElementById('customer-national-id');
                 const nationalIdLabel = document.getElementById('customer-national-id-label');
+                const addressInput = document.getElementById('customer-address');
                 const descriptionInput = document.getElementById('customer-description');
                 const storeUrl = @json(route('admin.customers.store'));
                 const updateUrlTemplate = @json(route('admin.customers.update', ['customer' => '__CUSTOMER_ID__']));
@@ -517,6 +535,7 @@
                         nameInput.value = customer.name || '';
                         phoneInput.value = customer.phone || '';
                         nationalIdInput.value = customer.national_id || '';
+                        addressInput.value = customer.address || '';
                         descriptionInput.value = customer.description || '';
                     } else {
                         title.textContent = 'مشتری جدید';

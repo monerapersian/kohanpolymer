@@ -129,6 +129,7 @@
                             {{-- Document Type --}}
                             <td class="px-5 py-4">
                                 {{ $invoice->type === 'invoice' ? 'فاکتور' : 'پیش‌فاکتور' }}
+                                {{ $invoice->is_formal ? 'رسمی' : 'غیر رسمی' }}
                             </td>
 
                             {{-- Issue Date --}}

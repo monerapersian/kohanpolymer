@@ -59,6 +59,7 @@ class CustomerController extends Controller
             'name' => ['required', 'string', 'max:200'],
             'phone' => ['nullable', 'string', 'max:16'],
             'national_id' => ['nullable', 'string', 'max:20'],
+            'address' => ['nullable', 'string', 'max:1000'],
             'description' => ['nullable', 'string', 'max:5000'],
         ]);
 
@@ -345,6 +346,7 @@ class CustomerController extends Controller
             'name' => ['required', 'string', 'max:200'],
             'phone' => ['nullable', 'string', 'max:16'],
             'national_id' => ['nullable', 'string', 'max:20'],
+            'address' => ['nullable', 'string', 'max:1000'],
             'description' => ['nullable', 'string', 'max:5000'],
         ]);
 

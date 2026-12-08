@@ -287,6 +287,13 @@
                 </div>
 
                 <div class="sm:col-span-2">
+                    <p class="text-xs text-[#9A8E89]">آدرس</p>
+                    <p class="mt-2 whitespace-pre-line text-sm leading-7 text-[#5F514D]">
+                        {{ $customer->address ?: 'آدرسی برای این مشتری ثبت نشده است.' }}
+                    </p>
+                </div>
+
+                <div class="sm:col-span-2">
                     <p class="text-xs text-[#9A8E89]">توضیحات</p>
                     <p class="mt-2 whitespace-pre-line text-sm leading-7 text-[#5F514D]">
                         {{ $customer->description ?: 'توضیحاتی برای این مشتری ثبت نشده است.' }}
@@ -862,6 +869,22 @@
                         >
                     </div>
 
+                </div>
+
+                {{-- Customer Address --}}
+                <div class="space-y-2">
+                    <label for="edit-customer-address" class="text-sm text-[#5F514D]">
+                        آدرس
+                    </label>
+
+                    <textarea
+                        id="edit-customer-address"
+                        name="address"
+                        rows="2"
+                        maxlength="1000"
+                        placeholder="آدرس مشتری (اختیاری)"
+                        class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                    >{{ old('address', $customer->address) }}</textarea>
                 </div>
 
                 <div class="space-y-2">

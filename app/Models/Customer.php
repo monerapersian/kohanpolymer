@@ -12,6 +12,7 @@ class Customer extends Model
         'name',
         'phone',
         'national_id',
+        'address',
         'description',
     ];
 
