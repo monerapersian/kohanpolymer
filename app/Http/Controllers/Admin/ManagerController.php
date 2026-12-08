@@ -158,7 +158,7 @@ class ManagerController extends Controller
             ->with('success', 'مدیر جدید با موفقیت ایجاد شد.');
     }
 
-    public function show(User $manager)
+    public function show(Request $request, User $manager)
     {
         abort_if($manager->role !== 'admin', 404);
 
@@ -182,7 +182,7 @@ class ManagerController extends Controller
             ->where('user_id', $manager->id)
             ->latest()
             ->orderByDesc('id')
-            ->paginate(10)
+            ->paginate(5)
             ->withQueryString();
 
         $lastLogin = ActivityLog::query()
@@ -207,12 +207,86 @@ class ManagerController extends Controller
             'avatar' => null,
         ];
 
+        // Validate commission filters
+        $filters = $request->validate([
+            'commission_search' => [
+                'nullable',
+                'string',
+                'max:100',
+            ],
+            'commission_date_from' => [
+                'nullable',
+                'date',
+            ],
+            'commission_date_to' => [
+                'nullable',
+                'date',
+                'after_or_equal:commission_date_from',
+            ],
+            'commission_status' => [
+                'nullable',
+                Rule::in(['paid', 'unpaid']),
+            ],
+        ]);
+
+        // Manager commission query
+        $commissionQuery = $manager->invoiceCommissions()
+            ->with(['invoice', 'paidBy']);
+
+        // Search by document number
+        if (!empty($filters['commission_search'])) {
+            $search = trim($filters['commission_search']);
+
+            $commissionQuery->whereHas('invoice', function ($query) use ($search) {
+                $query->where('document_number', 'like', '%' . $search . '%');
+            });
+        }
+
+        // Filter by document date
+        if (!empty($filters['commission_date_from'])) {
+            $commissionQuery->whereHas('invoice', function ($query) use ($filters) {
+                $query->whereDate('created_at', '>=', $filters['commission_date_from']);
+            });
+        }
+
+        if (!empty($filters['commission_date_to'])) {
+            $commissionQuery->whereHas('invoice', function ($query) use ($filters) {
+                $query->whereDate('created_at', '<=', $filters['commission_date_to']);
+            });
+        }
+
+        // Filter by settlement status
+        if (($filters['commission_status'] ?? null) === 'paid') {
+            $commissionQuery->whereNotNull('paid_at');
+        } elseif (($filters['commission_status'] ?? null) === 'unpaid') {
+            $commissionQuery->whereNull('paid_at');
+        }
+
+        $commissions = $commissionQuery
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        // Commission totals - independent of active filters
+        $totalCommission = (float) $manager->invoiceCommissions()
+            ->sum('amount');
+
+        $paidCommission = (float) $manager->invoiceCommissions()
+            ->whereNotNull('paid_at')
+            ->sum('amount');
+
+        $unpaidCommission = $totalCommission - $paidCommission;
+
         return view('admin.managers.manager-profile', [
             'manager' => $managerData,
             'permissions' => $permissions,
             'activePermissions' => $activePermissions,
             'activities' => $activities,
             'managerModel' => $manager,
+            'commissions' => $commissions,
+            'totalCommission' => $totalCommission,
+            'paidCommission' => $paidCommission,
+            'unpaidCommission' => $unpaidCommission,
         ]);
     }
 

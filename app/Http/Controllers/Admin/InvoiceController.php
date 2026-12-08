@@ -245,10 +245,16 @@ class InvoiceController extends Controller
         $result = $writer->write($qrCode);
         $qrCodeDataUri = $result->getDataUri();
 
+        $siteContent = \App\Models\SiteContent::first();
+
+        $content = $siteContent;
+
         return view('invoices.verify', compact(
             'invoice',
             'verificationUrl',
-            'qrCodeDataUri'
+            'qrCodeDataUri',
+            'siteContent',
+            'content'
         ));
     }
 

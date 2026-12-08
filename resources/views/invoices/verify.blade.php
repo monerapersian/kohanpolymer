@@ -1080,7 +1080,7 @@
                         <th>مالیات (%)</th>
                         <th>مالیات (ریال)</th>
                         <th>مبلغ نهایی (ریال)</th>
-                        <th>جزئیات</th>
+                        <th>توضیحات</th>
                     </tr>
                 </thead>
 
@@ -1128,7 +1128,7 @@
                             <td>{{ $formatTaxRate($item->vat_percent ?? 0) }}٪</td>
                             <td>{{ $formatNumber($lineTax) }}</td>
                             <td>{{ $formatNumber($lineGrandTotal) }}</td>
-                            <td>ریال</td>
+                            <td></td>
                         </tr>
                     @empty
                         <tr>

@@ -15,6 +15,9 @@ class InvoiceCommission extends Model
         'percentage',
         'amount',
         'created_by',
+        'paid_at',
+        'paid_by',
+        'description',
     ];
 
     protected function casts(): array
@@ -22,6 +25,7 @@ class InvoiceCommission extends Model
         return [
             'percentage' => 'decimal:3',
             'amount' => 'decimal:2',
+            'paid_at' => 'datetime',
         ];
     }
 
@@ -38,5 +42,10 @@ class InvoiceCommission extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function paidBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'paid_by');
     }
 }

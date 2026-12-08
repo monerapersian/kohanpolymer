@@ -46,4 +46,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(InvoicePayment::class, 'created_by');
     }
+
+    public function invoiceCommissions(): HasMany
+    {
+        return $this->hasMany(InvoiceCommission::class);
+    }
 }

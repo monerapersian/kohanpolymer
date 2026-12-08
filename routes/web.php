@@ -314,6 +314,13 @@ Route::middleware(['auth', 'permission'])->group(function () {
             ->name('admin.invoices.convert');
     });
 
+    // Commission Settlement Route
+    Route::middleware('role:super_admin')->group(function () {
+        Route::post('/admin/commissions/{commission}/pay', [InvoiceCommissionController::class, 'pay'])
+            ->whereNumber('commission')
+            ->name('admin.commissions.pay');
+    });
+
     // Activity Logs Routes
     Route::middleware('permission:activity_logs')->group(function () {
         Route::get('/admin/activity-logs', [ActivityLogController::class, 'index'])

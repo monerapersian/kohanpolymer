@@ -519,9 +519,13 @@
 
                                     <td class="px-5 py-4">
                                         @if($document->type === 'proforma')
-                                            <span class="inline-flex rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs text-amber-700">پیش‌فاکتور</span>
+                                            <span class="inline-flex rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs text-amber-700">
+                                                پیش‌فاکتور {{ $document->is_formal ? 'رسمی' : 'غیر رسمی' }}
+                                            </span>
                                         @else
-                                            <span class="inline-flex rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-700">فاکتور</span>
+                                            <span class="inline-flex rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-700">
+                                                فاکتور {{ $document->is_formal ? 'رسمی' : 'غیر رسمی' }}
+                                            </span>
                                         @endif
                                     </td>
 

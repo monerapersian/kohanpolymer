@@ -79,6 +79,16 @@ class InvoiceCommissionController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
+            $existingCommissions = $lockedInvoice->commissions()
+                ->lockForUpdate()
+                ->get();
+
+            if ($existingCommissions->contains(fn ($commission) => $commission->paid_at !== null)) {
+                throw ValidationException::withMessages([
+                    'commissions' => 'این فاکتور دارای پورسانت تسویه‌شده است و امکان ویرایش یا حذف پورسانت‌های آن وجود ندارد.',
+                ]);
+            }
+
             $profitAmount = (float) $lockedInvoice->profit_amount;
 
             if (count($commissions) > 0 && $profitAmount <= 0) {
@@ -87,8 +97,7 @@ class InvoiceCommissionController extends Controller
                 ]);
             }
 
-            $oldCommissions = $lockedInvoice->commissions()
-                ->get()
+            $oldCommissions = $existingCommissions
                 ->map(function ($commission) {
                     return [
                         'recipient_type' => $commission->recipient_type,
@@ -154,5 +163,72 @@ class InvoiceCommissionController extends Controller
         return redirect()
             ->route('admin.invoices.show', $invoice)
             ->with('success', 'پورسانت‌های فاکتور با موفقیت ذخیره شدند.');
+    }
+
+    public function pay(
+        Request $request,
+        InvoiceCommission $commission,
+        ActivityLogger $activityLogger
+    ): RedirectResponse {
+        abort_unless(auth()->user()?->role === 'super_admin', 403);
+
+        $validated = $request->validate([
+            'paid_at' => [
+                'required',
+                'date',
+            ],
+
+            'description' => [
+                'nullable',
+                'string',
+                'max:2000',
+            ],
+        ], [
+            'paid_at.required' => 'تاریخ پرداخت را وارد کنید.',
+            'paid_at.date' => 'تاریخ پرداخت معتبر نیست.',
+            'description.string' => 'توضیحات تسویه معتبر نیست.',
+            'description.max' => 'توضیحات تسویه نمی‌تواند بیشتر از ۲۰۰۰ کاراکتر باشد.',
+        ]);
+
+        DB::transaction(function () use (
+            $commission,
+            $validated,
+            $activityLogger
+        ) {
+            $lockedCommission = InvoiceCommission::query()
+                ->whereKey($commission->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($lockedCommission->paid_at !== null) {
+                throw ValidationException::withMessages([
+                    'paid_at' => 'این پورسانت قبلاً تسویه شده است.',
+                ]);
+            }
+
+            $lockedCommission->update([
+                'paid_at' => $validated['paid_at'],
+                'paid_by' => auth()->id(),
+                'description' => isset($validated['description'])
+                    ? trim($validated['description'])
+                    : null,
+            ]);
+
+            $lockedCommission->load('invoice');
+
+            $activityLogger->log(
+                'invoice_commission_paid',
+                'ثبت تسویه پورسانت فاکتور شماره ' . $lockedCommission->invoice->document_number,
+                $lockedCommission,
+                [
+                    'invoice_id' => $lockedCommission->invoice_id,
+                    'commission_amount' => $lockedCommission->amount,
+                    'paid_at' => $lockedCommission->paid_at,
+                    'description' => $lockedCommission->description,
+                ]
+            );
+        }, 5);
+
+        return back()->with('success', 'تسویه پورسانت با موفقیت ثبت شد.');
     }
 }
