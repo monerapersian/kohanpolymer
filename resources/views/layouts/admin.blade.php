@@ -25,6 +25,9 @@
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@majidh1/jalalidatepicker@1.0.0/dist/jalalidatepicker.min.css"
     >
+
+    @vite(['resources/js/app.js'])
+    
     @stack('styles')
 </head>
 

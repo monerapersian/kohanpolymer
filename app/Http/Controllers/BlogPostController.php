@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\BlogPost;
 use App\Services\ActivityLogger;
 use App\Support\ImageConverter;
+use App\Support\RichTextSanitizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -40,6 +41,8 @@ class BlogPostController extends Controller
             'body' => ['required', 'string'],
             'status' => ['required', Rule::in(['draft', 'published'])],
         ]);
+
+        $validated['body'] = RichTextSanitizer::clean($validated['body']);
 
         if ($request->hasFile('image')) {
             $validated['image'] = ImageConverter::convertToWebp(
@@ -84,6 +87,8 @@ class BlogPostController extends Controller
             'body' => ['required', 'string'],
             'status' => ['required', Rule::in(['draft', 'published'])],
         ]);
+
+        $validated['body'] = RichTextSanitizer::clean($validated['body']);
 
         $oldValues = [
             'title' => $blogPost->title,
@@ -130,7 +135,10 @@ class BlogPostController extends Controller
 
         $newHasImage = (bool) $blogPost->image;
 
-        if ($oldValues['has_image'] !== $newHasImage || $request->hasFile('image')) {
+        if (
+            $oldValues['has_image'] !== $newHasImage
+            || $request->hasFile('image')
+        ) {
             $changes['image'] = [
                 'old' => $oldValues['has_image'],
                 'new' => $newHasImage,
@@ -158,6 +166,32 @@ class BlogPostController extends Controller
             ->route('admin.site-content.edit', ['tab' => 'blog'])
             ->with('active_tab', 'blog')
             ->with('success', 'مقاله با موفقیت ویرایش شد.');
+    }
+
+    public function uploadEditorImage(Request $request)
+    {
+        $validated = $request->validate([
+            'image' => [
+                'required',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:5120',
+            ],
+        ], [
+            'image.required' => 'انتخاب تصویر الزامی است.',
+            'image.image' => 'فایل انتخاب‌شده تصویر معتبر نیست.',
+            'image.mimes' => 'فرمت تصویر باید JPG، PNG یا WebP باشد.',
+            'image.max' => 'حجم تصویر نباید بیشتر از ۵ مگابایت باشد.',
+        ]);
+
+        $path = ImageConverter::convertToWebp(
+            $validated['image'],
+            'blog-posts/content'
+        );
+
+        return response()->json([
+            'url' => Storage::disk('public')->url($path),
+        ]);
     }
 
     public function destroy(BlogPost $blogPost)

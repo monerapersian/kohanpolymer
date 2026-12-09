@@ -266,6 +266,24 @@
         overflow-wrap: anywhere;
     }
 
+    /* Article Text Alignment */
+
+    .blog-article-body .ql-align-right {
+        text-align: right;
+    }
+
+    .blog-article-body .ql-align-center {
+        text-align: center;
+    }
+
+    .blog-article-body .ql-align-left {
+        text-align: left;
+    }
+
+    .blog-article-body .ql-align-justify {
+        text-align: justify;
+    }
+
     .blog-article-body p {
         margin: 0 0 22px;
     }
@@ -804,7 +822,7 @@
                     <div class="blog-article-body-wrapper">
 
                         <div class="blog-article-body">
-                            {!! nl2br(e($blogPost->body)) !!}
+                            {!! $blogPost->body !!}
                         </div>
 
                         <div class="blog-article-footer">

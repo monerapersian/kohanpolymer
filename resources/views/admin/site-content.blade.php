@@ -1635,18 +1635,15 @@
 
                     {{-- Blog Body --}}
                     <div>
-                        <label for="blog-post-body" class="mb-2 block text-sm text-[#554744] kohan-bold">
-                            متن کامل مقاله <span class="text-red-500">*</span>
-                        </label>
-
-                        <textarea
-                            id="blog-post-body"
+                        <x-admin.text-editor
                             name="body"
-                            rows="10"
-                            required
+                            id="blog-post-body"
+                            label="متن کامل مقاله"
+                            :required="true"
                             placeholder="متن کامل مقاله را وارد کنید..."
-                            class="w-full resize-y rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm leading-7 text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
-                        >{{ old('_blog_form') ? old('body') : '' }}</textarea>
+                            height="350px"
+                            :value="old('_blog_form') ? old('body') : ''"
+                        />
                     </div>
                 </div>
 
@@ -1683,6 +1680,7 @@
             </form>
         </div>
     </div>
+
     {{-- Delete Product Modal --}}
     <div
         id="delete-product-modal"
@@ -2875,6 +2873,14 @@
                 route('admin.blog-posts.update', ['blogPost' => '__BLOG_POST_ID__'])
             );
 
+            const setEditorContent = (content) => {
+                if (window.KohanTextEditor) {
+                    window.KohanTextEditor.setValue('body', content || '');
+                } else {
+                    bodyInput.value = content || '';
+                }
+            };
+
             const openModal = () => {
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
@@ -2898,7 +2904,7 @@
 
                 titleInput.value = '';
                 summaryInput.value = '';
-                bodyInput.value = '';
+                setEditorContent('');
                 imageInput.value = '';
 
                 modalTitle.textContent = 'افزودن مقاله جدید';
@@ -2931,7 +2937,9 @@
 
                     titleInput.value = button.dataset.title || '';
                     summaryInput.value = button.dataset.summary || '';
-                    bodyInput.value = button.dataset.body || '';
+
+                    setEditorContent(button.dataset.body || '');
+
                     imageInput.value = '';
 
                     modalTitle.textContent = 'ویرایش مقاله';

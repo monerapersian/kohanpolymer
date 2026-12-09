@@ -241,6 +241,10 @@ Route::middleware(['auth', 'permission'])->group(function () {
 
         Route::delete('/admin/blog-posts/{blogPost}', [BlogPostController::class, 'destroy'])
             ->name('admin.blog-posts.destroy');
+
+        // Blog Editor Image Upload
+        Route::post('/admin/blog-posts/editor-image', [BlogPostController::class, 'uploadEditorImage'])
+            ->name('admin.blog-posts.editor-image');
     });
 
     // Inquiry Routes
