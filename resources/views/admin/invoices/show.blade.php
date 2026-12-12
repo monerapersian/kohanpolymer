@@ -731,35 +731,76 @@
     @endif
 
 
-    {{-- Document Actions --}}
-    <div class="flex flex-wrap gap-3">
+        {{-- Document Actions --}}
+        <div class="flex flex-wrap gap-3">
 
-        <button
-            type="button"
-            onclick="window.print()"
-            class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#542b2e] px-5 py-3 text-sm text-white transition hover:bg-[#362727]"
-        >
-            <span>چاپ سند</span>
-        </button>
+            <button
+                type="button"
+                onclick="window.print()"
+                class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#542b2e] px-5 py-3 text-sm text-white transition hover:bg-[#362727]"
+            >
+                <span>چاپ سند</span>
+            </button>
 
-        <a
-            href="{{ route('admin.invoices.export', $invoice) }}"
-            class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#baadad] bg-white px-5 py-3 text-sm text-[#674040] transition hover:border-[#674040] hover:bg-[#F4F0EE]"
-        >
-            خروجی اکسل
-        </a>
-
-        @if($invoice->is_formal)
             <a
-                href="{{ $verificationUrl }}"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="{{ route('admin.invoices.export', $invoice) }}"
                 class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#baadad] bg-white px-5 py-3 text-sm text-[#674040] transition hover:border-[#674040] hover:bg-[#F4F0EE]"
             >
-                مشاهده صفحه تأیید سند
+                خروجی اکسل
             </a>
-        @endif
-    </div>
+
+            @if($invoice->is_formal)
+                <a
+                    href="{{ $verificationUrl }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#baadad] bg-white px-5 py-3 text-sm text-[#674040] transition hover:border-[#674040] hover:bg-[#F4F0EE]"
+                >
+                    مشاهده صفحه تأیید سند
+                </a>
+            @endif
+
+            @if($isSuperAdmin)
+
+                {{-- Edit --}}
+                @if(!$isVoided && ($invoice->type !== 'proforma' || $invoice->convertedTo->isEmpty()))
+                    <a
+                        href="{{ route('admin.invoices.edit', $invoice) }}"
+                        class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#baadad] bg-white px-5 py-3 text-sm text-[#674040] transition hover:border-[#674040] hover:bg-[#F4F0EE]"
+                    >
+                        <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
+                            <path d="M12 20h9" stroke-linecap="round"/>
+                            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        ویرایش سند
+                    </a>
+                @endif
+
+                {{-- Delete --}}
+                @if($isVoided && $invoice->payments->isEmpty() && $invoice->commissions->isEmpty() && $invoice->convertedTo->isEmpty())
+                    <form
+                        action="{{ route('admin.invoices.destroy', $invoice) }}"
+                        method="POST"
+                        onsubmit="return confirm('آیا از حذف این سند باطل‌شده اطمینان دارید؟ این عملیات قابل بازگشت نیست.');"
+                    >
+                        @csrf
+                        @method('DELETE')
+
+                        <button
+                            type="submit"
+                            class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-rose-200 bg-white px-5 py-3 text-sm text-rose-600 transition hover:border-rose-300 hover:bg-rose-50"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
+                                <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            حذف سند
+                        </button>
+                    </form>
+                @endif
+
+            @endif
+
+        </div>
 
 
     {{-- Document Information --}}

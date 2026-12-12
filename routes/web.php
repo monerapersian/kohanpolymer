@@ -298,10 +298,19 @@ Route::middleware(['auth', 'permission'])->group(function () {
         Route::get('/admin/invoices/{invoice}/payments/{payment}/document', [InvoicePaymentController::class, 'download'])
             ->name('admin.invoices.payments.document');
 
-        // Invoice Profit Routes
+        // Invoice Profit, Edit and Delete Routes
         Route::middleware('role:super_admin')->group(function () {
             Route::put('/admin/invoices/{invoice}/profit', [InvoiceProfitController::class, 'update'])
                 ->name('admin.invoices.profit.update');
+
+            Route::get('/admin/invoices/{invoice}/edit', [InvoiceController::class, 'edit'])
+                ->name('admin.invoices.edit');
+
+            Route::put('/admin/invoices/{invoice}', [InvoiceController::class, 'update'])
+                ->name('admin.invoices.update');
+
+            Route::delete('/admin/invoices/{invoice}', [InvoiceController::class, 'destroy'])
+                ->name('admin.invoices.destroy');
         });
 
         // Invoice Commission Routes

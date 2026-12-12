@@ -91,7 +91,7 @@
     {{-- Invoices Table --}}
     <div class="overflow-hidden rounded-2xl border border-[#E8E1DE] bg-white shadow-sm">
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[850px] text-right text-sm">
+            <table class="w-full min-w-[950px] text-right text-sm">
 
                 {{-- Table Header --}}
                 <thead class="border-b border-[#EEE8E5] bg-[#FAF8F7] text-[#827875]">
@@ -156,12 +156,57 @@
 
                             {{-- Actions --}}
                             <td class="px-5 py-4">
-                                <a
-                                    href="{{ route('admin.invoices.show', $invoice) }}"
-                                    class="cursor-pointer text-sm text-[#674040] transition hover:text-[#542b2e] kohan-bold"
-                                >
-                                    مشاهده جزئیات
-                                </a>
+                                <div class="flex items-center gap-3 whitespace-nowrap">
+
+                                    {{-- View --}}
+                                    <a
+                                        href="{{ route('admin.invoices.show', $invoice) }}"
+                                        class="cursor-pointer text-sm text-[#674040] transition hover:text-[#542b2e] kohan-bold"
+                                    >
+                                        مشاهده جزئیات
+                                    </a>
+
+                                    @if (auth()->user()?->role === 'super_admin')
+
+                                        {{-- Edit --}}
+                                        @if ($invoice->status !== 'voided')
+                                            <a
+                                                href="{{ route('admin.invoices.edit', $invoice) }}"
+                                                class="inline-flex items-center gap-1.5 rounded-lg border border-[#E8E1DE] px-3 py-2 text-xs text-[#674040] transition hover:border-[#8d6666] hover:bg-[#F8F3F1]"
+                                            >
+                                                <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
+                                                    <path d="M12 20h9" stroke-linecap="round"/>
+                                                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                                </svg>
+                                                ویرایش
+                                            </a>
+                                        @endif
+
+                                        {{-- Delete --}}
+                                        @if ($invoice->status === 'voided')
+                                            <form
+                                                action="{{ route('admin.invoices.destroy', $invoice) }}"
+                                                method="POST"
+                                                onsubmit="return confirm('آیا از حذف این سند باطل‌شده اطمینان دارید؟ این عملیات قابل بازگشت نیست.');"
+                                            >
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <button
+                                                    type="submit"
+                                                    class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-rose-200 px-3 py-2 text-xs text-rose-600 transition hover:border-rose-300 hover:bg-rose-50"
+                                                >
+                                                    <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
+                                                        <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6" stroke-linecap="round" stroke-linejoin="round"/>
+                                                    </svg>
+                                                    حذف
+                                                </button>
+                                            </form>
+                                        @endif
+
+                                    @endif
+
+                                </div>
                             </td>
 
                         </tr>

@@ -1,6 +1,31 @@
 @extends('layouts.admin')
 
 @section('content')
+@php
+    $isEditing = isset($invoice);
+
+    $selectedCustomerId = old('customer_id', $invoice->customer_id ?? '');
+    $selectedCustomer = $customers->firstWhere('id', $selectedCustomerId);
+
+    $formItems = old('items', $isEditing
+        ? $invoice->items->map(fn ($item) => [
+            'description' => $item->description,
+            'quantity' => $item->quantity,
+            'unit' => $item->unit,
+            'width' => $item->width,
+            'thickness' => $item->thickness,
+            'unit_price' => $item->unit_price,
+            'vat_percent' => $item->vat_percent,
+        ])->values()->all()
+        : []);
+
+    $formNotes = old('notes', $isEditing
+        ? $invoice->notes->map(fn ($note) => [
+            'description' => $note->description,
+        ])->values()->all()
+        : []);
+@endphp
+
 <div class="space-y-6 pb-24" dir="rtl" id="invoice-form-page">
 
     {{-- Page Header --}}
@@ -26,11 +51,11 @@
                 </span>
 
                 <h1 class="mt-4 text-2xl text-white kohan-bold sm:text-3xl">
-                    ثبت سند جدید
+                    {{ $isEditing ? 'ویرایش سند' : 'ثبت سند جدید' }}
                 </h1>
 
                 <p class="mt-3 max-w-xl text-sm leading-7 text-white/65">
-                    از این بخش می‌توانید فاکتور یا پیش‌فاکتور جدیدی برای مشتریان ثبت کنید.
+                    {{ $isEditing ? 'اطلاعات سند را ویرایش و تغییرات را ذخیره کنید.' : 'از این بخش می‌توانید فاکتور یا پیش‌فاکتور جدیدی برای مشتریان ثبت کنید.' }}
                 </p>
             </div>
 
@@ -58,11 +83,14 @@
 
     <form
         method="POST"
-        action="{{ route('admin.invoices.store') }}"
+        action="{{ $isEditing ? route('admin.invoices.update', $invoice) : route('admin.invoices.store') }}"
         id="invoice-form"
         class="space-y-6"
     >
         @csrf
+        @if ($isEditing)
+            @method('PUT')
+        @endif
 
         {{-- Document Information --}}
         <section class="space-y-5 rounded-2xl border border-[#E8E1DE] bg-white p-5 shadow-sm sm:p-6">
@@ -94,11 +122,11 @@
                         required
                         class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666]"
                     >
-                        <option value="invoice" @selected(old('type', 'invoice') === 'invoice')>
+                        <option value="invoice" @selected(old('type', $invoice->type ?? 'invoice') === 'invoice')>
                             فاکتور
                         </option>
 
-                        <option value="proforma" @selected(old('type') === 'proforma')>
+                        <option value="proforma" @selected(old('type', $invoice->type ?? 'invoice') === 'proforma')>
                             پیش‌فاکتور
                         </option>
                     </select>
@@ -114,7 +142,7 @@
                         type="text"
                         id="customer-search"
                         autocomplete="off"
-                        value="{{ old('customer_id') ? ($customers->firstWhere('id', old('customer_id'))?->name ?? '') : '' }}"
+                        value="{{ $selectedCustomer?->name ?? '' }}"
                         placeholder="نام مشتری را جست‌وجو کنید..."
                         class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
                         required
@@ -124,7 +152,7 @@
                         type="hidden"
                         name="customer_id"
                         id="customer_id"
-                        value="{{ old('customer_id') }}"
+                        value="{{ $selectedCustomerId }}"
                     >
 
                     <div
@@ -146,7 +174,7 @@
                     <x-admin.jalali-date-picker
                         name="issue_date"
                         id="issue_date"
-                        :value="old('issue_date', now()->format('Y-m-d'))"
+                        :value="old('issue_date', isset($invoice) ? $invoice->issue_date?->format('Y-m-d') : now()->format('Y-m-d'))"
                         placeholder="انتخاب تاریخ صدور"
                         class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666]"
                     />
@@ -162,7 +190,7 @@
                     <x-admin.jalali-date-picker
                         name="valid_until"
                         id="valid_until"
-                        :value="old('valid_until', now()->format('Y-m-d'))"
+                        :value="old('valid_until', isset($invoice) ? $invoice->valid_until?->format('Y-m-d') : now()->format('Y-m-d'))"
                         placeholder="انتخاب تاریخ "
                         class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666]"
                     />
@@ -182,7 +210,7 @@
                         type="text"
                         id="payment_type"
                         name="payment_type"
-                        value="{{ old('payment_type') }}"
+                        value="{{ old('payment_type', $invoice->payment_type ?? '') }}"
                         maxlength="100"
                         placeholder="مثلاً نقدی، اعتباری یا توافقی"
                         class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666]"
@@ -200,7 +228,7 @@
                         name="description"
                         rows="2"
                         class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666]"
-                    >{{ old('description') }}</textarea>
+                    >{{ old('description', $invoice->description ?? '') }}</textarea>
                 </div>
 
             </div>
@@ -212,7 +240,7 @@
                     type="checkbox"
                     name="is_formal"
                     value="0"
-                    @checked(old('is_formal') === '0')
+                    @checked(old('is_formal', isset($invoice) && !$invoice->is_formal ? '0' : '') === '0')
                     class="mt-0.5 h-4 w-4 cursor-pointer accent-[#542b2e]"
                 >
 
@@ -283,7 +311,7 @@
                         min="0"
                         max="9999999999999999"
                         step="1"
-                        value="{{ old('discount_amount', 0) }}"
+                        value="{{ old('discount_amount', $invoice->discount_amount ?? 0) }}"
                         placeholder="مبلغ تخفیف به ریال"
                         class="w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
                     >
@@ -353,7 +381,7 @@
                 id="submit-invoice"
                 class="cursor-pointer rounded-xl bg-[#542b2e] px-8 py-3 text-sm text-white transition hover:bg-[#674040] kohan-bold"
             >
-                ثبت سند
+                {{ $isEditing ? 'ذخیره تغییرات' : 'ثبت سند' }}
             </button>
 
         </div>
@@ -377,8 +405,8 @@
         const notesContainer = document.getElementById('notes-container');
         const discountInput = document.getElementById('discount_amount');
 
-        const oldItems = @json(old('items', []));
-        const oldNotes = @json(old('notes', []));
+        const oldItems = @json($formItems);
+        const oldNotes = @json($formNotes);
 
         const customers = {{ Illuminate\Support\Js::from(
             $customers->map(fn ($customer) => [

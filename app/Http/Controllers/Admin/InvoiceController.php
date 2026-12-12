@@ -18,6 +18,11 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class InvoiceController extends Controller
 {
+    private function authorizeSuperAdmin(): void
+    {
+        abort_unless(auth()->user()?->role === 'super_admin', 403);
+    }
+
     public function index(Request $request)
     {
         $invoices = Invoice::with('customer')
@@ -85,19 +90,7 @@ class InvoiceController extends Controller
         ]);
 
         $discountAmount = (int) ($validated['discount_amount'] ?? 0);
-
-        $grossTotal = 0;
-
-        foreach ($validated['items'] as $item) {
-            $quantity = (float) $item['quantity'];
-            $unitPrice = (float) $item['unit_price'];
-            $vatPercent = (float) $item['vat_percent'];
-
-            $totalAmount = round($quantity * $unitPrice, 2);
-            $vatAmount = round($totalAmount * $vatPercent / 100, 2);
-
-            $grossTotal += $totalAmount + $vatAmount;
-        }
+        $grossTotal = $this->calculateGrossTotal($validated['items']);
 
         if ($discountAmount > $grossTotal) {
             throw ValidationException::withMessages([
@@ -129,35 +122,7 @@ class InvoiceController extends Controller
                 'qr_token' => Str::random(64),
             ]);
 
-            foreach ($validated['items'] as $index => $item) {
-                $quantity = (float) $item['quantity'];
-                $unitPrice = (float) $item['unit_price'];
-                $vatPercent = (float) $item['vat_percent'];
-
-                $totalAmount = round($quantity * $unitPrice, 2);
-                $vatAmount = round($totalAmount * $vatPercent / 100, 2);
-
-                $invoice->items()->create([
-                    'description' => $item['description'],
-                    'quantity' => $quantity,
-                    'unit' => $item['unit'] ?? null,
-                    'width' => $item['width'] ?? null,
-                    'thickness' => $item['thickness'] ?? null,
-                    'unit_price' => $unitPrice,
-                    'total_amount' => $totalAmount,
-                    'vat_percent' => $vatPercent,
-                    'vat_amount' => $vatAmount,
-                    'grand_total' => round($totalAmount + $vatAmount, 2),
-                    'sort_order' => $index,
-                ]);
-            }
-
-            foreach ($validated['notes'] ?? [] as $index => $note) {
-                $invoice->notes()->create([
-                    'description' => $note['description'],
-                    'sort_order' => $index,
-                ]);
-            }
+            $this->syncItemsAndNotes($invoice, $validated);
 
             app(ActivityLogger::class)->log(
                 action: $type === 'invoice'
@@ -183,6 +148,269 @@ class InvoiceController extends Controller
         return redirect()
             ->route('admin.invoices.show', $invoice)
             ->with('success', 'سند با موفقیت ثبت شد.');
+    }
+
+    public function edit(Invoice $invoice)
+    {
+        $this->authorizeSuperAdmin();
+
+        if ($invoice->status === 'voided') {
+            return redirect()
+                ->route('admin.invoices.show', $invoice)
+                ->withErrors(['invoice' => 'سند باطل‌شده قابل ویرایش نیست.']);
+        }
+
+        if ($invoice->type === 'proforma' && $invoice->convertedTo()->exists()) {
+            return redirect()
+                ->route('admin.invoices.show', $invoice)
+                ->withErrors(['invoice' => 'پیش‌فاکتور تبدیل‌شده قابل ویرایش نیست.']);
+        }
+
+        $invoice->load(['items', 'notes']);
+        $customers = Customer::orderBy('name')->get();
+
+        return view('admin.invoices.create', compact('invoice', 'customers'));
+    }
+
+    public function update(Request $request, Invoice $invoice)
+    {
+        $this->authorizeSuperAdmin();
+
+        $validated = $request->validate([
+            'type' => ['required', 'in:' . $invoice->type],
+            'customer_id' => ['required', 'integer', 'exists:customers,id'],
+            'issue_date' => ['required', 'date'],
+            'valid_until' => [
+                'nullable',
+                'required_if:type,proforma',
+                'date',
+                'after_or_equal:issue_date',
+            ],
+            'payment_type' => ['nullable', 'string', 'max:100'],
+            'description' => ['nullable', 'string', 'max:10000'],
+            'is_formal' => ['nullable', 'in:0'],
+            'discount_amount' => [
+                'nullable',
+                'integer',
+                'min:0',
+                'max:9999999999999999',
+            ],
+
+            'items' => ['required', 'array', 'min:1'],
+            'items.*.description' => ['required', 'string', 'max:500'],
+            'items.*.quantity' => ['required', 'numeric', 'gt:0', 'max:999999999999'],
+            'items.*.unit' => ['nullable', 'string', 'max:50'],
+            'items.*.width' => ['nullable', 'numeric', 'min:0', 'max:999999999999'],
+            'items.*.thickness' => ['nullable', 'numeric', 'min:0', 'max:999999999999'],
+            'items.*.unit_price' => ['required', 'numeric', 'min:0', 'max:9999999999999999'],
+            'items.*.vat_percent' => ['required', 'numeric', 'between:0,100'],
+
+            'notes' => ['nullable', 'array'],
+            'notes.*.description' => ['required', 'string', 'max:5000'],
+        ]);
+
+        $discountAmount = (int) ($validated['discount_amount'] ?? 0);
+        $grossTotal = $this->calculateGrossTotal($validated['items']);
+
+        if ($discountAmount > $grossTotal) {
+            throw ValidationException::withMessages([
+                'discount_amount' => 'مبلغ تخفیف نمی‌تواند از مبلغ نهایی سند بیشتر باشد.',
+            ]);
+        }
+
+        DB::transaction(function () use ($invoice, $validated, $discountAmount) {
+            $lockedInvoice = Invoice::query()
+                ->whereKey($invoice->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($lockedInvoice->status === 'voided') {
+                throw ValidationException::withMessages([
+                    'invoice' => 'سند باطل‌شده قابل ویرایش نیست.',
+                ]);
+            }
+
+            if (
+                $lockedInvoice->type === 'proforma'
+                && $lockedInvoice->convertedTo()->exists()
+            ) {
+                throw ValidationException::withMessages([
+                    'invoice' => 'پیش‌فاکتور تبدیل‌شده قابل ویرایش نیست.',
+                ]);
+            }
+
+            $oldData = [
+                'customer_id' => $lockedInvoice->customer_id,
+                'issue_date' => $lockedInvoice->issue_date?->format('Y-m-d'),
+                'valid_until' => $lockedInvoice->valid_until?->format('Y-m-d'),
+                'payment_type' => $lockedInvoice->payment_type,
+                'description' => $lockedInvoice->description,
+                'discount_amount' => $lockedInvoice->discount_amount,
+                'is_formal' => $lockedInvoice->is_formal,
+                'items' => $lockedInvoice->items()->get()->toArray(),
+                'notes' => $lockedInvoice->notes()->get()->toArray(),
+            ];
+
+            $lockedInvoice->update([
+                'customer_id' => $validated['customer_id'],
+                'issue_date' => $validated['issue_date'],
+                'valid_until' => $lockedInvoice->type === 'proforma'
+                    ? $validated['valid_until']
+                    : null,
+                'payment_type' => $validated['payment_type'] ?? null,
+                'description' => $validated['description'] ?? null,
+                'discount_amount' => $discountAmount,
+                'is_formal' => !isset($validated['is_formal']),
+            ]);
+
+            $this->syncItemsAndNotes($lockedInvoice, $validated);
+
+            app(ActivityLogger::class)->log(
+                action: $lockedInvoice->type === 'invoice'
+                    ? 'invoice_updated'
+                    : 'proforma_updated',
+                description: ($lockedInvoice->type === 'invoice' ? 'فاکتور' : 'پیش‌فاکتور')
+                    . ' شماره «' . $lockedInvoice->document_number . '» ویرایش شد.',
+                subject: $lockedInvoice,
+                properties: [
+                    'document_number' => $lockedInvoice->document_number,
+                    'old_data' => $oldData,
+                    'new_data' => [
+                        'customer_id' => $lockedInvoice->customer_id,
+                        'issue_date' => $lockedInvoice->issue_date?->format('Y-m-d'),
+                        'valid_until' => $lockedInvoice->valid_until?->format('Y-m-d'),
+                        'payment_type' => $lockedInvoice->payment_type,
+                        'description' => $lockedInvoice->description,
+                        'discount_amount' => $lockedInvoice->discount_amount,
+                        'is_formal' => $lockedInvoice->is_formal,
+                        'items' => $lockedInvoice->items()->get()->toArray(),
+                        'notes' => $lockedInvoice->notes()->get()->toArray(),
+                    ],
+                ]
+            );
+        }, 5);
+
+        return redirect()
+            ->route('admin.invoices.show', $invoice)
+            ->with('success', 'سند با موفقیت ویرایش شد.');
+    }
+
+    public function destroy(Invoice $invoice)
+    {
+        $this->authorizeSuperAdmin();
+
+        DB::transaction(function () use ($invoice) {
+            $lockedInvoice = Invoice::query()
+                ->whereKey($invoice->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($lockedInvoice->status !== 'voided') {
+                throw ValidationException::withMessages([
+                    'invoice' => 'فقط اسناد باطل‌شده قابل حذف هستند.',
+                ]);
+            }
+
+            if ($lockedInvoice->payments()->exists()) {
+                throw ValidationException::withMessages([
+                    'invoice' => 'این سند دارای سابقه پرداخت است و امکان حذف آن وجود ندارد.',
+                ]);
+            }
+
+            if ($lockedInvoice->commissions()->exists()) {
+                throw ValidationException::withMessages([
+                    'invoice' => 'این سند دارای سوابق پورسانت است و امکان حذف آن وجود ندارد.',
+                ]);
+            }
+
+            if ($lockedInvoice->convertedTo()->exists()) {
+                throw ValidationException::withMessages([
+                    'invoice' => 'این سند به سند دیگری تبدیل شده و قابل حذف نیست.',
+                ]);
+            }
+
+            $documentType = $lockedInvoice->type === 'invoice'
+                ? 'فاکتور'
+                : 'پیش‌فاکتور';
+
+            app(ActivityLogger::class)->log(
+                action: $lockedInvoice->type === 'invoice'
+                    ? 'invoice_deleted'
+                    : 'proforma_deleted',
+                description: $documentType
+                    . ' شماره «' . $lockedInvoice->document_number
+                    . '» حذف شد.',
+                subject: $lockedInvoice,
+                properties: [
+                    'invoice_id' => $lockedInvoice->id,
+                    'document_number' => $lockedInvoice->document_number,
+                    'type' => $lockedInvoice->type,
+                    'customer_id' => $lockedInvoice->customer_id,
+                    'status' => $lockedInvoice->status,
+                ]
+            );
+
+            $lockedInvoice->delete();
+        }, 5);
+
+        return redirect()
+            ->route('admin.invoices.index')
+            ->with('success', 'سند با موفقیت حذف شد.');
+    }
+
+    private function calculateGrossTotal(array $items): float
+    {
+        $grossTotal = 0;
+
+        foreach ($items as $item) {
+            $quantity = (float) $item['quantity'];
+            $unitPrice = (float) $item['unit_price'];
+            $vatPercent = (float) $item['vat_percent'];
+
+            $totalAmount = round($quantity * $unitPrice, 2);
+            $vatAmount = round($totalAmount * $vatPercent / 100, 2);
+
+            $grossTotal += $totalAmount + $vatAmount;
+        }
+
+        return $grossTotal;
+    }
+
+    private function syncItemsAndNotes(Invoice $invoice, array $validated): void
+    {
+        $invoice->items()->delete();
+
+        foreach ($validated['items'] as $index => $item) {
+            $quantity = (float) $item['quantity'];
+            $unitPrice = (float) $item['unit_price'];
+            $vatPercent = (float) $item['vat_percent'];
+
+            $totalAmount = round($quantity * $unitPrice, 2);
+            $vatAmount = round($totalAmount * $vatPercent / 100, 2);
+
+            $invoice->items()->create([
+                'description' => $item['description'],
+                'quantity' => $quantity,
+                'unit' => $item['unit'] ?? null,
+                'width' => $item['width'] ?? null,
+                'thickness' => $item['thickness'] ?? null,
+                'unit_price' => $unitPrice,
+                'total_amount' => $totalAmount,
+                'vat_percent' => $vatPercent,
+                'vat_amount' => $vatAmount,
+                'grand_total' => round($totalAmount + $vatAmount, 2),
+                'sort_order' => $index,
+            ]);
+        }
+
+        $invoice->notes()->delete();
+
+        foreach ($validated['notes'] ?? [] as $index => $note) {
+            $invoice->notes()->create([
+                'description' => $note['description'],
+                'sort_order' => $index,
+            ]);
+        }
     }
 
     public function show(Invoice $invoice)
