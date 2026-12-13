@@ -332,7 +332,6 @@
 
                     <div class="statement-content reveal">
                         <div class="statement-label">
-                            <span class="statement-label-line"></span>
                             <span class="eyebrow">نگاه متفاوت</span>
                             <span class="statement-label-en">OUR APPROACH</span>
                         </div>

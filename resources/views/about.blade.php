@@ -136,7 +136,6 @@
                 <div class="about-page-section-label">
                     <span></span>
                     <span>درباره کهن پلیمر البرز</span>
-                    <small>ABOUT US</small>
                 </div>
 
                 <h2>
@@ -152,7 +151,7 @@
 
                 <div class="about-page-intro-footer">
                     <span>تخصص، کیفیت و همراهی</span>
-                    <span>ABOUT</span>
+                    <span>ABOUT US</span>
                 </div>
 
             </div>
@@ -392,7 +391,7 @@
         overflow: hidden;
         padding: 55px 0 30px;
         color: #F4F0EE;
-        background: #362727;
+        background: #053a41;
     }
 
     .about-page-hero-grid {
@@ -413,7 +412,7 @@
         top: -280px;
         right: -150px;
         border-radius: 50%;
-        background: rgba(141,102,102,.24);
+        background: #688c8f38;
         filter: blur(100px);
         pointer-events: none;
     }
@@ -455,14 +454,14 @@
         align-items: center;
         gap: 12px;
         font-size: 12px;
-        color: #8d6666;
+        color: #fc931f;
     }
 
     .about-page-eyebrow span,
     .about-page-section-label > span:first-child {
         width: 25px;
         height: 1px;
-        background: #8d6666;
+        background: #fc931f;
     }
 
     .about-page-hero-copy h1 {
@@ -490,7 +489,7 @@
         gap: 22px;
         margin-top: 35px;
         padding-bottom: 10px;
-        border-bottom: 1px solid #8d6666;
+        border-bottom: 1px solid #fc931f;
         font-size: 13px;
         color: #F4F0EE;
     }
@@ -515,7 +514,7 @@
         position: relative;
         overflow: hidden;
         border-radius: 180px 12px 12px 12px;
-        background: #674040;
+        background: #406468;
     }
 
     .about-page-visual-frame img {
@@ -533,7 +532,7 @@
     .about-page-visual-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(0deg, rgba(54,39,39,.9), transparent 60%);
+        background: linear-gradient(0deg, #293638de, transparent 60%);
     }
 
     .about-page-visual-caption {
@@ -574,7 +573,7 @@
         height: 85px;
         padding: 12px;
         background: #F4F0EE;
-        border: 5px solid #362727;
+        border: 5px solid #053a41;
         border-radius: 50%;
         display: grid;
         place-items: center;
@@ -611,7 +610,7 @@
     .about-page-intro-brand {
         min-height: 390px;
         padding: 35px;
-        background: #362727;
+        background: #053a41;
         color: #F4F0EE;
         display: flex;
         flex-direction: column;
@@ -659,7 +658,7 @@
         z-index: 1;
         background: #F4F0EE;
         border-radius: 50%;
-        padding: 15px;
+        padding: 5px;
     }
 
     .about-page-intro-monogram {
@@ -684,7 +683,7 @@
     }
 
     .about-page-section-label {
-        color: #674040;
+        color: #f67608;
         flex-wrap: wrap;
     }
 
@@ -700,7 +699,7 @@
     .about-page-activities-heading h2 {
         font-size: clamp(25px, 3.5vw, 43px);
         line-height: 1.9;
-        color: #362727;
+        color: #053a41;
         font-weight: 900;
         margin: 28px 0;
     }
@@ -714,11 +713,11 @@
     .about-page-intro-text > span {
         flex-shrink: 0;
         width: 2px;
-        background: #8d6666;
+        background: #2a9da6;
     }
 
     .about-page-intro-text p {
-        color: #674040;
+        color: #044f58;
         line-height: 2.7;
         font-size: 14px;
     }
@@ -730,7 +729,7 @@
         padding-top: 25px;
         margin-top: 35px;
         border-top: 1px solid #ddd2ce;
-        color: #8d6666;
+        color: #f67608;
         font-size: 11px;
     }
 
@@ -781,13 +780,13 @@
     .about-page-perspective-line {
         width: 3px;
         flex-shrink: 0;
-        background: #8d6666;
+        background: #044f58;
     }
 
     .about-page-perspective-body p {
         font-size: 14px;
         line-height: 2.7;
-        color: #674040;
+        color: #044f58;
     }
 
     .about-page-values {
@@ -808,7 +807,7 @@
 
     .about-page-value:hover {
         transform: translateY(-7px);
-        background: #362727;
+        background: #1c7c84;
         color: #F4F0EE;
     }
 
@@ -821,7 +820,7 @@
     }
 
     .about-page-value-icon {
-        color: #8d6666;
+        color: #fc931f;
         font-size: 32px;
         margin-bottom: 20px;
     }
@@ -829,7 +828,7 @@
     .about-page-value > span:nth-last-child(2) {
         display: block;
         font-size: 12px;
-        color: #8d6666;
+        color: #fc931f;
         margin-bottom: 8px;
     }
 
@@ -839,7 +838,7 @@
 
     .about-page-activities {
         padding: 110px 0;
-        background: #362727;
+        background: #053a41;
         color: #F4F0EE;
         position: relative;
         overflow: hidden;
@@ -896,7 +895,7 @@
     }
 
     .about-page-activity-card:hover {
-        background: #674040;
+        background: #bf5800;
         transform: translateY(-6px);
     }
 
@@ -917,7 +916,7 @@
     }
 
     .about-page-activity-symbol {
-        color: #8d6666;
+        color: #2a9da6;
         font-size: 30px;
         margin: 20px 0;
     }
@@ -939,7 +938,7 @@
     .about-page-activity-bottom span:last-child {
         width: 35px;
         height: 1px;
-        background: #8d6666;
+        background: #2a9da6;
     }
 
     .about-page-difference {
@@ -1044,12 +1043,12 @@
         font-size: clamp(25px, 3.5vw, 42px);
         line-height: 1.9;
         font-weight: 900;
-        color: #362727;
+        color: #053a41;
         margin: 25px 0;
     }
 
     .about-page-contact-copy p {
-        color: #674040;
+        color: #044f58;
         font-size: 13px;
         line-height: 2.5;
         max-width: 540px;
@@ -1067,12 +1066,12 @@
         justify-content: space-between;
         gap: 12px;
         padding: 20px;
-        background: #362727;
+        background: #f67608;
         color: #F4F0EE;
     }
 
     .about-page-contact-phone > span:first-child {
-        color: #baadad;
+        color: #053a41;
         font-size: 12px;
     }
 
@@ -1082,14 +1081,14 @@
     }
 
     .about-page-contact-phone > span:last-child {
-        color: #baadad;
+        color: #053a41;
     }
 
     .about-page-contact-email {
-        color: #674040;
+        color: #044f58;
         font-size: 13px;
         direction: ltr;
-        text-align: right;
+        text-align: center;
     }
 
     .about-page-contact-button {
@@ -1097,14 +1096,14 @@
         align-items: center;
         justify-content: space-between;
         padding: 17px 20px;
-        border: 1px solid #8d6666;
-        color: #674040;
+        border: 1px solid #1c7c84;
+        color: #053a41;
         font-size: 13px;
         transition: background .3s, color .3s;
     }
 
     .about-page-contact-button:hover {
-        background: #674040;
+        background: #044f58;
         color: #F4F0EE;
     }
 
@@ -1381,7 +1380,7 @@
         inset: 0;
         background: linear-gradient(
             135deg,
-            rgba(103, 64, 64, .82),
+            #6bc2c9c7,
             rgba(54, 39, 39, .48)
         );
         mix-blend-mode: multiply;

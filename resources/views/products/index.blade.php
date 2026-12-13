@@ -379,7 +379,7 @@
         padding: 165px 0 30px;
         overflow: hidden;
         color: #fff;
-        background: var(--dark);
+        background: #032e34;
         isolation: isolate;
     }
 
@@ -402,12 +402,7 @@
         height: 600px;
         border-radius: 50%;
         pointer-events: none;
-        background: radial-gradient(
-            circle,
-            rgba(103,64,64,.8),
-            rgba(103,64,64,.25) 45%,
-            transparent 72%
-        );
+        background: radial-gradient( circle, #044f58, #3e606438 45%, #00000000 72% );
         filter: blur(5px);
     }
 
@@ -557,7 +552,7 @@
         height: 185px;
         border: 1px solid rgba(255,255,255,.22);
         border-radius: 38px;
-        background: linear-gradient(145deg, #8d6666, #674040 55%, #362727);
+        background: linear-gradient(145deg, #053a41, #044f58 55%, #053a41);
         box-shadow:
             0 30px 80px rgba(0,0,0,.3),
             inset 0 1px 1px rgba(255,255,255,.2);
@@ -589,7 +584,7 @@
         padding: 15px 19px;
         border: 1px solid rgba(255,255,255,.16);
         border-radius: 13px;
-        background: rgba(54,39,39,.7);
+        background: #044f5861;
         backdrop-filter: blur(12px);
     }
 
@@ -640,7 +635,7 @@
     }
 
     .products-section-heading h2 span {
-        color: var(--mid);
+        color: #f67608;
     }
 
     .products-section-heading p {
@@ -1078,7 +1073,7 @@
         border: 1px solid rgba(255,255,255,.4);
         border-radius: 9px;
         color: #fff;
-        background: rgba(54,39,39,.65);
+        background: #29393abd;
         backdrop-filter: blur(8px);
         font-size: 10px;
         font-weight: 800;
@@ -1275,7 +1270,7 @@
         padding: 45px 50px;
         border-radius: 22px;
         color: #fff;
-        background: linear-gradient(115deg, #362727, #674040);
+        background: linear-gradient(115deg, #f67608, #954e00);
         isolation: isolate;
     }
 

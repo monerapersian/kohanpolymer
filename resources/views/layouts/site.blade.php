@@ -32,10 +32,10 @@
     @stack('styles')
     <style>
         :root {
-            --wine: #674040;
-            --dark: #362727;
-            --mid: #8d6666;
-            --gray: #baadad;
+            --wine: #044f58;
+            --dark: #053a41;
+            --mid: #1c7c84;
+            --gray: #b7ced1;
             --paper: #F4F0EE;
         }
 
@@ -119,18 +119,18 @@
             align-items: center;
             justify-content: space-between;
             gap: 24px;
-            border: 1px solid #382929;
+            border: 1px solid #f67608;
             border-radius: 20px;
-            color: white;
-            background: #572b2ee8;
+            color: #044f58;
+            background: #ffffffe8;
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 12px 40px rgba(30,15,15,.12);
+            box-shadow: 0 12px 40px rgb(25 41 43 / 18%);
             transition: background .3s, box-shadow .3s;
         }
 
         .site-header.scrolled .header-inner {
-            background: #572b2ee8;
+            background: #ffffffe8;
             box-shadow: 0 15px 45px rgba(30,15,15,.22);
         }
 
@@ -166,7 +166,7 @@
         }
 
         .brand-caption {
-            color: #d1bebe;
+            color: #020c0f;
             font-size: 10px;
             font-weight: 400;
         }
@@ -179,8 +179,9 @@
 
         .desktop-nav a {
             position: relative;
-            color: #e5dada;
+            color: #1c7c84;
             font-size: 13px;
+            font-family: 'kohanBold';
             transition: color .25s;
         }
 
@@ -191,12 +192,12 @@
             bottom: -8px;
             width: 0;
             height: 2px;
-            background: #baadad;
+            background: #fc931f;
             transition: width .3s;
         }
 
         .desktop-nav a:hover {
-            color: white;
+            color: #044f58;
         }
 
         .desktop-nav a:hover::after {
@@ -317,7 +318,7 @@
             padding: 170px 0 65px;
             overflow: hidden;
             color: white;
-            background: #362727;
+            background: #192c2e;
             isolation: isolate;
         }
 
@@ -332,13 +333,7 @@
             height: 650px;
             border-radius: 50%;
             pointer-events: none;
-            background: radial-gradient(
-                circle,
-                rgba(87, 43, 46, 0.95) 0%,
-                rgba(87, 43, 46, 0.75) 30%,
-                rgba(87, 43, 46, 0.35) 55%,
-                transparent 75%
-            );
+            background: radial-gradient( circle, #053a41 0%, #053a41c2 30%, #053a4157 55%, transparent 75% );
             will-change: transform;
         }
 

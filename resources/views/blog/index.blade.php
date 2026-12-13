@@ -8,10 +8,10 @@
 <style>
     /* Blog Page */
     .blog-page {
-        --blog-primary: #674040;
-        --blog-dark: #362727;
-        --blog-mid: #8d6666;
-        --blog-gray: #baadad;
+        --blog-primary: #1c7c84;
+        --blog-dark: #053a41;
+        --blog-mid: #2a9da6;
+        --blog-gray: #aeb9bb;
         --blog-paper: #F4F0EE;
         background: var(--blog-paper);
         min-height: 100vh;
@@ -31,10 +31,9 @@
         overflow: hidden;
         padding: 95px 0 90px;
         padding-top: 150px;
-        background:
-            radial-gradient(ellipse at 12% 15%, #362727, transparent 35%),
-            radial-gradient(ellipse at 90% 90%, #362727, transparent 38%),
-            linear-gradient(125deg, #362727, #362727 55%, #674040);
+        background: radial-gradient(ellipse at 12% 15%, #053a41, transparent 35%),
+            radial-gradient(ellipse at 90% 90%, #053a41, transparent 38%),
+            linear-gradient(125deg, #053a41, #05292e 55%, #053a41)
     }
 
     .blog-hero::before {
@@ -59,7 +58,7 @@
         top: -350px;
         left: -180px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(87, 43, 46, 0.35), #3f2829e0 68%);
+        background: radial-gradient(circle, #044f5859, #044f5838 68%);
         filter: blur(25px);
         animation: blogHeroLight 13s ease-in-out infinite alternate;
     }
@@ -78,7 +77,7 @@
         align-items: center;
         gap: 11px;
         margin-bottom: 23px;
-        color: #d8c1bc;
+        color: #bad7d9;
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 3px;
@@ -87,7 +86,7 @@
     .blog-hero-eyebrow span {
         width: 27px;
         height: 2px;
-        background: #c5a6a0;
+        background: #a0c2c5;
         box-shadow: 0 0 12px rgba(255,255,255,.5);
     }
 
@@ -100,7 +99,7 @@
     }
 
     .blog-hero h1 span {
-        color: #d5b9b2;
+        color: #fc931f;
     }
 
     .blog-hero-description {
@@ -115,7 +114,7 @@
         width: 75px;
         height: 2px;
         margin: 30px auto 0;
-        background: linear-gradient(90deg, transparent, #d5b9b2, transparent);
+        background: linear-gradient(90deg, transparent, #f67608, transparent);
     }
 
     /* Main Content */

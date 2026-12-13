@@ -338,10 +338,10 @@
 @push('styles')
 <style>
     .product-detail-page {
-        --pd-primary: #674040;
-        --pd-secondary: #8d6666;
+        --pd-primary: #044f58;
+        --pd-secondary: #f67608;
         --pd-muted: #baadad;
-        --pd-dark: #362727;
+        --pd-dark: #053a41;
         --pd-paper: #F4F0EE;
         --pd-white: #ffffff;
 
@@ -713,7 +713,7 @@
     .product-detail-eyebrow span {
         width: 30px;
         height: 2px;
-        background: var(--pd-primary);
+        background: #f67a11;
     }
 
     .product-detail-intro h1 {
@@ -1038,7 +1038,7 @@
         border-radius: 13px;
         background:
             radial-gradient(circle at 85% 15%, rgba(186, 173, 173, .18), transparent 30%),
-            linear-gradient(120deg, #362727, #674040);
+            linear-gradient(120deg, #f67608, #044f58);
         color: #fff;
     }
 

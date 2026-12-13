@@ -23,7 +23,7 @@ h1, h2, h3, h4{
 /* Firefox */
 html {
     scrollbar-width: thin;
-    scrollbar-color: #380a0d #FAF8F4;
+    scrollbar-color: #f67608 #FAF8F4;
 }
 
 /* Chrome, Edge, Safari */
@@ -39,7 +39,7 @@ html {
 ::-webkit-scrollbar-thumb {
     background: linear-gradient(
         180deg,
-        #380a0d 0%,
+        #f67608 0%,
         #0f4c3a 100%
     );
     border-radius: 10px;
@@ -49,7 +49,7 @@ html {
 ::-webkit-scrollbar-thumb:hover {
     background: linear-gradient(
         180deg,
-        #8d6945 0%,
+        #f67608 0%,
         #0c3d2f 100%
     );
 }
@@ -65,10 +65,10 @@ html {
 }
 
 :root {
-    --wine: #674040;
-    --dark: #362727;
-    --mid: #8d6666;
-    --gray: #baadad;
+    --wine: #044f58;
+    --dark: #053a41;
+    --mid: #1c7c84;
+    --gray: #b7ced1;
     --paper: #F4F0EE;
 }
 
@@ -707,14 +707,8 @@ a, button {
     padding: 75px 70px 35px;
     border-radius: 90px 8px 8px 8px;
     color: #f4f0ee;
-    background:
-        radial-gradient(
-            circle at 15% 85%,
-            rgba(141, 102, 102, 0.32),
-            transparent 35%
-        ),
-        linear-gradient(125deg, #362727, #493333 55%, #362727);
-    box-shadow: 0 30px 70px rgba(54, 39, 39, 0.16);
+    background: radial-gradient( circle at 15% 85%, #053a41, transparent 35% ), linear-gradient(125deg, #6d9297, #044f58 55%, #053a41);
+    box-shadow: 0 30px 70px #084f586e;
 }
 
 /* Decorative Background */
@@ -797,7 +791,7 @@ a, button {
 }
 
 .statement-label .eyebrow {
-    color: #baadad;
+    color: #fc931f;
     font-size: 13px;
 }
 
@@ -1394,11 +1388,8 @@ a, button {
     isolation: isolate;
     overflow: hidden;
     padding: 0;
-    background:
-        radial-gradient(ellipse at 12% 12%, rgba(141, 102, 102, .22), transparent 34%),
-        radial-gradient(ellipse at 88% 85%, rgba(103, 64, 64, .28), transparent 38%),
-        linear-gradient(135deg, #362727 0%, #302323 52%, #241b1b 100%);
-    color: #f4f0ee;
+    background: radial-gradient( ellipse at 80% 15%, #8d666633, transparent 42% ), linear-gradient( 135deg, #044f58 0%, #053a41 50%, #044f58 100% );
+    color: #eaf2f3;
 }
 
 .site-footer .container-main {
@@ -2149,7 +2140,7 @@ a, button {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    color: #8d6666;
+    color: #fc931f;
     font-size: 13px;
     font-weight: 700;
 }
@@ -2158,7 +2149,7 @@ a, button {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #8d6666;
+    background: #fc931f;
     box-shadow: 0 0 0 5px rgba(141, 102, 102, 0.1);
 }
 
@@ -2174,7 +2165,7 @@ a, button {
 .intro-title {
     max-width: 720px;
     margin: 0;
-    color: #362727;
+    color: #053a41;
     font-size: clamp(32px, 3.6vw, 49px);
     font-weight: 800;
     line-height: 1.85;
@@ -2241,7 +2232,7 @@ a, button {
     right: 0;
     width: 0;
     height: 2px;
-    background: #8d6666;
+    background: #2a9da6;
     transition: width 0.35s ease;
 }
 
@@ -2278,7 +2269,7 @@ a, button {
     height: 29px;
     border: 1px solid #eee8e5;
     border-radius: 50%;
-    color: #8d6666;
+    color: #2a9da6;
     font-family: Arial, sans-serif;
     font-size: 15px;
     transition:
@@ -2289,8 +2280,8 @@ a, button {
 
 .intro-value:hover .intro-value-icon {
     color: #fff;
-    border-color: #674040;
-    background: #674040;
+    border-color: #2a9da6;
+    background: #2a9da6;
 }
 
 .intro-value-content {
@@ -2305,7 +2296,6 @@ a, button {
 }
 
 .intro-value-content strong {
-    color: #362727;
     font-size: 13px;
     font-weight: 800;
 }
@@ -2324,7 +2314,7 @@ a, button {
 .intro-footer-line {
     width: 25px;
     height: 1px;
-    background: #8d6666;
+    background: #f67608;
 }
 
 .intro-footer span:last-child {
@@ -2542,13 +2532,7 @@ a, button {
     isolation: isolate;
     overflow: hidden;
     padding: 55px 0 100px;
-    background:
-        linear-gradient(
-            125deg,
-            #362727 0%,
-            #42302F 45%,
-            #2E2222 100%
-        );
+    background: linear-gradient( 125deg, #053a41 0%, #033036 45%, #053a41 100% );
 }
 
 /* Background */
@@ -2647,7 +2631,7 @@ a, button {
     align-items: center;
     gap: 13px;
     margin-bottom: 20px;
-    color: #C6ADAA;
+    color: #fc931f;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.3px;
@@ -2656,7 +2640,7 @@ a, button {
 .home-products-eyebrow-line {
     width: 32px;
     height: 1px;
-    background: #BAADAD;
+    background: #fc931f;
 }
 
 .home-products-title {
@@ -2784,7 +2768,7 @@ a, button {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #9A817C;
+    color: #f67608;
     font-size: 10px;
     font-weight: 600;
 }
@@ -2793,13 +2777,13 @@ a, button {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #8D6666;
+    background: #f67608;
     box-shadow: 0 0 0 4px rgba(141, 102, 102, 0.1);
 }
 
 .home-product-content h3 {
     margin: 15px 0 0;
-    color: #362727;
+    color: #053a41;
     font-size: 17px;
     font-weight: 800;
     line-height: 1.9;
@@ -2826,7 +2810,7 @@ a, button {
     margin-top: auto;
     padding-top: 17px;
     border-top: 1px solid #E8E1DE;
-    color: #674040;
+    color: #1c7c84;
     font-size: 10px;
     font-weight: 800;
     text-decoration: none;
@@ -2840,15 +2824,15 @@ a, button {
     height: 31px;
     border: 1px solid #DCCECB;
     border-radius: 50%;
-    color: #674040;
+    color: #1c7c84;
     font-size: 15px;
     transition: all 0.3s ease;
 }
 
 .home-product-link:hover .home-product-link-arrow {
     color: #F4F0EE;
-    background: #674040;
-    border-color: #674040;
+    background: #1c7c84;
+    border-color: #053a41;
     transform: translateX(-4px);
 }
 
@@ -2908,14 +2892,14 @@ a, button {
 }
 
 .home-products-count strong {
-    color: #BAADAD;
+    color: #a9b8b9;
     font-family: Arial, sans-serif;
     font-size: 19px;
     font-weight: 700;
 }
 
 .home-products-count span {
-    color: #C2B3AF;
+    color: #a9b8b9;
     font-size: 10px;
 }
 
@@ -2924,7 +2908,7 @@ a, button {
     align-items: center;
     gap: 18px;
     padding: 10px 12px 10px 17px;
-    border: 1px solid rgba(186, 173, 173, 0.65);
+    border: 1px solid #82b5b9;
     border-radius: 4px 4px 4px 4px;
     color: #F4F0EE;
     background: rgba(255, 255, 255, 0.04);
@@ -2941,22 +2925,22 @@ a, button {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    color: #362727;
-    background: #BAADAD;
+    color: #053a41;
+    background: #82b5b9;
     font-size: 15px;
     transition: all 0.3s ease;
 }
 
 .home-products-more:hover {
-    color: #362727;
-    background: #BAADAD;
-    border-color: #BAADAD;
+    color: #053a41;
+    background: #82b5b9;
+    border-color: #82b5b9;
     transform: translateY(-3px);
 }
 
 .home-products-more:hover .home-products-more-arrow {
     color: #F4F0EE;
-    background: #674040;
+    background: #053a41;
     transform: translateX(-3px);
 }
 
@@ -3233,11 +3217,7 @@ a, button {
     width: min(75%, 250px);
     padding: 22px 25px;
     border-radius: 5px;
-    background: linear-gradient(
-        120deg,
-        #362727,
-        #674040
-    );
+    background: linear-gradient( 125deg, #0f474c, #21686a );
     color: #F4F0EE;
     box-shadow: 0 12px 35px rgba(54, 39, 39, .20);
 }
@@ -3264,14 +3244,14 @@ a, button {
     display: inline-flex;
     align-items: center;
     margin-bottom: 18px;
-    color: #8D6666;
+    color: #fc931f;
     font-size: 12px;
 }
 
 .about-copy .section-title {
     max-width: 620px;
     margin: 0 0 22px;
-    color: #362727;
+    color: #053a41;
     font-size: clamp(25px, 3vw, 38px);
     font-weight: 700;
     line-height: 1.9;
@@ -3312,7 +3292,7 @@ a, button {
     border: 1px solid rgba(141, 102, 102, .25);
     border-radius: 10px;
     background: rgba(255, 255, 255, .45);
-    color: #674040;
+    color: #2a9da6;
     font-size: 19px;
 }
 
@@ -3323,7 +3303,7 @@ a, button {
 .about-point strong {
     display: block;
     margin-bottom: 6px;
-    color: #362727;
+    color: #053a41;
     font-size: 13px;
     line-height: 1.8;
 }
@@ -3505,18 +3485,7 @@ a, button {
     isolation: isolate;
     overflow: hidden;
     padding: 55px 0 110px;
-    background:
-        radial-gradient(
-            ellipse at 80% 15%,
-            rgba(103, 64, 64, 0.25),
-            transparent 42%
-        ),
-        linear-gradient(
-            125deg,
-            #211B1E 0%,
-            #302326 50%,
-            #211C20 100%
-        );
+    background: radial-gradient( ellipse at 80% 15%, #1c7c8485, transparent 42% ), linear-gradient( 125deg, #053a41 0%, #053a41 50%, #053a41 100% );
 }
 
 /* Animated Background */
@@ -3540,14 +3509,14 @@ a, button {
 .articles-glow-one {
     top: -280px;
     right: 12%;
-    background: #A16D68;
+    background: #2a9da6;
     animation: articlesGlowOne 13s ease-in-out infinite alternate;
 }
 
 .articles-glow-two {
     bottom: -330px;
     left: 10%;
-    background: #674040;
+    background: #2a9da6;
     animation: articlesGlowTwo 16s ease-in-out infinite alternate;
 }
 
@@ -3662,7 +3631,7 @@ a, button {
 .articles-eyebrow {
     display: inline-block;
     margin-bottom: 14px;
-    color: #BA9995;
+    color: #f4f0ee59;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -3670,7 +3639,7 @@ a, button {
 
 .articles-heading h2 {
     margin: 0 0 12px;
-    color: #F4F0EE;
+    color: #fff;
     font-size: clamp(27px, 3vw, 36px);
     font-weight: 800;
 }
@@ -3700,8 +3669,8 @@ a, button {
 }
 
 .articles-all-link:hover {
-    background: #674040;
-    border-color: #8D6666;
+    background: #044f58;
+    border-color: #fc931f;
     color: #FFFFFF;
 }
 
@@ -3779,7 +3748,7 @@ a, button {
     bottom: 10px;
     padding: 6px 9px;
     border-radius: 5px;
-    background: rgba(43, 31, 32, 0.82);
+    background: #053a4166;
     color: #FFFFFF;
     font-size: 9px;
     backdrop-filter: blur(8px);
@@ -3793,14 +3762,14 @@ a, button {
 .article-category {
     display: inline-block;
     margin-bottom: 8px;
-    color: #8D6666;
+    color: #2A9da6;
     font-size: 9px;
     font-weight: 800;
 }
 
 .article-content h3 {
     margin: 0 0 9px;
-    color: #362727;
+    color: #053a41;
     font-size: 13px;
     font-weight: 800;
     line-height: 1.9;
@@ -3832,7 +3801,7 @@ a, button {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    color: #674040;
+    color: #053a41;
     font-size: 10px;
     font-weight: 800;
     text-decoration: none;
@@ -4012,11 +3981,7 @@ a, button {
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 22px;
-    background: linear-gradient(
-        125deg,
-        rgba(54, 39, 39, 0.96),
-        rgba(103, 64, 64, 0.94)
-    );
+    background: linear-gradient( 125deg, #1c7c84, #053a41 );
     box-shadow: 0 25px 65px rgba(0, 0, 0, 0.17);
 }
 
@@ -4057,9 +4022,10 @@ a, button {
 
 .contact-eyebrow {
     display: inline-block;
-    margin-bottom: 22px;
-    color: #EADADA;
-    font-size: 12px;
+    margin-bottom: 10px;
+    color: #f67608;
+    font-family: 'kohanBold';
+    font-size: 13px;
     font-weight: 700;
 }
 
@@ -4171,14 +4137,14 @@ a, button {
 }
 
 .contact-form-heading > div > span {
-    color: #8D6666;
+    color: #1c7c84;
     font-size: 10px;
     font-weight: 700;
 }
 
 .contact-form-heading h3 {
     margin: 7px 0 0;
-    color: #362727;
+    color: #053a41;
     font-size: 22px;
     font-weight: 800;
 }
@@ -4209,7 +4175,7 @@ a, button {
 }
 
 .contact-field label {
-    color: #51413D;
+    color: #044f58;
     font-size: 11px;
     font-weight: 700;
 }
@@ -4226,7 +4192,7 @@ a, button {
     border-radius: 8px;
     outline: none;
     background: #FFFFFF;
-    color: #362727;
+    color: #053a41;
     font-family: inherit;
     font-size: 11px;
     transition:
@@ -4266,8 +4232,8 @@ a, button {
 .contact-field input:focus,
 .contact-field select:focus,
 .contact-field textarea:focus {
-    border-color: #8D6666;
-    box-shadow: 0 0 0 3px rgba(141, 102, 102, 0.11);
+    border-color: #2a9da6;
+    box-shadow: 0 0 0 3px #658a8d24;
     background: #FFFEFD;
 }
 
@@ -4288,7 +4254,7 @@ a, button {
     margin-top: 22px;
     border: none;
     border-radius: 8px;
-    background: linear-gradient(110deg, #674040, #8D6666);
+    background: #f67608;
     color: #FFFFFF;
     font-family: inherit;
     font-size: 12px;
@@ -4451,11 +4417,7 @@ a, button {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        135deg,
-        rgba(103, 64, 64, .72),
-        rgba(54, 39, 39, .48)
-    );
+    background: linear-gradient( 135deg, #044f588a, #044f588a );
     mix-blend-mode: multiply;
     pointer-events: none;
 }

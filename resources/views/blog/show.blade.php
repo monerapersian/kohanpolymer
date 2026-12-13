@@ -9,10 +9,10 @@
     /* Blog Article Page */
 
     .blog-article-page {
-        --article-primary: #674040;
-        --article-dark: #362727;
-        --article-mid: #8d6666;
-        --article-gray: #baadad;
+        --article-primary: #1c7c84;
+        --article-dark: #053a41;
+        --article-mid: #2a9da6;
+        --article-gray: #aeb9bb;
         --article-paper: #F4F0EE;
 
         background: var(--article-paper);
@@ -34,9 +34,9 @@
         padding: 65px 0 75px;
 
         background:
-            radial-gradient(ellipse at 12% 15%, #362727, transparent 35%),
-            radial-gradient(ellipse at 90% 90%, #362727, transparent 38%),
-            linear-gradient(125deg, #362727, #362727 55%, #674040);
+            radial-gradient(ellipse at 12% 15%, #044f58, transparent 35%),
+            radial-gradient(ellipse at 90% 90%, #053a41, transparent 38%),
+            linear-gradient(125deg, #053a41, #011e22 55%, #053a41)
     }
 
     .blog-article-hero::before {
@@ -63,7 +63,7 @@
         top: -350px;
         left: -180px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(87, 43, 46, 0.35), #3f2829e0 68%);
+        background: radial-gradient(circle, #2c53581f, #053a41b8 68%);
         filter: blur(25px);
         animation: blogHeroLight 13s ease-in-out infinite alternate;
     }
@@ -113,7 +113,7 @@
         gap: 11px;
         margin-bottom: 20px;
 
-        color: #d5b9b2;
+        color: #fc931f;
         font-size: 10px;
         font-weight: 800;
         letter-spacing: 3px;
@@ -122,7 +122,7 @@
     .blog-article-eyebrow span {
         width: 25px;
         height: 2px;
-        background: #c5a6a0;
+        background: #fc931f;
     }
 
     .blog-article-hero h1 {
@@ -260,7 +260,7 @@
     }
 
     .blog-article-body {
-        color: #554846;
+        color: #272e30;
         font-size: 15px;
         line-height: 2.7;
         overflow-wrap: anywhere;
@@ -464,7 +464,7 @@
         justify-content: center;
         border-radius: 14px;
         background: rgba(141, 102, 102, 0.12);
-        color: #674040;
+        color: #053a41;
         margin-bottom: 20px;
     }
 

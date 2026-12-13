@@ -24,19 +24,8 @@
         isolation: isolate;
         overflow: hidden;
         padding: 80px 0 0;
-        background:
-            radial-gradient(
-                ellipse at 80% 15%,
-                rgba(141, 102, 102, .2),
-                transparent 42%
-            ),
-            linear-gradient(
-                135deg,
-                #422124 0%,
-                #261b1b 50%,
-                #422124 100%
-            );
-        color: #f4eeee;
+        background: radial-gradient( ellipse at 80% 15%, #8d666633, transparent 42% ), linear-gradient( 135deg, #044f58 0%, #053a41 50%, #044f58 100% );
+        color: #eaf2f3;
     }
 
     /* Background Effects */
@@ -240,7 +229,7 @@
         height: 2px;
         margin-top: 21px;
         border-radius: 10px;
-        background: linear-gradient(90deg, #baadad, #674040);
+        background: linear-gradient(90deg, #f17a1500, #f67608);
     }
 
     .site-footer .footer-brand-caption {
@@ -282,10 +271,10 @@
         width: 34px;
         height: 34px;
         flex: 0 0 34px;
-        border: 1px solid rgba(186,173,173,.25);
+        border: 1px solid #3e5d62;
         border-radius: 10px;
-        background: rgba(141,102,102,.16);
-        color: #baadad;
+        background: #244a50c7;
+        color: #b0bdbf;
         transition: .3s ease;
     }
 
@@ -295,9 +284,9 @@
     }
 
     .site-footer .footer-column:hover .footer-heading-icon {
-        background: rgba(141,102,102,.35);
-        border-color: rgba(186,173,173,.5);
-        box-shadow: 0 0 15px rgba(141,102,102,.2);
+        background: #053a41;
+        border-color: rgb(169 183 185);
+        box-shadow: 0 0 15px rgb(97 132 137);
         transform: translateY(-3px);
     }
 
@@ -379,9 +368,9 @@
     }
 
     .site-footer .footer-contact p:hover .footer-contact-icon {
-        background: #674040;
+        background: #f67608c2;
         color: #fff;
-        box-shadow: 0 0 12px rgba(141,102,102,.3);
+        box-shadow: 0 0 12px rgb(188 106 24 / 17%);
     }
 
     .site-footer .footer-contact a {
