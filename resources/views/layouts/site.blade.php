@@ -17,7 +17,7 @@
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
-    <link rel="icon" type="image/png" href="{{ asset('img/kohan-logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('img/kpa-circle.png') }}">
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
@@ -114,7 +114,7 @@
             max-width: 1380px;
             margin-inline: auto;
             min-height: 76px;
-            padding: 12px 22px;
+            padding: 5px 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -122,7 +122,7 @@
             border: 1px solid #f67608;
             border-radius: 20px;
             color: #044f58;
-            background: #ffffffe8;
+            background: #ffffff;
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             box-shadow: 0 12px 40px rgb(25 41 43 / 18%);
@@ -144,19 +144,18 @@
         .brand-symbol {
             display: grid;
             place-items: center;
-            width: 43px;
-            height: 43px;
+            height: 60px;
+            padding: 2px;
             border: 1px solid rgba(255,255,255,.4);
             border-radius: 13px;
             color: white;
             font-size: 19px;
             font-weight: 900;
-            transform: rotate(-5deg);
             transition: transform .4s;
         }
 
         .brand:hover .brand-symbol {
-            transform: rotate(5deg) scale(1.06);
+            transform: scale(1.06);
         }
 
         .brand-name {

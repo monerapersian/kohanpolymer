@@ -19,7 +19,7 @@
 
     {{-- Page Header --}}
     <div>
-        <h1 class="kohan-bold text-xl text-[#362727]">تنظیمات حساب کاربری</h1>
+        <h1 class="kohan-bold text-xl text-[#020c0f]">تنظیمات حساب کاربری</h1>
         <p class="mt-2 text-sm text-[#8B827E]">
             مشاهده مشخصات حساب، گزارش پورسانت‌ها و تغییر رمز عبور
         </p>
@@ -36,7 +36,7 @@
     <div class="rounded-2xl border border-[#E8E1DE] bg-white p-5 shadow-sm sm:p-6">
 
         <div class="mb-6">
-            <h2 class="kohan-bold text-base text-[#362727]">مشخصات حساب</h2>
+            <h2 class="kohan-bold text-base text-[#020c0f]">مشخصات حساب</h2>
             <p class="mt-1 text-xs text-[#8B827E]">
                 اطلاعات حساب کاربری شما
             </p>
@@ -46,28 +46,28 @@
 
             <div>
                 <label class="mb-2 block text-xs text-[#8B827E]">نام مدیر</label>
-                <div class="rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727]">
+                <div class="rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#020c0f]">
                     {{ $user->name }}
                 </div>
             </div>
 
             <div>
                 <label class="mb-2 block text-xs text-[#8B827E]">ایمیل</label>
-                <div class="rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727]">
+                <div class="rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#020c0f]">
                     {{ $user->email }}
                 </div>
             </div>
 
             <div>
                 <label class="mb-2 block text-xs text-[#8B827E]">نقش کاربری</label>
-                <div class="rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727]">
+                <div class="rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#020c0f]">
                     {{ $roleLabels[$user->role] ?? 'مدیر' }}
                 </div>
             </div>
 
             <div>
                 <label class="mb-2 block text-xs text-[#8B827E]">تاریخ عضویت</label>
-                <div class="rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727]">
+                <div class="rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#020c0f]">
                     {{ $joinedAt }}
                 </div>
             </div>
@@ -82,7 +82,7 @@
 
             <div class="border-b border-[#EEE8E5] px-5 py-5 sm:px-6">
                 <div>
-                    <h2 class="kohan-bold text-base text-[#362727]">
+                    <h2 class="kohan-bold text-base text-[#020c0f]">
                         گزارش پورسانت‌های من
                     </h2>
                     <p class="mt-1 text-xs text-[#9A8E89]">
@@ -96,7 +96,7 @@
 
                 <div class="rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] p-4">
                     <p class="text-xs text-[#827875]">مجموع کل پورسانت‌ها</p>
-                    <p class="mt-2 text-lg text-[#362727] kohan-bold">
+                    <p class="mt-2 text-lg text-[#020c0f] kohan-bold">
                         {{ \App\Support\NumberHelper::toPersian(number_format((float) $totalCommission)) }}
                     </p>
                     <p class="mt-1 text-xs text-[#9A8E89]">تومان</p>
@@ -155,7 +155,7 @@
                                     id="commission-search"
                                     value="{{ request('commission_search') }}"
                                     placeholder="جست‌وجو بر اساس شماره سند..."
-                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white py-3 pr-10 pl-4 text-sm text-[#362727] outline-none transition placeholder:text-[#B5AAA6] focus:border-[#8d6666] focus:ring-2 focus:ring-[#baadad]/30"
+                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white py-3 pr-10 pl-4 text-sm text-[#020c0f] outline-none transition placeholder:text-[#B5AAA6] focus:border-[#053a41] focus:ring-2 focus:ring-[#baadad]/30"
                                 >
                             </div>
 
@@ -173,7 +173,7 @@
                             <select
                                 name="commission_status"
                                 id="commission-status"
-                                class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#baadad]/30"
+                                class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#baadad]/30"
                             >
                                 <option value="">همه وضعیت‌ها</option>
                                 <option value="paid" @selected(request('commission_status') === 'paid')>
@@ -199,7 +199,7 @@
                                 name="commission_date_from"
                                 id="commission-date-from"
                                 :value="request('commission_date_from')"
-                                class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#baadad]/30"
+                                class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#baadad]/30"
                             />
 
                             @error('commission_date_from')
@@ -217,7 +217,7 @@
                                 name="commission_date_to"
                                 id="commission-date-to"
                                 :value="request('commission_date_to')"
-                                class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#baadad]/30"
+                                class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#baadad]/30"
                             />
 
                             @error('commission_date_to')
@@ -238,7 +238,7 @@
 
                         <button
                             type="submit"
-                            class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#674040] px-6 py-3 text-sm text-white transition hover:bg-[#8d6666] kohan-bold"
+                            class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#044f58] px-6 py-3 text-sm text-white transition hover:bg-[#8d6666] kohan-bold"
                         >
                             <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
                                 <circle cx="11" cy="11" r="7"/>
@@ -293,7 +293,7 @@
                                     {{-- Document --}}
                                     <td class="px-5 py-4 sm:px-6">
                                         @if($commissionInvoice)
-                                            <div class="text-[#362727] kohan-bold">
+                                            <div class="text-[#020c0f] kohan-bold">
                                                 {{ $documentType }} {{ $documentFormality }}
                                             </div>
 
@@ -319,7 +319,7 @@
                                     </td>
 
                                     {{-- Amount --}}
-                                    <td class="whitespace-nowrap px-5 py-4 text-[#362727] kohan-bold">
+                                    <td class="whitespace-nowrap px-5 py-4 text-[#020c0f] kohan-bold">
                                         {{ \App\Support\NumberHelper::toPersian(number_format((float) $commission->amount)) }}
                                     </td>
 
@@ -407,7 +407,7 @@
                         </svg>
                     </div>
 
-                    <p class="mt-4 text-sm text-[#362727] kohan-bold">
+                    <p class="mt-4 text-sm text-[#020c0f] kohan-bold">
                         @if(
                             request()->filled('commission_search') ||
                             request()->filled('commission_date_from') ||
@@ -445,7 +445,7 @@
     <div class="rounded-2xl border border-[#E8E1DE] bg-white p-5 shadow-sm sm:p-6">
 
         <div class="mb-6">
-            <h2 class="kohan-bold text-base text-[#362727]">تغییر رمز عبور</h2>
+            <h2 class="kohan-bold text-base text-[#020c0f]">تغییر رمز عبور</h2>
             <p class="mt-1 text-xs text-[#8B827E]">
                 برای تغییر رمز عبور، ابتدا رمز فعلی خود را وارد کنید.
             </p>
@@ -456,7 +456,7 @@
             @method('PUT')
 
             <div>
-                <label for="current_password" class="mb-2 block text-sm text-[#362727]">
+                <label for="current_password" class="mb-2 block text-sm text-[#020c0f]">
                     رمز عبور فعلی
                 </label>
 
@@ -466,7 +466,7 @@
                     id="current_password"
                     autocomplete="current-password"
                     required
-                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                 >
 
                 @error('current_password')
@@ -475,7 +475,7 @@
             </div>
 
             <div>
-                <label for="password" class="mb-2 block text-sm text-[#362727]">
+                <label for="password" class="mb-2 block text-sm text-[#020c0f]">
                     رمز عبور جدید
                 </label>
 
@@ -485,7 +485,7 @@
                     id="password"
                     autocomplete="new-password"
                     required
-                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                 >
 
                 @error('password')
@@ -494,7 +494,7 @@
             </div>
 
             <div>
-                <label for="password_confirmation" class="mb-2 block text-sm text-[#362727]">
+                <label for="password_confirmation" class="mb-2 block text-sm text-[#020c0f]">
                     تکرار رمز عبور جدید
                 </label>
 
@@ -504,7 +504,7 @@
                     id="password_confirmation"
                     autocomplete="new-password"
                     required
-                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                 >
             </div>
 
@@ -519,7 +519,7 @@
             <div class="flex justify-start border-t border-[#EEE8E5] pt-5">
                 <button
                     type="submit"
-                    class="inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-xl bg-[#674040] px-6 text-sm text-white transition hover:bg-[#362727] active:scale-[0.98] kohan-bold"
+                    class="inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-xl bg-[#044f58] px-6 text-sm text-white transition hover:bg-[#053a41] active:scale-[0.98] kohan-bold"
                 >
                     تغییر رمز عبور
                 </button>

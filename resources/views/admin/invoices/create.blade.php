@@ -46,7 +46,7 @@
         <div class="relative z-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
 
             <div>
-                <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs text-white/80 backdrop-blur-sm">
+                <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs text-[#f67608] backdrop-blur-sm">
                     مدیریت اسناد مالی
                 </span>
 
@@ -96,14 +96,14 @@
         <section class="space-y-5 rounded-2xl border border-[#E8E1DE] bg-white p-5 shadow-sm sm:p-6">
 
             <div class="flex items-center gap-3">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#674040]">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#053a41]/10 text-[#053a41]">
                     <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8">
                         <path d="M7 3h7l5 5v13H5V3h2Z" stroke-linejoin="round"/>
                         <path d="M14 3v6h5M8 13h8M8 17h8" stroke-linecap="round"/>
                     </svg>
                 </span>
 
-                <h2 class="text-lg text-[#362727] kohan-bold">
+                <h2 class="text-lg text-[#020c0f] kohan-bold">
                     اطلاعات سند
                 </h2>
             </div>
@@ -120,7 +120,7 @@
                         id="type"
                         name="type"
                         required
-                        class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666]"
+                        class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41]"
                     >
                         <option value="invoice" @selected(old('type', $invoice->type ?? 'invoice') === 'invoice')>
                             فاکتور
@@ -144,7 +144,7 @@
                         autocomplete="off"
                         value="{{ $selectedCustomer?->name ?? '' }}"
                         placeholder="نام مشتری را جست‌وجو کنید..."
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#020c0f] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41] focus:bg-white"
                         required
                     >
 
@@ -157,7 +157,7 @@
 
                     <div
                         id="customer-results"
-                        class="absolute inset-x-0 top-full z-20 mt-1 hidden max-h-56 overflow-y-auto rounded-xl border border-[#E8E1DE] bg-white shadow-xl text-[#362727]"
+                        class="absolute inset-x-0 top-full z-20 mt-1 hidden max-h-56 overflow-y-auto rounded-xl border border-[#E8E1DE] bg-white shadow-xl text-[#020c0f]"
                     ></div>
 
                     <p id="customer-message" class="mt-2 hidden text-xs text-rose-600">
@@ -176,7 +176,7 @@
                         id="issue_date"
                         :value="old('issue_date', isset($invoice) ? $invoice->issue_date?->format('Y-m-d') : now()->format('Y-m-d'))"
                         placeholder="انتخاب تاریخ صدور"
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666]"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41]"
                     />
                 </div>
 
@@ -192,7 +192,7 @@
                         id="valid_until"
                         :value="old('valid_until', isset($invoice) ? $invoice->valid_until?->format('Y-m-d') : now()->format('Y-m-d'))"
                         placeholder="انتخاب تاریخ "
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666]"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41]"
                     />
 
                     <p class="mt-1 text-xs text-[#A99D98]">
@@ -213,7 +213,7 @@
                         value="{{ old('payment_type', $invoice->payment_type ?? '') }}"
                         maxlength="100"
                         placeholder="مثلاً نقدی، اعتباری یا توافقی"
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666]"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#020c0f] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41]"
                     >
                 </div>
 
@@ -227,25 +227,25 @@
                         id="description"
                         name="description"
                         rows="2"
-                        class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666]"
+                        class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41]"
                     >{{ old('description', $invoice->description ?? '') }}</textarea>
                 </div>
 
             </div>
 
             {{-- Formal Document --}}
-            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] p-4 transition hover:border-[#d6c5c2]">
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] p-4 transition hover:border-[#053a41]/20">
 
                 <input
                     type="checkbox"
                     name="is_formal"
                     value="0"
                     @checked(old('is_formal', isset($invoice) && !$invoice->is_formal ? '0' : '') === '0')
-                    class="mt-0.5 h-4 w-4 cursor-pointer accent-[#542b2e]"
+                    class="mt-0.5 h-4 w-4 cursor-pointer accent-[#044f58]"
                 >
 
                 <span>
-                    <span class="block text-sm text-[#362727] kohan-bold">
+                    <span class="block text-sm text-[#020c0f] kohan-bold">
                         ثبت غیر رسمی
                     </span>
 
@@ -263,13 +263,13 @@
 
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#674040]">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#053a41]/10 text-[#053a41]">
                         <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8">
                             <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke-linecap="round"/>
                         </svg>
                     </span>
 
-                    <h2 class="text-lg text-[#362727] kohan-bold">
+                    <h2 class="text-lg text-[#020c0f] kohan-bold">
                         اقلام سند
                     </h2>
                 </div>
@@ -277,7 +277,7 @@
                 <button
                     type="button"
                     id="add-item"
-                    class="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-2 text-sm text-[#674040] transition hover:border-[#d6c5c2] hover:bg-[#F3E9E9] kohan-bold"
+                    class="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-2 text-sm text-[#053a41] transition hover:border-[#d6c5c2] hover:bg-[#053a41]/10 kohan-bold"
                 >
                     <span class="text-lg">+</span>
                     افزودن ردیف
@@ -300,7 +300,7 @@
                 </div>
 
                 <div class="mt-3 border-t border-[#E8E1DE] pt-3">
-                    <label for="discount_amount" class="mb-2 block text-sm text-[#674040]">
+                    <label for="discount_amount" class="mb-2 block text-sm text-[#053a41]">
                         تخفیف (ریال)
                     </label>
 
@@ -313,7 +313,7 @@
                         step="1"
                         value="{{ old('discount_amount', $invoice->discount_amount ?? 0) }}"
                         placeholder="مبلغ تخفیف به ریال"
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                     >
 
                     <p class="mt-1 text-xs text-[#A99D98]">
@@ -325,9 +325,9 @@
                     </p>
                 </div>
 
-                <div class="mt-3 flex justify-between gap-4 border-t border-[#E8E1DE] pt-4 text-[#362727] kohan-bold">
+                <div class="mt-3 flex justify-between gap-4 border-t border-[#E8E1DE] pt-4 text-[#020c0f] kohan-bold">
                     <span>مبلغ نهایی پس از تخفیف</span>
-                    <span id="grand-total-display" class="text-lg text-[#542b2e]">
+                    <span id="grand-total-display" class="text-lg text-[#053a41]">
                         ۰ ریال
                     </span>
                 </div>
@@ -341,13 +341,13 @@
 
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#674040]">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#053a41]/10 text-[#053a41]">
                         <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8">
                             <path d="M8 4h13v16H3V4h5ZM7 9h10M7 13h10M7 17h6" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </span>
 
-                    <h2 class="text-lg text-[#362727] kohan-bold">
+                    <h2 class="text-lg text-[#020c0f] kohan-bold">
                         متن‌ها و توضیحات تکمیلی
                     </h2>
                 </div>
@@ -355,7 +355,7 @@
                 <button
                     type="button"
                     id="add-note"
-                    class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-2 text-sm text-[#674040] transition hover:border-[#d6c5c2] hover:bg-[#F3E9E9] kohan-bold"
+                    class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-2 text-sm text-[#053a41] transition hover:border-[#d6c5c2] hover:bg-[#053a41]/10 kohan-bold"
                 >
                     <span class="text-lg">+</span>
                     افزودن متن
@@ -371,7 +371,7 @@
 
             <a
                 href="{{ route('admin.invoices.index') }}"
-                class="cursor-pointer rounded-xl border border-[#E8E1DE] px-6 py-3 text-center text-sm text-[#827875] transition hover:bg-[#FAF8F7] hover:text-[#542b2e] kohan-bold"
+                class="cursor-pointer rounded-xl border border-[#E8E1DE] px-6 py-3 text-center text-sm text-[#827875] transition hover:bg-[#FAF8F7] hover:text-[#053a41] kohan-bold"
             >
                 انصراف
             </a>
@@ -379,7 +379,7 @@
             <button
                 type="submit"
                 id="submit-invoice"
-                class="cursor-pointer rounded-xl bg-[#542b2e] px-8 py-3 text-sm text-white transition hover:bg-[#674040] kohan-bold"
+                class="cursor-pointer rounded-xl bg-[#053a41] px-8 py-3 text-sm text-white transition hover:bg-[#044f58] kohan-bold"
             >
                 {{ $isEditing ? 'ذخیره تغییرات' : 'ثبت سند' }}
             </button>
@@ -502,7 +502,7 @@
 
             row.innerHTML = `
                 <div class="mb-5 flex items-center justify-between gap-3">
-                    <h3 class="text-sm text-[#362727] kohan-bold">
+                    <h3 class="text-sm text-[#020c0f] kohan-bold">
                         ردیف <span class="item-number">${index + 1}</span>
                     </h3>
 
@@ -526,7 +526,7 @@
                             required
                             maxlength="500"
                             value="${escapeHtml(data.description || '')}"
-                            class="item-description w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#A99D98] focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                            class="item-description w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#020c0f] outline-none transition placeholder:text-[#A99D98] focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                         >
                     </div>
 
@@ -539,7 +539,7 @@
                             min="0.001"
                             step="0.001"
                             value="${escapeHtml(data.quantity ?? 1)}"
-                            class="item-quantity w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                            class="item-quantity w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                         >
                     </div>
 
@@ -550,7 +550,7 @@
                             maxlength="50"
                             value="${escapeHtml(data.unit || '')}"
                             placeholder="عدد، کیلوگرم..."
-                            class="w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#A99D98] focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                            class="w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#020c0f] outline-none transition placeholder:text-[#A99D98] focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                         >
                     </div>
 
@@ -562,7 +562,7 @@
                             min="0"
                             step="0.001"
                             value="${escapeHtml(data.width || '')}"
-                            class="w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                            class="w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                         >
                     </div>
 
@@ -574,7 +574,7 @@
                             min="0"
                             step="0.001"
                             value="${escapeHtml(data.thickness || '')}"
-                            class="w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                            class="w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                         >
                     </div>
 
@@ -587,7 +587,7 @@
                             min="0"
                             step="1"
                             value="${escapeHtml(data.unit_price ?? 0)}"
-                            class="item-price w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                            class="item-price w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                         >
                     </div>
 
@@ -601,13 +601,13 @@
                             max="100"
                             step="0.01"
                             value="${escapeHtml(data.vat_percent ?? 0)}"
-                            class="item-vat w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                            class="item-vat w-full rounded-xl border border-[#E8E1DE] bg-white px-3 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                         >
                     </div>
 
                     <div class="sm:col-span-2 flex flex-col justify-center rounded-xl border border-[#E8E1DE] bg-white px-4 py-3">
                         <p class="text-xs text-[#827875]">جمع ردیف با مالیات</p>
-                        <p class="item-total mt-2 text-base text-[#542b2e] kohan-bold">۰ ریال</p>
+                        <p class="item-total mt-2 text-base text-[#053a41] kohan-bold">۰ ریال</p>
                     </div>
 
                 </div>
@@ -695,7 +695,7 @@
             textarea.placeholder = 'متن یا توضیحات تکمیلی...';
             textarea.value = value;
 
-            textarea.className = 'min-w-0 flex-1 rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#A99D98] focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10';
+            textarea.className = 'min-w-0 flex-1 rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#020c0f] outline-none transition placeholder:text-[#A99D98] focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10';
 
             const remove = document.createElement('button');
             remove.type = 'button';

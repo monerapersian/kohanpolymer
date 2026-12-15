@@ -5,7 +5,7 @@
 @section('content')
 
             <!-- Dashboard Hero -->
-            <section class="relative isolate overflow-hidden rounded-[28px] border border-[#a66f72]/40 bg-[#362727] p-6 shadow-[0_12px_40px_rgba(54,39,39,0.2)] sm:p-8">
+            <section class="relative isolate overflow-hidden rounded-[28px] border border-[#044f58]/40 bg-[#053a41] p-6 shadow-[0_12px_40px_rgba(54,39,39,0.2)] sm:p-8">
 
                 <!-- Animated Background -->
                 <div class="hero-animated-bg pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[28px]">
@@ -31,11 +31,11 @@
                     <div class="max-w-2xl">
 
                         <!-- Brand Badge -->
-                        <div class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.09] px-4 py-2.5 text-xs text-[#eadcda] shadow-[0_4px_20px_rgba(0,0,0,0.08)] backdrop-blur-md">
+                        <div class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.09] px-4 py-2.5 text-xs text-[#fc931f] shadow-[0_4px_20px_rgba(0,0,0,0.08)] backdrop-blur-md">
 
                             <span class="relative flex h-2.5 w-2.5">
-                                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#baadad] opacity-50"></span>
-                                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#baadad]"></span>
+                                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#fc931f] opacity-50"></span>
+                                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#fc931f]"></span>
                             </span>
 
                             پنل مدیریت کهن پلیمر البرز
@@ -58,7 +58,7 @@
                             <!-- Primary Action -->
                             <a
                                 href="{{ route('admin.invoices.create') }}"
-                                class="inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border border-white/15 bg-[#a66f72] px-5 py-3 text-sm text-white shadow-[0_6px_20px_rgba(0,0,0,0.2)] transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-[#b77d80] hover:shadow-[0_10px_25px_rgba(0,0,0,0.25)] kohan-bold"
+                                class="inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border border-white/15 bg-[#f67608] px-5 py-3 text-sm text-white shadow-[0_6px_20px_rgba(0,0,0,0.2)] transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-[#fc931f] hover:shadow-[0_10px_25px_rgba(0,0,0,0.25)] kohan-bold"
                             >
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                     <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
@@ -86,7 +86,7 @@
                     <div class="flex min-w-[250px] items-center gap-4 rounded-2xl border border-white/20 bg-white/[0.10] p-5 shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-xl">
 
                         <!-- Calendar Icon -->
-                        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-[#a66f72] text-white shadow-[0_5px_18px_rgba(0,0,0,0.15)]">
+                        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-[#1c7c84] text-white shadow-[0_5px_18px_rgba(0,0,0,0.15)]">
 
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                                 <rect x="3" y="5" width="18" height="16" rx="2"/>
@@ -107,7 +107,7 @@
                                 در حال دریافت تاریخ...
                             </p>
 
-                            <p id="dashboard-weekday" class="kohan-bold mt-1 text-xs text-[#d7bfc0]"></p>
+                            <p id="dashboard-weekday" class="kohan-bold mt-1 text-xs text-[#55f1fd]"></p>
 
                         </div>
 
@@ -123,7 +123,7 @@
                 <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
 
                     <div>
-                        <h2 class="kohan-bold text-xl text-[#362727]">
+                        <h2 class="kohan-bold text-xl text-[#053a41]">
                             وضعیت کلی مجموعه
                         </h2>
 
@@ -132,8 +132,8 @@
                         </p>
                     </div>
 
-                    <span class="inline-flex items-center gap-2 rounded-xl border border-[#E8E1DE] bg-white px-4 py-2.5 text-xs text-[#8d6666] shadow-[0_3px_12px_rgba(54,39,39,0.03)]">
-                        <span class="h-1.5 w-1.5 rounded-full bg-[#a66f72]"></span>
+                    <span class="inline-flex items-center gap-2 rounded-xl border border-[#E8E1DE] bg-white px-4 py-2.5 text-xs text-[#f67608] shadow-[0_3px_12px_rgba(54,39,39,0.03)]">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#f67608]"></span>
                         آمار به روز
                     </span>
 
@@ -154,7 +154,7 @@
                                     مدیران فعال
                                 </p>
 
-                                <p class="kohan-bold mt-4 text-3xl tracking-tight text-[#362727]">
+                                <p class="kohan-bold mt-4 text-3xl tracking-tight text-[#053a41]">
                                     {{ \App\Support\NumberHelper::toPersian($activeManagers) }}
                                 </p>
 
@@ -204,7 +204,7 @@
                                     پیش‌فاکتورهای فعال
                                 </p>
 
-                                <p class="kohan-bold mt-4 text-3xl tracking-tight text-[#362727]">
+                                <p class="kohan-bold mt-4 text-3xl tracking-tight text-[#053a41]">
                                     {{ \App\Support\NumberHelper::toPersian($activeProformas) }}
                                 </p>
 
@@ -254,7 +254,7 @@
                                     مشتریان ثبت‌شده
                                 </p>
 
-                                <p class="kohan-bold mt-4 text-3xl tracking-tight text-[#362727]">
+                                <p class="kohan-bold mt-4 text-3xl tracking-tight text-[#053a41]">
                                     {{ \App\Support\NumberHelper::toPersian($totalCustomers) }}
                                 </p>
 
@@ -304,7 +304,7 @@
                                     محصولات ثبت‌شده
                                 </p>
 
-                                <p class="kohan-bold mt-4 text-3xl tracking-tight text-[#362727]">
+                                <p class="kohan-bold mt-4 text-3xl tracking-tight text-[#053a41]">
                                     {{ \App\Support\NumberHelper::toPersian($totalProducts) }}
                                 </p>
 
@@ -359,7 +359,7 @@
                     <div class="relative flex flex-wrap items-center justify-between gap-3">
 
                         <div>
-                            <h2 class="kohan-bold text-lg text-[#362727]">
+                            <h2 class="kohan-bold text-lg text-[#053a41]">
                                 بازدید سایت
                             </h2>
 
@@ -368,7 +368,7 @@
                             </p>
                         </div>
 
-                        <div class="inline-flex items-center gap-2 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-3 py-2.5 text-xs text-[#8d6666]">
+                        <div class="inline-flex items-center gap-2 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-3 py-2.5 text-xs text-[#044f58]">
 
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                                 <rect x="3" y="5" width="18" height="16" rx="2"/>
@@ -382,7 +382,7 @@
                     </div>
 
                     <!-- Total Website Visits -->
-                    <div class="relative mt-6 overflow-hidden rounded-2xl border border-[#674040]/20 bg-gradient-to-l from-[#362727] via-[#542b2e] to-[#674040] p-5 shadow-[0_8px_25px_rgba(84,43,46,0.12)] sm:p-6">
+                    <div class="relative mt-6 overflow-hidden rounded-2xl border border-[#674040]/20 bg-gradient-to-l from-[#020c0f] via-[#044f58] to-[#053a41] p-5 shadow-[0_8px_25px_rgba(84,43,46,0.12)] sm:p-6">
 
                         <div class="pointer-events-none absolute -left-10 -top-16 h-48 w-48 rounded-full bg-[#baadad]/20 blur-3xl"></div>
 
@@ -431,7 +431,7 @@
                                 بازدید از محصولات
                             </div>
 
-                            <p class="kohan-bold mt-3 text-2xl text-[#362727]">
+                            <p class="kohan-bold mt-3 text-2xl text-[#053a41]">
                                 {{ \App\Support\NumberHelper::toPersian(number_format($productVisits30Days ?? 0)) }}
 
                                 <span class="text-xs text-[#918783]">
@@ -448,7 +448,7 @@
                                 بازدید از مقالات
                             </div>
 
-                            <p class="kohan-bold mt-3 text-2xl text-[#362727]">
+                            <p class="kohan-bold mt-3 text-2xl text-[#053a41]">
                                 {{ \App\Support\NumberHelper::toPersian(number_format($blogVisits30Days ?? 0)) }}
 
                                 <span class="text-xs text-[#918783]">
@@ -467,7 +467,7 @@
                 <div class="rounded-2xl border border-[#E8E1DE] bg-white p-5 shadow-[0_5px_20px_rgba(54,39,39,0.035)] sm:p-6">
 
                     <div>
-                        <h2 class="kohan-bold text-lg text-[#362727]">
+                        <h2 class="kohan-bold text-lg text-[#053a41]">
                             نیازمند پیگیری
                         </h2>
 
@@ -493,7 +493,7 @@
 
                             <div class="min-w-0 flex-1">
 
-                                <p class="text-sm text-[#362727] kohan-bold">
+                                <p class="text-sm text-[#053a41] kohan-bold">
                                     پیش‌فاکتورهای نزدیک به انقضا
                                 </p>
 
@@ -525,7 +525,7 @@
 
                             <div class="min-w-0 flex-1">
 
-                                <p class="text-sm text-[#362727] kohan-bold">
+                                <p class="text-sm text-[#053a41] kohan-bold">
                                     درخواست‌های مشاهده‌نشده
                                 </p>
 
@@ -557,7 +557,7 @@
 
                             <div class="min-w-0 flex-1">
 
-                                <p class="text-sm text-[#362727] kohan-bold">
+                                <p class="text-sm text-[#053a41] kohan-bold">
                                     مشتریان جدید
                                 </p>
 
@@ -592,7 +592,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-3">
 
                         <div>
-                            <h2 class="kohan-bold text-lg text-[#362727]">
+                            <h2 class="kohan-bold text-lg text-[#053a41]">
                                 آخرین فعالیت‌ها
                             </h2>
 
@@ -603,7 +603,7 @@
 
                         <a
                             href="{{ route('admin.activity-logs.index') }}"
-                            class="rounded-lg px-3 py-2 text-xs text-[#8d6666] transition duration-300 hover:bg-[#F3E9E9] hover:text-[#542b2e]"
+                            class="rounded-lg px-3 py-2 text-xs text-[#1c7c84] transition duration-300 hover:bg-[#2a9da6] hover:text-[#053a41]"
                         >
                             همه فعالیت‌ها ←
                         </a>
@@ -617,7 +617,7 @@
 
                             <div class="flex items-start gap-3 py-4 first:pt-0 last:pb-0">
 
-                                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] text-[#8d6666]">
+                                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] text-[#1c7c84]">
 
                                     <svg
                                         class="h-5 w-5"
@@ -635,7 +635,7 @@
 
                                 <div class="min-w-0 flex-1">
 
-                                    <p class="kohan-bold text-sm leading-7 text-[#362727]">
+                                    <p class="kohan-bold text-sm leading-7 text-[#053a41]">
                                         {{ $activity->description ?: $activity->action }}
                                     </p>
 
@@ -689,7 +689,7 @@
                 >
 
                     <div>
-                        <h2 class="kohan-bold text-lg text-[#362727]">
+                        <h2 class="kohan-bold text-lg text-[#053a41]">
                             دسترسی سریع
                         </h2>
 
@@ -721,7 +721,7 @@
 
                             </div>
 
-                            <p class="kohan-bold mt-4 text-sm text-[#362727]">
+                            <p class="kohan-bold mt-4 text-sm text-[#053a41]">
                                 صدور فاکتور
                             </p>
 
@@ -754,7 +754,7 @@
 
                             </div>
 
-                            <p class="kohan-bold mt-4 text-sm text-[#362727]">
+                            <p class="kohan-bold mt-4 text-sm text-[#053a41]">
                                 ثبت مقاله
                             </p>
 
@@ -788,7 +788,7 @@
 
                             </div>
 
-                            <p class="kohan-bold mt-4 text-sm text-[#362727]">
+                            <p class="kohan-bold mt-4 text-sm text-[#053a41]">
                                 ثبت مشتری
                             </p>
 
@@ -821,7 +821,7 @@
 
                             </div>
 
-                            <p class="kohan-bold mt-4 text-sm text-[#362727]">
+                            <p class="kohan-bold mt-4 text-sm text-[#053a41]">
                                 افزودن محصول
                             </p>
 

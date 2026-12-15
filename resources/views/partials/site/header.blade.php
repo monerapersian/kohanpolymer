@@ -9,7 +9,7 @@
         >
             @if (isset($content) && $content?->logo)
                 <img
-                    src="{{ \Illuminate\Support\Facades\Storage::url($content->logo) }}"
+                    src="{{ asset('img/kpa-line.jpg') }}"
                     alt="لوگوی کهن پلیمر البرز"
                     class="brand-symbol object-contain bg-white"
                 >
@@ -17,10 +17,10 @@
                 <span class="brand-symbol">ک</span>
             @endif
 
-            <span>
+            <!-- <span>
                 <span class="brand-name block">کهن پلیمر البرز</span>
                 <span class="brand-caption block">مهندسی در ساختار مواد</span>
-            </span>
+            </span> -->
         </a>
 
         <nav class="desktop-nav" aria-label="منوی اصلی">

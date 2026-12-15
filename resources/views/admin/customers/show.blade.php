@@ -17,8 +17,8 @@
 
             <div class="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70">
-                        <span class="h-1.5 w-1.5 rounded-full bg-[#baadad]"></span>
+                    <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-[#f67608]">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#f67608]"></span>
                         مدیریت ارتباط با مشتریان
                     </span>
 
@@ -45,7 +45,7 @@
                     <button
                         type="button"
                         onclick="openCustomerEditModal()"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#8d6666] px-5 py-3 text-sm text-white kohan-bold transition duration-300 hover:bg-[#a07878] hover:shadow-lg hover:shadow-black/20"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#044f58] px-5 py-3 text-sm text-white kohan-bold transition duration-300 hover:bg-[#1c7c84] hover:shadow-lg hover:shadow-black/20"
                     >
                         <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8">
                             <path d="m15 5 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z" stroke-linecap="round" stroke-linejoin="round"/>
@@ -85,7 +85,7 @@
                         {{ $customer->name }}
                     </span>
 
-                    <span class="shrink-0 rounded-xl bg-[#F3E9E9] p-3 text-[#674040]">
+                    <span class="shrink-0 rounded-xl bg-[#053a41]/10 p-3 text-[#053a41]">
                         <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.7">
                             <circle cx="12" cy="8" r="4"/>
                             <path d="M4 21v-2a8 8 0 0 1 16 0v2" stroke-linecap="round"/>
@@ -127,7 +127,7 @@
                         {{ $customer->phone ?: '—' }}
                     </span>
 
-                    <span class="rounded-xl bg-[#F3E9E9] p-3 text-[#674040]">
+                    <span class="rounded-xl bg-[#053a41]/10 p-3 text-[#053a41]">
                         <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.7">
                             <path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
@@ -144,7 +144,7 @@
                         {{ number_format($documents->total()) }}
                     </span>
 
-                    <span class="rounded-xl bg-[#F3E9E9] p-3 text-[#674040]">
+                    <span class="rounded-xl bg-[#053a41]/10 p-3 text-[#053a41]">
                         <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" stroke="currentColor" stroke-width="1.7">
                             <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke-linejoin="round"/>
                             <path d="M14 3v5h5M9 13h6m-6 4h6" stroke-linecap="round"/>
@@ -251,7 +251,7 @@
                 <button
                     type="button"
                     onclick="openCustomerEditModal()"
-                    class="inline-flex items-center gap-2 text-sm text-[#8d6666] transition hover:text-[#542b2e]"
+                    class="inline-flex items-center gap-2 text-sm text-[#1c7c84] transition hover:text-[#053a41]"
                 >
                     <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
                         <path d="m15 5 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z" stroke-linecap="round" stroke-linejoin="round"/>
@@ -349,7 +349,7 @@
                                 id="document-search"
                                 value="{{ $search }}"
                                 placeholder="شماره سند یا توضیحات سند را وارد کنید..."
-                                class="w-full rounded-xl border border-[#E8E1DE] bg-white py-3 pr-12 pl-4 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                                class="w-full rounded-xl border border-[#E8E1DE] bg-white py-3 pr-12 pl-4 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41] focus:ring-2 focus:ring-[#8d6666]/10"
                             >
                         </div>
                     </div>
@@ -363,7 +363,7 @@
                             <select
                                 name="document_type"
                                 id="document-type-filter"
-                                class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666]"
+                                class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#053a41]"
                             >
                                 <option value="">همه اسناد</option>
                                 <option value="invoice" @selected($documentType === 'invoice')>فاکتور</option>
@@ -377,7 +377,7 @@
                             <select
                                 name="payment_status"
                                 id="payment-status-filter"
-                                class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666]"
+                                class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#053a41]"
                             >
                                 <option value="">همه وضعیت‌ها</option>
                                 <option value="settled" @selected($paymentStatus === 'settled')>تسویه شده</option>
@@ -401,7 +401,7 @@
                                     id="customer-documents-start-date"
                                     :value="$startDate"
                                     placeholder="تاریخ شروع"
-                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666]"
+                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#053a41]"
                                 />
                             </div>
 
@@ -413,7 +413,7 @@
                                     id="customer-documents-end-date"
                                     :value="$endDate"
                                     placeholder="تاریخ پایان"
-                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666]"
+                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#053a41]"
                                 />
                             </div>
 
@@ -425,7 +425,7 @@
 
                         <a
                             href="{{ route('admin.customers.show', $customer) }}"
-                            class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E8E1DE] bg-white px-5 py-3 text-xs text-[#827875] transition hover:border-[#8d6666] hover:text-[#674040]"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E8E1DE] bg-white px-5 py-3 text-xs text-[#827875] transition hover:border-[#053a41] hover:text-[#053a41]"
                         >
                             <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
                                 <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -439,7 +439,7 @@
                             <button
                                 type="button"
                                 id="print-customer-documents-report"
-                                class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#674040] bg-white px-5 py-3 text-xs text-[#674040] transition hover:bg-[#F3E9E9]"
+                                class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#053a41] bg-white px-5 py-3 text-xs text-[#053a41] transition hover:bg-[#053a41]/10"
                             >
                                 <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
                                     <path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -451,7 +451,7 @@
 
                             <button
                                 type="submit"
-                                class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#674040] px-6 py-3 text-xs text-white transition hover:bg-[#362727]"
+                                class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#044f58] px-6 py-3 text-xs text-white transition hover:bg-[#053a41]"
                             >
                                 <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
                                     <circle cx="11" cy="11" r="7"/>
@@ -470,7 +470,7 @@
 
             @if($documents->isEmpty())
                 <div class="px-5 py-16 text-center">
-                    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F3E9E9] text-[#8d6666]">
+                    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#053a41]/10 text-[#1c7c84]">
                         <svg viewBox="0 0 24 24" fill="none" class="h-7 w-7" stroke="currentColor" stroke-width="1.6">
                             <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke-linejoin="round"/>
                             <path d="M14 3v5h5M9 13h6m-6 4h6" stroke-linecap="round"/>
@@ -560,7 +560,7 @@
                                         <a
                                             href="{{ route('admin.invoices.show', $document) }}"
                                             title="مشاهده سند"
-                                            class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E8E1DE] text-[#827875] transition hover:border-[#8d6666] hover:bg-[#F3E9E9] hover:text-[#542b2e]"
+                                            class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E8E1DE] text-[#827875] transition hover:border-[#053a41] hover:bg-[#053a41]/10 hover:text-[#053a41]"
                                         >
                                             <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
                                                 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" stroke-linejoin="round"/>
@@ -612,7 +612,7 @@
                 <button
                     type="button"
                     onclick="closeCustomerReportModal()"
-                    class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl text-[#9A8E89] transition hover:bg-[#F3E9E9] hover:text-[#542b2e]"
+                    class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl text-[#9A8E89] transition hover:bg-[#053a41]/10 hover:text-[#053a41]"
                     aria-label="بستن"
                 >
                     <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8">
@@ -652,7 +652,7 @@
                                 :value="now()->startOfYear()->format('Y-m-d')"
                                 placeholder="تاریخ شروع"
                                 :required="true"
-                                class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                                class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#053a41] focus:bg-white"
                             />
                         </div>
 
@@ -667,7 +667,7 @@
                                 :value="now()->format('Y-m-d')"
                                 placeholder="تاریخ پایان"
                                 :required="true"
-                                class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                                class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#053a41] focus:bg-white"
                             />
                         </div>
                     </div>
@@ -685,46 +685,46 @@
 
                     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 
-                        <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 transition hover:border-[#8d6666]">
+                        <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 transition hover:border-[#053a41]">
                             <input
                                 type="checkbox"
                                 name="show_type"
                                 value="1"
                                 checked
-                                class="h-4 w-4 cursor-pointer rounded border-[#CDBFBB] text-[#674040] focus:ring-[#8d6666]"
+                                class="h-4 w-4 cursor-pointer rounded border-[#CDBFBB] text-[#053a41] focus:ring-[#8d6666]"
                             >
                             <span class="text-sm text-[#5F514D]">نوع سند</span>
                         </label>
 
-                        <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 transition hover:border-[#8d6666]">
+                        <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 transition hover:border-[#053a41]">
                             <input
                                 type="checkbox"
                                 name="show_issue_date"
                                 value="1"
                                 checked
-                                class="h-4 w-4 cursor-pointer rounded border-[#CDBFBB] text-[#674040] focus:ring-[#8d6666]"
+                                class="h-4 w-4 cursor-pointer rounded border-[#CDBFBB] text-[#053a41] focus:ring-[#8d6666]"
                             >
                             <span class="text-sm text-[#5F514D]">تاریخ صدور</span>
                         </label>
 
-                        <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 transition hover:border-[#8d6666]">
+                        <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 transition hover:border-[#053a41]">
                             <input
                                 type="checkbox"
                                 name="show_payment_status"
                                 value="1"
                                 checked
-                                class="h-4 w-4 cursor-pointer rounded border-[#CDBFBB] text-[#674040] focus:ring-[#8d6666]"
+                                class="h-4 w-4 cursor-pointer rounded border-[#CDBFBB] text-[#053a41] focus:ring-[#8d6666]"
                             >
                             <span class="text-sm text-[#5F514D]">وضعیت پرداخت</span>
                         </label>
 
-                        <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 transition hover:border-[#8d6666]">
+                        <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 transition hover:border-[#053a41]">
                             <input
                                 type="checkbox"
                                 name="show_total"
                                 value="1"
                                 checked
-                                class="h-4 w-4 cursor-pointer rounded border-[#CDBFBB] text-[#674040] focus:ring-[#8d6666]"
+                                class="h-4 w-4 cursor-pointer rounded border-[#CDBFBB] text-[#053a41] focus:ring-[#8d6666]"
                             >
                             <span class="text-sm text-[#5F514D]">مبلغ جمع کل</span>
                         </label>
@@ -737,14 +737,14 @@
                     <button
                         type="button"
                         onclick="closeCustomerReportModal()"
-                        class="cursor-pointer rounded-xl border border-[#E8E1DE] px-5 py-3 text-sm text-[#827875] transition hover:bg-[#FAF8F7] hover:text-[#542b2e] kohan-bold"
+                        class="cursor-pointer rounded-xl border border-[#E8E1DE] px-5 py-3 text-sm text-[#827875] transition hover:bg-[#FAF8F7] hover:text-[#053a41] kohan-bold"
                     >
                         انصراف
                     </button>
 
                     <button
                         type="submit"
-                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#542b2e] px-6 py-3 text-sm text-white transition hover:bg-[#674040] kohan-bold"
+                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#053a41] px-6 py-3 text-sm text-white transition hover:bg-[#044f58] kohan-bold"
                     >
                         <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
                             <path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -786,7 +786,7 @@
                 <button
                     type="button"
                     onclick="closeCustomerEditModal()"
-                    class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl text-[#9A8E89] transition hover:bg-[#F3E9E9] hover:text-[#542b2e]"
+                    class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl text-[#9A8E89] transition hover:bg-[#053a41]/10 hover:text-[#053a41]"
                     aria-label="بستن"
                 >
                     <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8">
@@ -814,7 +814,7 @@
                         id="edit-customer-type"
                         name="type"
                         required
-                        class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                        class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#053a41] focus:bg-white"
                     >
                         <option value="person" @selected(old('type', $customer->type) === 'person')>شخص</option>
                         <option value="company" @selected(old('type', $customer->type) === 'company')>شرکت</option>
@@ -835,7 +835,7 @@
                         required
                         value="{{ old('name', $customer->name) }}"
                         placeholder="نام مشتری یا شرکت"
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41] focus:bg-white"
                     >
                 </div>
 
@@ -852,7 +852,7 @@
                             dir="ltr"
                             value="{{ old('phone', $customer->phone) }}"
                             placeholder="09xxxxxxxxx"
-                            class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-left text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                            class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-left text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41] focus:bg-white"
                         >
                     </div>
 
@@ -869,7 +869,7 @@
                             dir="ltr"
                             value="{{ old('national_id', $customer->national_id) }}"
                             placeholder="کد ملی شخص یا شناسه شرکت"
-                            class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-left text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                            class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-left text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41] focus:bg-white"
                         >
                     </div>
 
@@ -887,7 +887,7 @@
                         rows="2"
                         maxlength="1000"
                         placeholder="آدرس مشتری (اختیاری)"
-                        class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                        class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41] focus:bg-white"
                     >{{ old('address', $customer->address) }}</textarea>
                 </div>
 
@@ -900,7 +900,7 @@
                         rows="3"
                         maxlength="5000"
                         placeholder="توضیحات تکمیلی درباره مشتری (اختیاری)"
-                        class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                        class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41] focus:bg-white"
                     >{{ old('description', $customer->description) }}</textarea>
                 </div>
 
@@ -909,14 +909,14 @@
                     <button
                         type="button"
                         onclick="closeCustomerEditModal()"
-                        class="cursor-pointer rounded-xl border border-[#E8E1DE] px-5 py-3 text-sm text-[#827875] transition hover:bg-[#FAF8F7] hover:text-[#542b2e] kohan-bold"
+                        class="cursor-pointer rounded-xl border border-[#E8E1DE] px-5 py-3 text-sm text-[#827875] transition hover:bg-[#FAF8F7] hover:text-[#053a41] kohan-bold"
                     >
                         انصراف
                     </button>
 
                     <button
                         type="submit"
-                        class="cursor-pointer rounded-xl bg-[#542b2e] px-6 py-3 text-sm text-white transition hover:bg-[#674040] kohan-bold"
+                        class="cursor-pointer rounded-xl bg-[#053a41] px-6 py-3 text-sm text-white transition hover:bg-[#044f58] kohan-bold"
                     >
                         ذخیره تغییرات
                     </button>

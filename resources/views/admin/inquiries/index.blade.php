@@ -21,8 +21,8 @@
             <div class="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
 
                 <div>
-                    <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/65">
-                        <span class="h-2 w-2 rounded-full bg-[#d9a3a6] shadow-[0_0_10px_#d9a3a6]"></span>
+                    <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-[#f67608]">
+                        <span class="h-2 w-2 rounded-full bg-[#f67608] shadow-[0_0_10px_#d9a3a6]"></span>
                         ارتباط با مشتریان
                     </span>
 
@@ -38,7 +38,7 @@
                 <div class="relative flex shrink-0 items-center gap-4 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.07] px-5 py-4 backdrop-blur-md">
                     <div class="absolute -left-8 -top-8 h-24 w-24 rounded-full bg-[#a66f72]/20 blur-2xl"></div>
 
-                    <div class="relative flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#a66f72]/20 text-[#e8c5c6]">
+                    <div class="relative flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#c5e5e9]/20 text-[#c5e5e9]">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 8l-9 6-9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/>
                         </svg>
@@ -63,12 +63,12 @@
                 <div class="flex items-center justify-between gap-4">
                     <div>
                         <p class="text-sm text-[#827875]">همه درخواست‌ها</p>
-                        <p class="mt-3 text-3xl text-[#362727] kohan-bold">
+                        <p class="mt-3 text-3xl text-[#053a41] kohan-bold">
                             {{ \App\Support\NumberHelper::toPersian(number_format($totalInquiries)) }}
                         </p>
                     </div>
 
-                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#542b2e]/10 text-[#542b2e]">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#053a41]/10 text-[#053a41]">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
                         </svg>
@@ -106,7 +106,7 @@
             {{-- List Header --}}
             <div class="flex flex-col gap-4 border-b border-[#EEE8E5] bg-[#FAF8F7] p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                    <h2 class="text-lg text-[#362727] kohan-bold">
+                    <h2 class="text-lg text-[#053a41] kohan-bold">
                         فهرست درخواست‌ها
                     </h2>
                     <p class="mt-1 text-sm text-[#9A8E89]">
@@ -128,7 +128,7 @@
                             name="search"
                             value="{{ request('search') }}"
                             placeholder="جست‌وجوی نام یا شماره تماس"
-                            class="w-full rounded-xl border border-[#E8E1DE] bg-white py-3 pr-10 pl-4 text-sm text-[#362727] outline-none transition placeholder:text-[#B5AAA5] focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10 sm:w-64"
+                            class="w-full rounded-xl border border-[#E8E1DE] bg-white py-3 pr-10 pl-4 text-sm text-[#053a41] outline-none transition placeholder:text-[#B5AAA5] focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10 sm:w-64"
                         >
                     </div>
 
@@ -136,7 +136,7 @@
                     <select
                         name="status"
                         onchange="this.form.submit()"
-                        class="cursor-pointer rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                        class="cursor-pointer rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#49585a] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                     >
                         <option value="">همه درخواست‌ها</option>
                         <option value="unread" @selected(request('status') === 'unread')>مشاهده‌نشده</option>
@@ -146,7 +146,7 @@
                     {{-- Search Button --}}
                     <button
                         type="submit"
-                        class="cursor-pointer rounded-xl bg-[#542b2e] px-5 py-3 text-sm text-white transition hover:bg-[#674040] kohan-bold"
+                        class="cursor-pointer rounded-xl bg-[#053a41] px-5 py-3 text-sm text-white transition hover:bg-[#044f58] kohan-bold"
                     >
                         جست‌وجو
                     </button>
@@ -162,7 +162,7 @@
                         </svg>
                     </div>
 
-                    <p class="mt-4 text-[#362727] kohan-bold">
+                    <p class="mt-4 text-[#053a41] kohan-bold">
                         درخواستی پیدا نشد
                     </p>
                     <p class="mt-2 text-sm text-[#9A8E89]">
@@ -175,7 +175,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-[800px] text-right text-sm">
 
-                        <thead class="bg-[#FAF8F7] text-xs text-[#827875]">
+                        <thead class="bg-[#FAF8F7] text-xs text-[#4f6b6e]">
                             <tr>
                                 <th class="px-5 py-4 font-medium">ردیف</th>
                                 <th class="px-5 py-4 font-medium">نام و نام خانوادگی</th>
@@ -203,7 +203,7 @@
                                     </td>
 
                                     <td class="px-5 py-4">
-                                        <span class="text-[#362727] kohan-bold">
+                                        <span class="text-[#053a41] kohan-bold">
                                             {{ $inquiry->full_name }}
                                         </span>
                                     </td>
@@ -265,7 +265,7 @@
                                             {{-- View Button --}}
                                             <button
                                                 type="button"
-                                                class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E8E1DE] bg-white px-3 py-2 text-xs text-[#674040] transition hover:border-[#d4c1bd] hover:bg-[#FAF8F7]"
+                                                class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E8E1DE] bg-white px-3 py-2 text-xs text-[#044f58] transition hover:border-[#d4c1bd] hover:bg-[#e4eff1]"
                                             >
                                                 مشاهده
                                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -338,7 +338,7 @@
             {{-- Modal Header --}}
             <div class="flex items-center justify-between border-b border-[#EEE8E5] bg-[#FAF8F7] px-5 py-4 sm:px-6">
                 <div>
-                    <h2 id="inquiry-modal-title" class="text-lg text-[#362727] kohan-bold">
+                    <h2 id="inquiry-modal-title" class="text-lg text-[#053a41] kohan-bold">
                         جزئیات درخواست
                     </h2>
                     <p class="mt-1 text-xs text-[#9A8E89]">
@@ -349,7 +349,7 @@
                 <button
                     type="button"
                     id="close-inquiry-modal"
-                    class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E8E1DE] bg-white text-[#827875] transition hover:border-[#d4c1bd] hover:bg-[#F3E9E9] hover:text-[#542b2e]"
+                    class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E8E1DE] bg-white text-[#827875] transition hover:border-[#d4c1bd] hover:bg-[#F3E9E9] hover:text-[#053a41]"
                     aria-label="بستن پنجره"
                 >
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -373,7 +373,7 @@
                 <button
                     type="button"
                     id="close-inquiry-modal-footer"
-                    class="cursor-pointer rounded-xl bg-[#542b2e] px-5 py-2.5 text-sm text-white transition hover:bg-[#674040] kohan-bold"
+                    class="cursor-pointer rounded-xl bg-[#053a41] px-5 py-2.5 text-sm text-white transition hover:bg-[#044f58] kohan-bold"
                 >
                     بستن
                 </button>
@@ -400,7 +400,7 @@
                     </div>
 
                     <div>
-                        <h3 class="text-base font-bold text-[#362727]">
+                        <h3 class="text-base font-bold text-[#053a41]">
                             تأیید حذف درخواست
                         </h3>
                         <p class="mt-1 text-xs text-[#8D7772]">
@@ -415,7 +415,7 @@
                     آیا از حذف درخواست
                     <span
                         id="inquiryDeleteName"
-                        class="font-bold text-[#362727]"
+                        class="font-bold text-[#053a41]"
                     ></span>
                     مطمئن هستید؟
                 </p>
@@ -532,35 +532,35 @@
 
                         <div class="rounded-xl border border-[#EEE8E5] bg-[#FAF8F7] p-4">
                             <p class="text-xs text-[#9A8E89]">نام و نام خانوادگی</p>
-                            <p class="mt-2 break-words text-sm text-[#362727] kohan-bold">
+                            <p class="mt-2 break-words text-sm text-[#053a41] kohan-bold">
                                 ${escapeHtml(inquiry.full_name)}
                             </p>
                         </div>
 
                         <div class="rounded-xl border border-[#EEE8E5] bg-[#FAF8F7] p-4">
                             <p class="text-xs text-[#9A8E89]">شماره تماس</p>
-                            <p class="mt-2 text-sm text-[#362727] kohan-bold" dir="ltr">
+                            <p class="mt-2 text-sm text-[#053a41] kohan-bold" dir="ltr">
                                 ${escapeHtml(inquiry.phone)}
                             </p>
                         </div>
 
                         <div class="rounded-xl border border-[#EEE8E5] bg-[#FAF8F7] p-4 sm:col-span-2">
                             <p class="text-xs text-[#9A8E89]">موضوع درخواست</p>
-                            <p class="mt-2 text-sm text-[#542b2e] kohan-bold">
+                            <p class="mt-2 text-sm text-[#053a41] kohan-bold">
                                 ${escapeHtml(subject)}
                             </p>
                         </div>
 
                         <div class="rounded-xl border border-[#EEE8E5] bg-[#FAF8F7] p-4 sm:col-span-2">
                             <p class="text-xs text-[#9A8E89]">توضیحات درخواست</p>
-                            <p class="mt-3 whitespace-pre-wrap break-words text-sm leading-8 text-[#5F514D]">
+                            <p class="mt-3 whitespace-pre-wrap break-words text-sm leading-8 text-[#49585a]">
                                 ${escapeHtml(inquiry.message || 'توضیحی ثبت نشده است.')}
                             </p>
                         </div>
 
                         <div class="rounded-xl border border-[#EEE8E5] bg-[#FAF8F7] p-4 sm:col-span-2">
                             <p class="text-xs text-[#9A8E89]">تاریخ ثبت</p>
-                            <p class="mt-2 text-sm text-[#5F514D]">
+                            <p class="mt-2 text-sm text-[#49585a]">
                                 ${escapeHtml(formatDate(inquiry.created_at))}
                             </p>
                         </div>

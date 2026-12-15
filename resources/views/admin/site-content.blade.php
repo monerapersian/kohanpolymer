@@ -27,10 +27,10 @@
                 {{-- Text --}}
                 <div class="min-w-0">
 
-                    <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-xs text-white/75 backdrop-blur-md">
+                    <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-xs text-[#fc931f] backdrop-blur-md">
                         <span class="relative flex h-2 w-2">
-                            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#baadad] opacity-50"></span>
-                            <span class="relative inline-flex h-2 w-2 rounded-full bg-[#baadad]"></span>
+                            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#fc931f] opacity-50"></span>
+                            <span class="relative inline-flex h-2 w-2 rounded-full bg-[#fc931f]"></span>
                         </span>
                         مدیریت وب‌سایت
                     </div>
@@ -57,7 +57,7 @@
 
                     <div class="absolute inset-2 rounded-[24px] border border-white/[0.08]"></div>
 
-                    <svg class="relative h-11 w-11 text-[#baadad] sm:h-14 sm:w-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="relative h-11 w-11 text-[#fc931f] sm:h-14 sm:w-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 20h9"/>
                         <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>
                         <path d="M14.5 5.5l4 4"/>
@@ -182,14 +182,14 @@
                     {{-- Logo and Hero --}}
                     <section class="rounded-2xl border border-[#EAE3E0] bg-white p-5 shadow-[0_4px_18px_rgba(54,39,39,0.035)] sm:p-6">
                         <div class="mb-6 flex items-start gap-3">
-                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#542b2e]">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e0ebed] text-[#053a41]">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                     <rect x="3" y="3" width="18" height="18" rx="3"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 15l3-3 2 2 3-4 3 5H5"/>
                                 </svg>
                             </div>
                             <div>
-                                <h2 class="text-lg text-[#362727] kohan-bold">
+                                <h2 class="text-lg text-[#053a41] kohan-bold">
                                     لوگو و بخش ابتدایی سایت
                                 </h2>
                                 <p class="mt-1 text-sm leading-6 text-[#948784]">
@@ -202,7 +202,7 @@
 
                             {{-- Logo --}}
                             <div>
-                                <label for="logo" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                                <label for="logo" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                                     لوگوی سایت
                                 </label>
 
@@ -214,7 +214,7 @@
                                             class="h-20 w-32 rounded-lg border border-[#EAE3E0] bg-white p-2 object-contain"
                                         >
                                         <div>
-                                            <span class="text-sm text-[#554744] kohan-bold">لوگوی فعلی</span>
+                                            <span class="text-sm text-[#044f58] kohan-bold">لوگوی فعلی</span>
                                             <p class="mt-1 text-xs text-[#A19692]">تصویر ذخیره‌شده سایت</p>
                                         </div>
                                     </div>
@@ -225,7 +225,7 @@
                                     id="logo"
                                     name="logo"
                                     accept=".jpg,.jpeg,.png,.webp"
-                                    class="block w-full cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] text-sm text-[#776966] file:ml-4 file:cursor-pointer file:border-0 file:bg-[#F0E8E6] file:px-4 file:py-3 file:text-[#542b2e] file:kohan-bold hover:file:bg-[#E9DAD9]"
+                                    class="block w-full cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] text-sm text-[#776966] file:ml-4 file:cursor-pointer file:border-0 file:bg-[#c5cecf] file:px-4 file:py-3 file:text-[#053a41] file:kohan-bold hover:file:bg-[#a1e2eb]"
                                 >
 
                                 <p class="mt-2 text-xs leading-6 text-[#A19692]">
@@ -235,7 +235,7 @@
 
                             {{-- Hero Image --}}
                             <div>
-                                <label for="hero_image" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                                <label for="hero_image" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                                     تصویر Hero
                                 </label>
 
@@ -255,7 +255,7 @@
                                     id="hero_image"
                                     name="hero_image"
                                     accept=".jpg,.jpeg,.png,.webp"
-                                    class="block w-full cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] text-sm text-[#776966] file:ml-4 file:cursor-pointer file:border-0 file:bg-[#F0E8E6] file:px-4 file:py-3 file:text-[#542b2e] file:kohan-bold hover:file:bg-[#E9DAD9]"
+                                    class="block w-full cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] text-sm text-[#776966] file:ml-4 file:cursor-pointer file:border-0 file:bg-[#c5cecf] file:px-4 file:py-3 file:text-[#053a41] file:kohan-bold hover:file:bg-[#a1e2eb]"
                                 >
 
                                 <p class="mt-2 text-xs leading-6 text-[#A19692]">
@@ -265,7 +265,7 @@
 
                             {{-- Intro Brand Image --}}
                             <div class="md:col-span-2">
-                                <label for="intro_brand_image" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                                <label for="intro_brand_image" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                                     تصویر معرفی برند
                                 </label>
 
@@ -291,7 +291,7 @@
                                     id="intro_brand_image"
                                     name="intro_brand_image"
                                     accept=".jpg,.jpeg,.png,.webp"
-                                    class="block w-full cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] text-sm text-[#776966] file:ml-4 file:cursor-pointer file:border-0 file:bg-[#F0E8E6] file:px-4 file:py-3 file:text-[#542b2e] file:kohan-bold hover:file:bg-[#E9DAD9]"
+                                    class="block w-full cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] text-sm text-[#776966] file:ml-4 file:cursor-pointer file:border-0 file:bg-[#c5cecf] file:px-4 file:py-3 file:text-[#053a41] file:kohan-bold hover:file:bg-[#a1e2eb]"
                                 >
 
                                 <p class="mt-2 text-xs leading-6 text-[#A19692]">
@@ -302,7 +302,7 @@
                         </div>
 
                         <div class="mt-6 border-t border-[#F0EBE9] pt-6">
-                            <label for="hero_slogan" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                            <label for="hero_slogan" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                                 شعار Hero
                             </label>
 
@@ -312,7 +312,7 @@
                                 rows="4"
                                 maxlength="2000"
                                 placeholder="شعار اصلی صفحه نخست را وارد کنید..."
-                                class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-sm leading-7 text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                                class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-sm leading-7 text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                             >{{ old('hero_slogan', $content?->hero_slogan) }}</textarea>
                         </div>
                     </section>
@@ -320,13 +320,13 @@
                     {{-- Industry Section --}}
                     <section class="rounded-2xl border border-[#EAE3E0] bg-white p-5 shadow-[0_4px_18px_rgba(54,39,39,0.035)] sm:p-6">
                         <div class="mb-6 flex items-start gap-3">
-                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#542b2e]">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e0ebed] text-[#053a41]">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01"/>
                                 </svg>
                             </div>
                             <div>
-                                <h2 class="text-lg text-[#362727] kohan-bold">نگاه ما به صنعت</h2>
+                                <h2 class="text-lg text-[#053a41] kohan-bold">نگاه ما به صنعت</h2>
                                 <p class="mt-1 text-sm leading-6 text-[#948784]">
                                     عنوان و متن این بخش از صفحه اصلی را وارد کنید.
                                 </p>
@@ -335,7 +335,7 @@
 
                         <div class="space-y-5">
                             <div>
-                                <label for="industry_title" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                                <label for="industry_title" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                                     عنوان بخش
                                 </label>
                                 <input
@@ -345,12 +345,12 @@
                                     maxlength="255"
                                     value="{{ old('industry_title', $content?->industry_title) }}"
                                     placeholder="نگاه ما به صنعت"
-                                    class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-sm text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                                    class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-sm text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                                 >
                             </div>
 
                             <div>
-                                <label for="industry_text" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                                <label for="industry_text" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                                     متن بخش
                                 </label>
                                 <textarea
@@ -359,7 +359,7 @@
                                     rows="5"
                                     maxlength="10000"
                                     placeholder="متن معرفی نگاه مجموعه به صنعت..."
-                                    class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-sm leading-7 text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                                    class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-sm leading-7 text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                                 >{{ old('industry_text', $content?->industry_text) }}</textarea>
                             </div>
                         </div>
@@ -368,13 +368,13 @@
                     {{-- Difference Section --}}
                     <section class="rounded-2xl border border-[#EAE3E0] bg-white p-5 shadow-[0_4px_18px_rgba(54,39,39,0.035)] sm:p-6">
                         <div class="mb-6 flex items-start gap-3">
-                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#542b2e]">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e0ebed] text-[#053a41]">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
                                 </svg>
                             </div>
                             <div>
-                                <h2 class="text-lg text-[#362727] kohan-bold">نگاه متفاوت</h2>
+                                <h2 class="text-lg text-[#053a41] kohan-bold">نگاه متفاوت</h2>
                                 <p class="mt-1 text-sm leading-6 text-[#948784]">
                                     عنوان و توضیحات بخش نگاه متفاوت را مدیریت کنید.
                                 </p>
@@ -383,7 +383,7 @@
 
                         <div class="space-y-5">
                             <div>
-                                <label for="difference_title" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                                <label for="difference_title" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                                     عنوان بخش
                                 </label>
                                 <input
@@ -393,12 +393,12 @@
                                     maxlength="255"
                                     value="{{ old('difference_title', $content?->difference_title) }}"
                                     placeholder="نگاه متفاوت"
-                                    class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-sm text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                                    class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-sm text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                                 >
                             </div>
 
                             <div>
-                                <label for="difference_text" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                                <label for="difference_text" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                                     توضیحات بخش
                                 </label>
                                 <textarea
@@ -407,10 +407,10 @@
                                     rows="5"
                                     maxlength="10000"
                                     placeholder="توضیحات مربوط به تفاوت‌ها و مزیت‌های مجموعه..."
-                                    class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-sm leading-7 text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                                    class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-sm leading-7 text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                                 >{{ old('difference_text', $content?->difference_text) }}</textarea>
                                 <div class="border-t border-[#F0EBE9] pt-6">
-                                    <label for="statement_image" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                                    <label for="statement_image" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                                         تصویر بخش نگاه متفاوت
                                     </label>
 
@@ -432,7 +432,7 @@
                                         id="statement_image"
                                         name="statement_image"
                                         accept=".jpg,.jpeg,.png,.webp"
-                                        class="block w-full cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] text-sm text-[#776966] file:ml-4 file:cursor-pointer file:border-0 file:bg-[#F0E8E6] file:px-4 file:py-3 file:text-[#542b2e] file:kohan-bold hover:file:bg-[#E9DAD9]"
+                                        class="block w-full cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] text-sm text-[#776966] file:ml-4 file:cursor-pointer file:border-0 file:bg-[#c5cecf] file:px-4 file:py-3 file:text-[#053a41] file:kohan-bold hover:file:bg-[#a1e2eb]"
                                     >
 
                                     <p class="mt-2 text-xs leading-6 text-[#A19692]">
@@ -447,13 +447,13 @@
                     {{-- About Section --}}
                     <section class="rounded-2xl border border-[#EAE3E0] bg-white p-5 shadow-[0_4px_18px_rgba(54,39,39,0.035)] sm:p-6">
                         <div class="mb-6 flex items-start gap-3">
-                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#542b2e]">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e0ebed] text-[#053a41]">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0-4h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z"/>
                                 </svg>
                             </div>
                             <div>
-                                <h2 class="text-lg text-[#362727] kohan-bold">درباره کهن پلیمر</h2>
+                                <h2 class="text-lg text-[#053a41] kohan-bold">درباره کهن پلیمر</h2>
                                 <p class="mt-1 text-sm leading-6 text-[#948784]">
                                     عنوان و متن معرفی مجموعه را مدیریت کنید.
                                 </p>
@@ -462,7 +462,7 @@
 
                         <div class="space-y-5">
                             <div>
-                                <label for="about_title" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                                <label for="about_title" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                                     عنوان بخش
                                 </label>
                                 <input
@@ -472,12 +472,12 @@
                                     maxlength="255"
                                     value="{{ old('about_title', $content?->about_title) }}"
                                     placeholder="درباره کهن پلیمر"
-                                    class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-sm text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                                    class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-sm text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                                 >
                             </div>
 
                             <div>
-                                <label for="about_text" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                                <label for="about_text" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                                     متن درباره مجموعه
                                 </label>
                                 <textarea
@@ -486,7 +486,7 @@
                                     rows="6"
                                     maxlength="10000"
                                     placeholder="متن معرفی کهن پلیمر البرز..."
-                                    class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-sm leading-7 text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                                    class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-sm leading-7 text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                                 >{{ old('about_text', $content?->about_text) }}</textarea>
                             </div>
                         </div>
@@ -496,13 +496,13 @@
                     <section class="rounded-2xl border border-[#EAE3E0] bg-white p-5 shadow-[0_4px_18px_rgba(54,39,39,0.035)] sm:p-6">
                         <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div class="flex items-start gap-3">
-                                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#542b2e]">
+                                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e0ebed] text-[#053a41]">
                                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16M8 4v16"/>
                                     </svg>
                                 </div>
                                 <div>
-                                    <h2 class="text-lg text-[#362727] kohan-bold">حوزه‌های فعالیت</h2>
+                                    <h2 class="text-lg text-[#053a41] kohan-bold">حوزه‌های فعالیت</h2>
                                     <p class="mt-1 text-sm leading-6 text-[#948784]">
                                         هر حوزه فعالیت را در یک فیلد جداگانه وارد کنید.
                                     </p>
@@ -512,7 +512,7 @@
                             <button
                                 type="button"
                                 data-add-field="activity_areas"
-                                class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#DCCBC9] bg-[#F8F1F0] px-4 py-2.5 text-sm text-[#542b2e] transition hover:bg-[#F0E4E2] kohan-bold"
+                                class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#DCCBC9] bg-[#F8F1F0] px-4 py-2.5 text-sm text-[#053a41] transition hover:bg-[#F0E4E2] kohan-bold"
                             >
                                 <span class="text-lg leading-none">+</span>
                                 افزودن حوزه
@@ -533,7 +533,7 @@
                                         maxlength="255"
                                         value="{{ $activityArea }}"
                                         placeholder="مثلاً: تولید قطعات پلیمری صنعتی"
-                                        class="min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                                        class="min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                                     >
                                     <button
                                         type="button"
@@ -551,7 +551,7 @@
                                         name="activity_areas[]"
                                         maxlength="255"
                                         placeholder="مثلاً: تولید قطعات پلیمری صنعتی"
-                                        class="min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                                        class="min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                                     >
                                     <button
                                         type="button"
@@ -569,13 +569,13 @@
                     {{-- Contact Information --}}
                     <section class="rounded-2xl border border-[#EAE3E0] bg-white p-5 shadow-[0_4px_18px_rgba(54,39,39,0.035)] sm:p-6">
                         <div class="mb-6 flex items-start gap-3">
-                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#542b2e]">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e0ebed] text-[#053a41]">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h2.3a2 2 0 0 1 1.9 1.4l1 3a2 2 0 0 1-.5 2l-1.5 1.5a16 16 0 0 0 5.9 5.9l1.5-1.5a2 2 0 0 1 2-.5l3 1a2 2 0 0 1 1.4 1.9V19a2 2 0 0 1-2 2h-1C10.7 21 3 13.3 3 4V5Z"/>
                                 </svg>
                             </div>
                             <div>
-                                <h2 class="text-lg text-[#362727] kohan-bold">راه‌های ارتباطی</h2>
+                                <h2 class="text-lg text-[#053a41] kohan-bold">راه‌های ارتباطی</h2>
                                 <p class="mt-1 text-sm leading-6 text-[#948784]">
                                     شماره تماس، ایمیل و شبکه‌های اجتماعی مجموعه را مدیریت کنید.
                                 </p>
@@ -585,14 +585,14 @@
                         <div class="space-y-6">
                             <div>
                                 <div class="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                                    <label class="block text-sm text-[#554744] kohan-bold">
+                                    <label class="block text-sm text-[#044f58] kohan-bold">
                                         شماره‌های تماس
                                     </label>
 
                                     <button
                                         type="button"
                                         data-add-field="phones"
-                                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#DCCBC9] bg-[#F8F1F0] px-4 py-2.5 text-sm text-[#542b2e] transition hover:bg-[#F0E4E2] kohan-bold"
+                                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#DCCBC9] bg-[#F8F1F0] px-4 py-2.5 text-sm text-[#053a41] transition hover:bg-[#F0E4E2] kohan-bold"
                                     >
                                         <span class="text-lg leading-none">+</span>
                                         افزودن شماره
@@ -618,7 +618,7 @@
                                                 inputmode="tel"
                                                 dir="ltr"
                                                 placeholder="02612345678"
-                                                class="min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-left text-sm text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                                                class="min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-left text-sm text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                                             >
                                             <button
                                                 type="button"
@@ -634,7 +634,7 @@
                             </div>
 
                             <div class="border-t border-[#F0EBE9] pt-6">
-                                <label for="email" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                                <label for="email" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                                     ایمیل
                                 </label>
                                 <input
@@ -645,18 +645,18 @@
                                     value="{{ old('email', $content?->email) }}"
                                     placeholder="info@example.com"
                                     dir="ltr"
-                                    class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-left text-sm text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                                    class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3.5 text-left text-sm text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                                 >
                             </div>
 
                             <div class="grid grid-cols-1 gap-5 border-t border-[#F0EBE9] pt-6 md:grid-cols-2">
                                 <div>
-                                    <label for="instagram" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                                    <label for="instagram" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                                         آیدی اینستاگرام
                                     </label>
 
-                                    <div class="flex overflow-hidden rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] transition focus-within:border-[#8d6666] focus-within:ring-2 focus-within:ring-[#8d6666]/10" dir="ltr">
-                                        <span class="flex shrink-0 items-center border-r border-[#E5DCDA] bg-[#F2ECEA] px-3 text-xs text-[#948784]">
+                                    <div class="flex overflow-hidden rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] transition focus-within:border-[#044f58] focus-within:ring-2 focus-within:ring-[#044f58]/10" dir="ltr">
+                                        <span class="flex shrink-0 items-center border-r border-[#E5DCDA] bg-[#c5cecf] px-3 text-xs text-[#948784]">
                                             instagram.com/
                                         </span>
                                         <input
@@ -666,7 +666,7 @@
                                             maxlength="150"
                                             value="{{ old('instagram', $content?->instagram) }}"
                                             placeholder="kohanpolymer"
-                                            class="min-w-0 w-full bg-transparent px-3 py-3.5 text-sm text-[#362727] outline-none placeholder:text-[#B4A9A5]"
+                                            class="min-w-0 w-full bg-transparent px-3 py-3.5 text-sm text-[#053a41] outline-none placeholder:text-[#B4A9A5]"
                                         >
                                     </div>
 
@@ -676,12 +676,12 @@
                                 </div>
 
                                 <div>
-                                    <label for="whatsapp" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                                    <label for="whatsapp" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                                         شماره واتساپ
                                     </label>
 
-                                    <div class="flex overflow-hidden rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] transition focus-within:border-[#8d6666] focus-within:ring-2 focus-within:ring-[#8d6666]/10" dir="ltr">
-                                        <span class="flex shrink-0 items-center border-r border-[#E5DCDA] bg-[#F2ECEA] px-3 text-xs text-[#948784]">
+                                    <div class="flex overflow-hidden rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] transition focus-within:border-[#044f58] focus-within:ring-2 focus-within:ring-[#044f58]/10" dir="ltr">
+                                        <span class="flex shrink-0 items-center border-r border-[#E5DCDA] bg-[#c5cecf] px-3 text-xs text-[#948784]">
                                             wa.me/
                                         </span>
                                         <input
@@ -692,7 +692,7 @@
                                             value="{{ old('whatsapp', $content?->whatsapp) }}"
                                             placeholder="989121234567"
                                             inputmode="tel"
-                                            class="min-w-0 w-full bg-transparent px-3 py-3.5 text-sm text-[#362727] outline-none placeholder:text-[#B4A9A5]"
+                                            class="min-w-0 w-full bg-transparent px-3 py-3.5 text-sm text-[#053a41] outline-none placeholder:text-[#B4A9A5]"
                                         >
                                     </div>
 
@@ -712,7 +712,7 @@
 
                         <button
                             type="submit"
-                            class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#542b2e] px-7 py-3.5 text-sm text-white shadow-lg shadow-[#542b2e]/15 transition hover:bg-[#674040] focus:outline-none focus:ring-2 focus:ring-[#8d6666] focus:ring-offset-2 kohan-bold"
+                            class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#053a41] px-7 py-3.5 text-sm text-white shadow-lg shadow-[#053a41]/15 transition hover:bg-[#044f58] focus:outline-none focus:ring-2 focus:ring-[#053a41] focus:ring-offset-2 kohan-bold"
                         >
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/>
@@ -736,11 +736,11 @@
                 <div class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="h-2 w-2 rounded-full bg-[#8d6666]"></span>
-                            <span class="text-xs text-[#A18E89] kohan-bold">مدیریت محتوای سایت</span>
+                            <span class="h-2 w-2 rounded-full bg-[#f67608]"></span>
+                            <span class="text-xs text-[#f67608] kohan-bold">مدیریت محتوای سایت</span>
                         </div>
 
-                        <h2 class="mt-2 text-xl text-[#362727] sm:text-2xl kohan-bold">
+                        <h2 class="mt-2 text-xl text-[#053a41] sm:text-2xl kohan-bold">
                             مدیریت محصولات
                         </h2>
 
@@ -752,7 +752,7 @@
                     <button
                         type="button"
                         id="add-product-button"
-                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#542b2e] px-5 py-3 text-sm text-white shadow-lg shadow-[#542b2e]/10 transition hover:-translate-y-0.5 hover:bg-[#674040] focus:outline-none focus:ring-2 focus:ring-[#8d6666] focus:ring-offset-2 kohan-bold"
+                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#053a41] px-5 py-3 text-sm text-white shadow-lg shadow-[#053a41]/10 transition hover:-translate-y-0.5 hover:bg-[#044f58] focus:outline-none focus:ring-2 focus:ring-[#053a41] focus:ring-offset-2 kohan-bold"
                     >
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
@@ -788,13 +788,13 @@
                                 name="search"
                                 value="{{ request('search') }}"
                                 placeholder="جست‌وجوی نام محصول..."
-                                class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] py-3 pr-11 pl-4 text-sm text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                                class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] py-3 pr-11 pl-4 text-sm text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                             >
                         </div>
 
                         <select
                             name="sort"
-                            class="w-full cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#554744] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                            class="w-full cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#044f58] outline-none transition focus:border-[#044f58] focus:ring-2 focus:ring-[#044f58]/10"
                         >
                             <option value="newest" @selected(request('sort', 'newest') === 'newest')>
                                 جدیدترین
@@ -807,7 +807,7 @@
 
                         <button
                             type="submit"
-                            class="cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#F3EDEB] px-5 py-3 text-sm text-[#542b2e] transition hover:border-[#DCCBC9] hover:bg-[#EDE2E0] kohan-bold"
+                            class="cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#F3EDEB] px-5 py-3 text-sm text-[#053a41] transition hover:border-[#DCCBC9] hover:bg-[#EDE2E0] kohan-bold"
                         >
                             اعمال فیلتر
                         </button>
@@ -818,7 +818,7 @@
                 <div class="overflow-hidden rounded-2xl border border-[#EAE3E0] bg-white shadow-[0_4px_18px_rgba(54,39,39,0.025)]">
                     <div class="flex items-center justify-between border-b border-[#F0EBE9] px-5 py-4">
                         <div>
-                            <h3 class="text-sm text-[#362727] kohan-bold">
+                            <h3 class="text-sm text-[#053a41] kohan-bold">
                                 فهرست محصولات
                             </h3>
                             <p class="mt-1 text-xs text-[#A19692]">
@@ -826,7 +826,7 @@
                             </p>
                         </div>
 
-                        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#542b2e]">
+                        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#e0ebed] text-[#053a41]">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM8 9h8M8 13h5"/>
                             </svg>
@@ -835,7 +835,7 @@
 
                     <div class="overflow-x-auto">
                         <table class="w-full min-w-[650px] text-right text-sm">
-                            <thead class="bg-[#FAF8F7] text-[#8E7D78] kohan-bold">
+                            <thead class="bg-[#FAF8F7] text-[#4f6b6e] kohan-bold">
                                 <tr>
                                     <th class="px-4 py-4">ردیف</th>
                                     <th class="px-4 py-4">نام محصول</th>
@@ -852,11 +852,11 @@
                                             {{ $products->firstItem() + $loop->index }}
                                         </td>
 
-                                        <td class="px-4 py-4 text-[#362727] kohan-bold">
+                                        <td class="px-4 py-4 text-[#053a41] kohan-bold">
                                             {{ $product->name }}
                                         </td>
 
-                                        <td class="px-4 py-4 text-[#8E7D78]">
+                                        <td class="px-4 py-4 text-[#4f6b6e]">
                                             {{ $product->published_at ? \App\Support\NumberHelper::toPersian(\App\Support\DateHelper::toPersian($product->published_at)) : '—' }}
                                         </td>
 
@@ -878,7 +878,7 @@
                                             <div class="flex items-center gap-2">
                                                 <button
                                                     type="button"
-                                                    class="edit-product-button inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E8DEDC] bg-white px-3 py-2 text-xs text-[#674040] transition hover:border-[#CBB5B2] hover:bg-[#F8F1F0] kohan-bold"
+                                                    class="edit-product-button inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E8DEDC] bg-white px-3 py-2 text-xs text-[#044f58] transition hover:border-[#CBB5B2] hover:bg-[#e4eff1] kohan-bold"
                                                     data-id="{{ $product->id }}"
                                                     data-name="{{ $product->name }}"
                                                     data-description="{{ $product->description }}"
@@ -913,7 +913,7 @@
                                                 </svg>
                                             </div>
 
-                                            <p class="mt-4 text-sm text-[#674040] kohan-bold">
+                                            <p class="mt-4 text-sm text-[#044f58] kohan-bold">
                                                 @if (request()->filled('search'))
                                                     محصولی با این نام پیدا نشد.
                                                 @else
@@ -953,11 +953,11 @@
                 <div class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="h-2 w-2 rounded-full bg-[#8d6666]"></span>
-                            <span class="text-xs text-[#A18E89] kohan-bold">مدیریت محتوای سایت</span>
+                            <span class="h-2 w-2 rounded-full bg-[#f67608]"></span>
+                            <span class="text-xs text-[#f67608] kohan-bold">مدیریت محتوای سایت</span>
                         </div>
 
-                        <h2 class="mt-2 text-xl text-[#362727] sm:text-2xl kohan-bold">
+                        <h2 class="mt-2 text-xl text-[#053a41] sm:text-2xl kohan-bold">
                             مدیریت مقالات
                         </h2>
 
@@ -969,7 +969,7 @@
                     <button
                         type="button"
                         id="add-blog-post-button"
-                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#542b2e] px-5 py-3 text-sm text-white shadow-lg shadow-[#542b2e]/10 transition hover:-translate-y-0.5 hover:bg-[#674040] focus:outline-none focus:ring-2 focus:ring-[#8d6666] focus:ring-offset-2 kohan-bold"
+                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#053a41] px-5 py-3 text-sm text-white shadow-lg shadow-[#053a41]/10 transition hover:-translate-y-0.5 hover:bg-[#044f58] focus:outline-none focus:ring-2 focus:ring-[#053a41] focus:ring-offset-2 kohan-bold"
                     >
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
@@ -1005,13 +1005,13 @@
                                 name="blog_search"
                                 value="{{ request('blog_search') }}"
                                 placeholder="جست‌وجوی عنوان مقاله..."
-                                class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] py-3 pr-11 pl-4 text-sm text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                                class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] py-3 pr-11 pl-4 text-sm text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                             >
                         </div>
 
                         <select
                             name="blog_sort"
-                            class="w-full cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#554744] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                            class="w-full cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#044f58] outline-none transition focus:border-[#044f58] focus:ring-2 focus:ring-[#044f58]/10"
                         >
                             <option value="newest" @selected(request('blog_sort', 'newest') === 'newest')>
                                 جدیدترین
@@ -1024,7 +1024,7 @@
 
                         <button
                             type="submit"
-                            class="cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#F3EDEB] px-5 py-3 text-sm text-[#542b2e] transition hover:border-[#DCCBC9] hover:bg-[#EDE2E0] kohan-bold"
+                            class="cursor-pointer rounded-xl border border-[#E5DCDA] bg-[#F3EDEB] px-5 py-3 text-sm text-[#053a41] transition hover:border-[#DCCBC9] hover:bg-[#EDE2E0] kohan-bold"
                         >
                             اعمال فیلتر
                         </button>
@@ -1035,7 +1035,7 @@
                 <div class="overflow-hidden rounded-2xl border border-[#EAE3E0] bg-white shadow-[0_4px_18px_rgba(54,39,39,0.025)]">
                     <div class="flex items-center justify-between border-b border-[#F0EBE9] px-5 py-4">
                         <div>
-                            <h3 class="text-sm text-[#362727] kohan-bold">
+                            <h3 class="text-sm text-[#053a41] kohan-bold">
                                 فهرست مقالات
                             </h3>
 
@@ -1044,7 +1044,7 @@
                             </p>
                         </div>
 
-                        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#542b2e]">
+                        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#e0ebed] text-[#053a41]">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>
                             </svg>
@@ -1053,7 +1053,7 @@
 
                     <div class="overflow-x-auto">
                         <table class="w-full min-w-[750px] text-right text-sm">
-                            <thead class="bg-[#FAF8F7] text-[#8E7D78] kohan-bold">
+                            <thead class="bg-[#FAF8F7] text-[#4f6b6e] kohan-bold">
                                 <tr>
                                     <th class="px-4 py-4">ردیف</th>
                                     <th class="px-4 py-4">عنوان مقاله</th>
@@ -1070,11 +1070,11 @@
                                             {{ $blogPosts->firstItem() + $loop->index }}
                                         </td>
 
-                                        <td class="px-4 py-4 text-[#362727] kohan-bold">
+                                        <td class="px-4 py-4 text-[#053a41] kohan-bold">
                                             {{ $blogPost->title }}
                                         </td>
 
-                                        <td class="px-4 py-4 text-[#8E7D78]">
+                                        <td class="px-4 py-4 text-[#4f6b6e]">
                                             {{ $blogPost->published_at ? \App\Support\NumberHelper::toPersian(\App\Support\DateHelper::toPersian($blogPost->published_at, 'Y/m/d')) : '—' }}
                                         </td>
 
@@ -1096,7 +1096,7 @@
                                             <div class="flex items-center gap-2">
                                                 <button
                                                     type="button"
-                                                    class="edit-blog-post-button inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E8DEDC] bg-white px-3 py-2 text-xs text-[#674040] transition hover:border-[#CBB5B2] hover:bg-[#F8F1F0] kohan-bold"
+                                                    class="edit-blog-post-button inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E8DEDC] bg-white px-3 py-2 text-xs text-[#044f58] transition hover:border-[#CBB5B2] hover:bg-[#e4eff1] kohan-bold"
                                                     data-id="{{ $blogPost->id }}"
                                                     data-title="{{ $blogPost->title }}"
                                                     data-summary="{{ $blogPost->summary }}"
@@ -1132,7 +1132,7 @@
                                                 </svg>
                                             </div>
 
-                                            <p class="mt-4 text-sm text-[#674040] kohan-bold">
+                                            <p class="mt-4 text-sm text-[#044f58] kohan-bold">
                                                 @if (request()->filled('blog_search'))
                                                     مقاله‌ای با این عنوان پیدا نشد.
                                                 @else
@@ -1178,13 +1178,13 @@
             <div class="flex items-center justify-between border-b border-[#F0EBE9] bg-[#FAF8F7] px-5 py-4 sm:px-7">
                 <div>
                     <div class="mb-2 flex items-center gap-2">
-                        <span class="h-2 w-2 rounded-full bg-[#8d6666]"></span>
-                        <span class="text-xs text-[#A18E89] kohan-bold">
+                        <span class="h-2 w-2 rounded-full bg-[#f67608]"></span>
+                        <span class="text-xs text-[#f67608] kohan-bold">
                             مدیریت محصولات
                         </span>
                     </div>
 
-                    <h2 id="product-modal-title" class="text-lg text-[#362727] sm:text-xl kohan-bold">
+                    <h2 id="product-modal-title" class="text-lg text-[#053a41] sm:text-xl kohan-bold">
                         افزودن محصول جدید
                     </h2>
 
@@ -1196,7 +1196,7 @@
                 <button
                     type="button"
                     id="close-product-modal"
-                    class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-[#948784] transition hover:bg-[#F0E8E6] hover:text-[#542b2e]"
+                    class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-[#948784] transition hover:bg-[#F0E8E6] hover:text-[#053a41]"
                     aria-label="بستن پنجره"
                 >
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -1221,7 +1221,7 @@
 
                     {{-- Product Name --}}
                     <div>
-                        <label for="product-name" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                        <label for="product-name" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                             نام محصول <span class="text-red-500">*</span>
                         </label>
 
@@ -1233,13 +1233,13 @@
                             maxlength="255"
                             value="{{ old('_product_form') ? old('name') : '' }}"
                             placeholder="نام محصول را وارد کنید"
-                            class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                            class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                         >
                     </div>
 
                     {{-- Product Image --}}
                     <div>
-                        <label for="product-image" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                        <label for="product-image" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                             تصویر محصول
                         </label>
 
@@ -1249,7 +1249,7 @@
                                 id="product-image"
                                 name="image"
                                 accept=".jpg,.jpeg,.png,.webp"
-                                class="block w-full cursor-pointer text-sm text-[#796B67] file:ml-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#F0E5E3] file:px-4 file:py-2.5 file:text-xs file:text-[#542b2e] hover:file:bg-[#E8D9D7] kohan-bold"
+                                class="block w-full cursor-pointer text-sm text-[#796B67] file:ml-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#F0E5E3] file:px-4 file:py-2.5 file:text-xs file:text-[#053a41] hover:file:bg-[#E8D9D7] kohan-bold"
                             >
                         </div>
 
@@ -1264,7 +1264,7 @@
 
                     {{-- Product Description --}}
                     <div>
-                        <label for="product-description" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                        <label for="product-description" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                             توضیحات محصول
                         </label>
 
@@ -1273,7 +1273,7 @@
                             name="description"
                             rows="5"
                             placeholder="توضیحات محصول را وارد کنید..."
-                            class="w-full resize-y rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm leading-7 text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                            class="w-full resize-y rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm leading-7 text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                         >{{ old('_product_form') ? old('description') : '' }}</textarea>
                     </div>
 
@@ -1281,14 +1281,14 @@
                     <section class="border-t border-[#F0EBE9] pt-6">
                         <div class="mb-4 flex items-center justify-between gap-3">
                             <div>
-                                <h3 class="text-sm text-[#554744] kohan-bold">خواص محصول</h3>
+                                <h3 class="text-sm text-[#044f58] kohan-bold">خواص محصول</h3>
                                 <p class="mt-1 text-xs text-[#A19692]">ویژگی‌های محصول را وارد کنید.</p>
                             </div>
 
                             <button
                                 type="button"
                                 id="add-property"
-                                class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#DCCBC9] bg-white px-3 py-2 text-xs text-[#674040] transition hover:bg-[#F8F1F0] kohan-bold"
+                                class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#DCCBC9] bg-white px-3 py-2 text-xs text-[#044f58] transition hover:bg-[#e4eff1] kohan-bold"
                             >
                                 <span class="text-base leading-none">+</span>
                                 افزودن خاصیت
@@ -1304,7 +1304,7 @@
                                             name="properties[]"
                                             value="{{ $property }}"
                                             placeholder="خاصیت محصول"
-                                            class="min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                                            class="min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#044f58] focus:bg-white"
                                         >
                                         <button type="button" class="remove-product-row flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#A18E89] transition hover:bg-red-50 hover:text-red-600" aria-label="حذف خاصیت">
                                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -1321,14 +1321,14 @@
                     <section class="border-t border-[#F0EBE9] pt-6">
                         <div class="mb-4 flex items-center justify-between gap-3">
                             <div>
-                                <h3 class="text-sm text-[#554744] kohan-bold">سایز محصول</h3>
+                                <h3 class="text-sm text-[#044f58] kohan-bold">سایز محصول</h3>
                                 <p class="mt-1 text-xs text-[#A19692]">ضخامت و عرض هر سایز را مشخص کنید.</p>
                             </div>
 
                             <button
                                 type="button"
                                 id="add-size"
-                                class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#DCCBC9] bg-white px-3 py-2 text-xs text-[#674040] transition hover:bg-[#F8F1F0] kohan-bold"
+                                class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#DCCBC9] bg-white px-3 py-2 text-xs text-[#044f58] transition hover:bg-[#e4eff1] kohan-bold"
                             >
                                 <span class="text-base leading-none">+</span>
                                 افزودن سایز
@@ -1348,7 +1348,7 @@
                                                 name="sizes[][thickness]"
                                                 value="{{ $size['thickness'] ?? '' }}"
                                                 placeholder="مثلاً 0.5"
-                                                class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                                                class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#044f58] focus:bg-white"
                                             >
                                         </div>
 
@@ -1361,7 +1361,7 @@
                                                 name="sizes[][width]"
                                                 value="{{ $size['width'] ?? '' }}"
                                                 placeholder="مثلاً 120"
-                                                class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                                                class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#044f58] focus:bg-white"
                                             >
                                         </div>
 
@@ -1380,14 +1380,14 @@
                     <section class="border-t border-[#F0EBE9] pt-6">
                         <div class="mb-4 flex items-center justify-between gap-3">
                             <div>
-                                <h3 class="text-sm text-[#554744] kohan-bold">EP</h3>
+                                <h3 class="text-sm text-[#044f58] kohan-bold">EP</h3>
                                 <p class="mt-1 text-xs text-[#A19692]">مقادیر EP محصول را وارد کنید.</p>
                             </div>
 
                             <button
                                 type="button"
                                 id="add-ep"
-                                class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#DCCBC9] bg-white px-3 py-2 text-xs text-[#674040] transition hover:bg-[#F8F1F0] kohan-bold"
+                                class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#DCCBC9] bg-white px-3 py-2 text-xs text-[#044f58] transition hover:bg-[#e4eff1] kohan-bold"
                             >
                                 <span class="text-base leading-none">+</span>
                                 افزودن EP
@@ -1403,7 +1403,7 @@
                                             name="eps[]"
                                             value="{{ $ep }}"
                                             placeholder="مقدار EP"
-                                            class="min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                                            class="min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#044f58] focus:bg-white"
                                         >
                                         <button type="button" class="remove-product-row flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#A18E89] transition hover:bg-red-50 hover:text-red-600" aria-label="حذف EP">
                                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -1420,14 +1420,14 @@
                     <section class="border-t border-[#F0EBE9] pt-6">
                         <div class="mb-4 flex items-center justify-between gap-3">
                             <div>
-                                <h3 class="text-sm text-[#554744] kohan-bold">شرح کالا</h3>
+                                <h3 class="text-sm text-[#044f58] kohan-bold">شرح کالا</h3>
                                 <p class="mt-1 text-xs text-[#A19692]">شرح‌های مربوط به کالا را وارد کنید.</p>
                             </div>
 
                             <button
                                 type="button"
                                 id="add-goods-description"
-                                class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#DCCBC9] bg-white px-3 py-2 text-xs text-[#674040] transition hover:bg-[#F8F1F0] kohan-bold"
+                                class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#DCCBC9] bg-white px-3 py-2 text-xs text-[#044f58] transition hover:bg-[#e4eff1] kohan-bold"
                             >
                                 <span class="text-base leading-none">+</span>
                                 افزودن شرح کالا
@@ -1443,7 +1443,7 @@
                                             name="goods_descriptions[]"
                                             value="{{ $goodsDescription }}"
                                             placeholder="شرح کالا"
-                                            class="min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                                            class="min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#044f58] focus:bg-white"
                                         >
                                         <button type="button" class="remove-product-row flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#A18E89] transition hover:bg-red-50 hover:text-red-600" aria-label="حذف شرح کالا">
                                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -1460,7 +1460,7 @@
                     <section class="border-t border-[#F0EBE9] pt-6">
                         <label class="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] p-4 transition hover:border-[#D3C1BE]">
                             <div>
-                                <span class="block text-sm text-[#554744] kohan-bold">
+                                <span class="block text-sm text-[#044f58] kohan-bold">
                                     محصول ویژه
                                 </span>
                                 <span class="mt-1 block text-xs leading-6 text-[#A19692]">
@@ -1476,7 +1476,7 @@
                                     class="peer sr-only"
                                     {{ old('_product_form') && old('is_featured') ? 'checked' : '' }}
                                 >
-                                <span class="h-6 w-11 rounded-full bg-[#D9CECB] transition peer-checked:bg-[#674040]"></span>
+                                <span class="h-6 w-11 rounded-full bg-[#D9CECB] transition peer-checked:bg-[#053a41]"></span>
                                 <span class="absolute right-1 h-4 w-4 rounded-full bg-white shadow-sm transition peer-checked:translate-x-[-20px]"></span>
                             </span>
                         </label>
@@ -1499,7 +1499,7 @@
                             type="submit"
                             name="status"
                             value="draft"
-                            class="cursor-pointer rounded-xl border border-[#DCCBC9] bg-white px-5 py-3 text-sm text-[#674040] transition hover:border-[#BFA4A1] hover:bg-[#F8F1F0] kohan-bold"
+                            class="cursor-pointer rounded-xl border border-[#DCCBC9] bg-white px-5 py-3 text-sm text-[#044f58] transition hover:border-[#BFA4A1] hover:bg-[#e4eff1] kohan-bold"
                         >
                             ذخیره پیش‌نویس
                         </button>
@@ -1508,7 +1508,7 @@
                             type="submit"
                             name="status"
                             value="published"
-                            class="cursor-pointer rounded-xl bg-[#542b2e] px-5 py-3 text-sm text-white shadow-md shadow-[#542b2e]/10 transition hover:-translate-y-0.5 hover:bg-[#674040] kohan-bold"
+                            class="cursor-pointer rounded-xl bg-[#053a41] px-5 py-3 text-sm text-white shadow-md shadow-[#053a41]/10 transition hover:-translate-y-0.5 hover:bg-[#044f58] kohan-bold"
                         >
                             انتشار محصول
                         </button>
@@ -1534,13 +1534,13 @@
             <div class="flex items-center justify-between border-b border-[#F0EBE9] bg-[#FAF8F7] px-5 py-4 sm:px-7">
                 <div>
                     <div class="mb-2 flex items-center gap-2">
-                        <span class="h-2 w-2 rounded-full bg-[#8d6666]"></span>
-                        <span class="text-xs text-[#A18E89] kohan-bold">
+                        <span class="h-2 w-2 rounded-full bg-[#f67608]"></span>
+                        <span class="text-xs text-[#f67608] kohan-bold">
                             مدیریت مقالات
                         </span>
                     </div>
 
-                    <h2 id="blog-post-modal-title" class="text-lg text-[#362727] sm:text-xl kohan-bold">
+                    <h2 id="blog-post-modal-title" class="text-lg text-[#053a41] sm:text-xl kohan-bold">
                         افزودن مقاله جدید
                     </h2>
 
@@ -1552,7 +1552,7 @@
                 <button
                     type="button"
                     id="close-blog-post-modal"
-                    class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-[#948784] transition hover:bg-[#F0E8E6] hover:text-[#542b2e]"
+                    class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-[#948784] transition hover:bg-[#F0E8E6] hover:text-[#053a41]"
                     aria-label="بستن پنجره"
                 >
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -1577,7 +1577,7 @@
 
                     {{-- Blog Title --}}
                     <div>
-                        <label for="blog-post-title" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                        <label for="blog-post-title" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                             عنوان مقاله <span class="text-red-500">*</span>
                         </label>
 
@@ -1589,13 +1589,13 @@
                             maxlength="255"
                             value="{{ old('_blog_form') ? old('title') : '' }}"
                             placeholder="عنوان مقاله را وارد کنید"
-                            class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                            class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                         >
                     </div>
 
                     {{-- Blog Summary --}}
                     <div>
-                        <label for="blog-post-summary" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                        <label for="blog-post-summary" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                             خلاصه مقاله
                         </label>
 
@@ -1604,13 +1604,13 @@
                             name="summary"
                             rows="3"
                             placeholder="خلاصه کوتاهی از مقاله بنویسید..."
-                            class="w-full resize-y rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm leading-7 text-[#362727] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                            class="w-full resize-y rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm leading-7 text-[#053a41] outline-none transition placeholder:text-[#B4A9A5] focus:border-[#044f58] focus:bg-white focus:ring-2 focus:ring-[#044f58]/10"
                         >{{ old('_blog_form') ? old('summary') : '' }}</textarea>
                     </div>
 
                     {{-- Blog Image --}}
                     <div>
-                        <label for="blog-post-image" class="mb-2 block text-sm text-[#554744] kohan-bold">
+                        <label for="blog-post-image" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                             تصویر مقاله
                         </label>
 
@@ -1620,7 +1620,7 @@
                                 id="blog-post-image"
                                 name="image"
                                 accept=".jpg,.jpeg,.png,.webp"
-                                class="block w-full cursor-pointer text-sm text-[#796B67] file:ml-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#F0E5E3] file:px-4 file:py-2.5 file:text-xs file:text-[#542b2e] hover:file:bg-[#E8D9D7] kohan-bold"
+                                class="block w-full cursor-pointer text-sm text-[#796B67] file:ml-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#F0E5E3] file:px-4 file:py-2.5 file:text-xs file:text-[#053a41] hover:file:bg-[#E8D9D7] kohan-bold"
                             >
                         </div>
 
@@ -1662,7 +1662,7 @@
                             type="submit"
                             name="status"
                             value="draft"
-                            class="cursor-pointer rounded-xl border border-[#DCCBC9] bg-white px-5 py-3 text-sm text-[#674040] transition hover:border-[#BFA4A1] hover:bg-[#F8F1F0] kohan-bold"
+                            class="cursor-pointer rounded-xl border border-[#DCCBC9] bg-white px-5 py-3 text-sm text-[#044f58] transition hover:border-[#BFA4A1] hover:bg-[#e4eff1] kohan-bold"
                         >
                             ذخیره پیش‌نویس
                         </button>
@@ -1671,7 +1671,7 @@
                             type="submit"
                             name="status"
                             value="published"
-                            class="cursor-pointer rounded-xl bg-[#542b2e] px-5 py-3 text-sm text-white shadow-md shadow-[#542b2e]/10 transition hover:-translate-y-0.5 hover:bg-[#674040] kohan-bold"
+                            class="cursor-pointer rounded-xl bg-[#053a41] px-5 py-3 text-sm text-white shadow-md shadow-[#053a41]/10 transition hover:-translate-y-0.5 hover:bg-[#044f58] kohan-bold"
                         >
                             انتشار مقاله
                         </button>
@@ -2078,7 +2078,7 @@
                 input.name = name;
                 input.value = value ?? '';
                 input.placeholder = placeholder;
-                input.className = 'min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:bg-white';
+                input.className = 'min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#044f58] focus:bg-white';
 
                 row.appendChild(input);
                 row.insertAdjacentHTML('beforeend', removeButtonHtml);
@@ -2108,7 +2108,7 @@
                             name="sizes[${index}][thickness]"
                             value="${thickness ?? ''}"
                             placeholder="مثلاً 0.5"
-                            class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                            class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#044f58] focus:bg-white"
                         >
                     </div>
 
@@ -2123,7 +2123,7 @@
                             name="sizes[${index}][width]"
                             value="${width ?? ''}"
                             placeholder="مثلاً 120"
-                            class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                            class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#044f58] focus:bg-white"
                         >
                     </div>
 
@@ -2520,7 +2520,7 @@
                 input.name = name;
                 input.value = value ?? '';
                 input.placeholder = placeholder;
-                input.className = 'min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:bg-white';
+                input.className = 'min-w-0 flex-1 rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#044f58] focus:bg-white';
 
                 row.appendChild(input);
                 row.insertAdjacentHTML('beforeend', removeButtonHtml);
@@ -2550,7 +2550,7 @@
                             name="sizes[${index}][thickness]"
                             value="${thickness ?? ''}"
                             placeholder="مثلاً 0.5"
-                            class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                            class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#044f58] focus:bg-white"
                         >
                     </div>
 
@@ -2565,7 +2565,7 @@
                             name="sizes[${index}][width]"
                             value="${width ?? ''}"
                             placeholder="مثلاً 120"
-                            class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                            class="w-full rounded-xl border border-[#E5DCDA] bg-[#FAF8F7] px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#044f58] focus:bg-white"
                         >
                     </div>
 

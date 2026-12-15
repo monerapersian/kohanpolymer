@@ -16,10 +16,10 @@
 
 /* Global */
 :root {
-    --wine: #542b2e;
-    --wine-soft: #f3e9e9;
-    --dark: #362727;
-    --text: #362727;
+    --wine: #053a41;
+    --wine-soft: #044f58;
+    --dark: #020c0f;
+    --text: #053a41;
     --muted: #77716f;
     --silver: #bfb6b2;
     --light: #e8e1de;
@@ -31,7 +31,7 @@
 
 html {
     scrollbar-width: thin;
-    scrollbar-color: #542b2e #f4f1ef;
+    scrollbar-color: #f67608 #f4f1ef;
 }
 
 body {
@@ -145,7 +145,7 @@ button:disabled,
 
 /* Focus Accessibility */
 :focus-visible {
-    outline: 2px solid #542b2e;
+    outline: 2px solid #044f58;
     outline-offset: 3px;
 }
 
@@ -173,10 +173,10 @@ button:disabled,
 .hero-animated-bg {
     background: linear-gradient(
         125deg,
-        #362727 0%,
-        #492e30 40%,
-        #674040 75%,
-        #362727 100%
+        #053a41 0%,
+        #324d50 40%,
+        #01292e 75%,
+        #053a41 100%
     );
 }
 
@@ -192,7 +192,7 @@ button:disabled,
     height: 420px;
     top: -230px;
     right: 5%;
-    background: #a66f72;
+    background: #3f858f73;
     opacity: 0.55;
     animation: heroFloatOne 9s ease-in-out infinite alternate;
 }
@@ -202,7 +202,7 @@ button:disabled,
     height: 380px;
     bottom: -250px;
     left: 10%;
-    background: #a66f72;
+    background: #00252a;
     opacity: 0.5;
     animation: heroFloatTwo 11s ease-in-out infinite alternate;
 }
@@ -212,7 +212,7 @@ button:disabled,
     height: 250px;
     top: 15%;
     left: 42%;
-    background: #a66f72;
+    background: #053a4124;
     opacity: 0.28;
     animation: heroFloatThree 8s ease-in-out infinite alternate;
 }
@@ -227,8 +227,8 @@ button:disabled,
     background: linear-gradient(
         120deg,
         transparent 25%,
-        rgba(186, 173, 173, 0.12) 45%,
-        rgba(141, 102, 102, 0.2) 55%,
+        #053a4199 45%,
+        #062d32 55%,
         transparent 75%
     );
     filter: blur(30px);
@@ -265,7 +265,7 @@ button:disabled,
     inset: 0;
     opacity: 0.2;
     background-image:
-        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(rgb(255 255 255 / 13%) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
     background-size: 48px 48px;
     mask-image: linear-gradient(to left, black, transparent 90%);
@@ -279,7 +279,7 @@ button:disabled,
     background: linear-gradient(
         110deg,
         transparent 35%,
-        #a66f7269 50%,
+        #72a2a92e 50%,
         transparent 65%
     );
     transform: rotate(15deg);
@@ -409,12 +409,12 @@ button:disabled,
 }
 
 .content-tab:hover:not(.is-active) {
-    color: #542b2e;
-    background: #F3E9E9;
+    color: #053a41;
+    background: #e0ebed;
 }
 
 .content-tab.is-active {
-    color: #542b2e;
+    color: #053a41;
     background: #FFFFFF;
     border-color: #E8E1DE;
     box-shadow: 0 3px 12px rgba(54, 39, 39, 0.06);

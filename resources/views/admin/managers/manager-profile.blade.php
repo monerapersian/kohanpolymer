@@ -194,8 +194,8 @@
         <div class="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
 
             <div>
-                <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70">
-                    <span class="h-1.5 w-1.5 rounded-full bg-[#baadad]"></span>
+                <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-[#f67608]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#f67608]"></span>
                     مدیریت کاربران سیستم
                 </span>
 
@@ -231,7 +231,7 @@
                 <div class="flex items-center gap-4">
 
                     {{-- Avatar --}}
-                    <div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#E8E1DE] bg-[#F3E9E9] text-2xl text-[#674040] kohan-bold">
+                    <div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#E8E1DE] bg-[#053a41]/10 text-2xl text-[#044f58] kohan-bold">
                         @if($manager['avatar'])
                             <img
                                 src="{{ $manager['avatar'] }}"
@@ -244,7 +244,7 @@
                     </div>
 
                     <div class="min-w-0">
-                        <h2 class="text-xl text-[#362727] kohan-bold">
+                        <h2 class="text-xl text-[#053a41] kohan-bold">
                             {{ $manager['name'] }}
                         </h2>
 
@@ -276,7 +276,7 @@
                     <button
                         type="button"
                         id="open-permissions-modal"
-                        class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-2.5 text-sm text-[#674040] transition hover:bg-[#F3E9E9] kohan-bold"
+                        class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-2.5 text-sm text-[#044f58] transition hover:bg-[#053a41]/10 kohan-bold"
                     >
                         <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
                             <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" stroke-linecap="round" stroke-linejoin="round"/>
@@ -292,21 +292,21 @@
 
                 <div>
                     <p class="text-xs text-[#9A8E89]">شناسه مدیر</p>
-                    <p class="mt-2 text-sm text-[#362727] kohan-bold">
+                    <p class="mt-2 text-sm text-[#053a41] kohan-bold">
                         #{{ $manager['id'] }}
                     </p>
                 </div>
 
                 <div>
                     <p class="text-xs text-[#9A8E89]">تاریخ عضویت</p>
-                    <p class="mt-2 text-sm text-[#362727]">
+                    <p class="mt-2 text-sm text-[#053a41]">
                         {{ $createdAt ? \App\Support\NumberHelper::toPersian(\App\Support\DateHelper::toPersian($createdAt, 'Y/m/d')) : 'ثبت نشده' }}
                     </p>
                 </div>
 
                 <div>
                     <p class="text-xs text-[#9A8E89]">آخرین ورود</p>
-                    <p class="mt-2 text-sm text-[#362727]">
+                    <p class="mt-2 text-sm text-[#053a41]">
                         {{ $manager['last_login'] }}
                     </p>
                 </div>
@@ -323,14 +323,14 @@
             <div class="flex items-center justify-between">
                 <p class="text-sm text-[#827875]">دسترسی‌های فعال</p>
 
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#674040]">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#053a41]/10 text-[#044f58]">
                     <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8">
                         <path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </div>
             </div>
 
-            <p class="permission-count mt-4 text-2xl text-[#362727] kohan-bold">
+            <p class="permission-count mt-4 text-2xl text-[#053a41] kohan-bold">
                 {{ \App\Support\NumberHelper::toPersian($activePermissions) }}
             </p>
 
@@ -343,14 +343,14 @@
             <div class="flex items-center justify-between">
                 <p class="text-sm text-[#827875]">فعالیت‌های ثبت‌شده</p>
 
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#674040]">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#053a41]/10 text-[#044f58]">
                     <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8">
                         <path d="M3 12h4l3-8 4 16 3-8h4" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </div>
             </div>
 
-            <p class="mt-4 text-2xl text-[#362727] kohan-bold">
+            <p class="mt-4 text-2xl text-[#053a41] kohan-bold">
                 {{ \App\Support\NumberHelper::toPersian(number_format($activities->total())) }}
             </p>
 
@@ -388,13 +388,13 @@
         <div class="border-b border-[#EEE8E5] px-5 py-5 sm:px-6">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h3 class="text-base text-[#362727] kohan-bold">پورسانت‌های مدیر</h3>
+                    <h3 class="text-base text-[#053a41] kohan-bold">پورسانت‌های مدیر</h3>
                     <p class="mt-1 text-xs text-[#9A8E89]">
                         فهرست پورسانت‌های ثبت‌شده برای این مدیر و وضعیت تسویه آن‌ها
                     </p>
                 </div>
 
-                <span class="inline-flex w-fit items-center rounded-lg bg-[#F3E9E9] px-3 py-1.5 text-xs text-[#674040] kohan-bold">
+                <span class="inline-flex w-fit items-center rounded-lg bg-[#053a41]/10 px-3 py-1.5 text-xs text-[#044f58] kohan-bold">
                     {{ \App\Support\NumberHelper::toPersian($commissions->total()) }} پورسانت
                 </span>
             </div>
@@ -405,7 +405,7 @@
 
             <div class="rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] p-4">
                 <p class="text-xs text-[#827875]">مجموع کل پورسانت‌ها</p>
-                <p class="mt-2 text-lg text-[#362727] kohan-bold">
+                <p class="mt-2 text-lg text-[#053a41] kohan-bold">
                     {{ \App\Support\NumberHelper::toPersian(number_format($totalCommission)) }}
                 </p>
             </div>
@@ -439,7 +439,7 @@
 
                     {{-- Search --}}
                     <div>
-                        <label for="commission-search" class="mb-2 block text-sm text-[#5F514D] kohan-bold">
+                        <label for="commission-search" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                             جست‌وجو
                         </label>
 
@@ -461,21 +461,21 @@
                                 id="commission-search"
                                 value="{{ request('commission_search') }}"
                                 placeholder="جست‌وجو بر اساس شماره سند..."
-                                class="w-full rounded-xl border border-[#E8E1DE] bg-white py-3 pr-10 pl-4 text-sm text-[#362727] outline-none transition placeholder:text-[#B5AAA6] focus:border-[#8d6666] focus:ring-2 focus:ring-[#baadad]/30"
+                                class="w-full rounded-xl border border-[#E8E1DE] bg-white py-3 pr-10 pl-4 text-sm text-[#053a41] outline-none transition placeholder:text-[#B5AAA6] focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/30"
                             >
                         </div>
                     </div>
 
                     {{-- Settlement Status --}}
                     <div>
-                        <label for="commission-status" class="mb-2 block text-sm text-[#5F514D] kohan-bold">
+                        <label for="commission-status" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                             وضعیت تسویه
                         </label>
 
                         <select
                             name="commission_status"
                             id="commission-status"
-                            class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#baadad]/30"
+                            class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/30"
                         >
                             <option value="">همه وضعیت‌ها</option>
                             <option value="paid" @selected(request('commission_status') === 'paid')>
@@ -489,7 +489,7 @@
 
                     {{-- Date From --}}
                     <div>
-                        <label for="commission-date-from" class="mb-2 block text-sm text-[#5F514D] kohan-bold">
+                        <label for="commission-date-from" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                             از تاریخ سند
                         </label>
 
@@ -497,13 +497,13 @@
                             name="commission_date_from"
                             id="commission-date-from"
                             :value="request('commission_date_from')"
-                            class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#baadad]/30"
+                            class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/30"
                         />
                     </div>
 
                     {{-- Date To --}}
                     <div>
-                        <label for="commission-date-to" class="mb-2 block text-sm text-[#5F514D] kohan-bold">
+                        <label for="commission-date-to" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                             تا تاریخ سند
                         </label>
 
@@ -511,7 +511,7 @@
                             name="commission_date_to"
                             id="commission-date-to"
                             :value="request('commission_date_to')"
-                            class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#baadad]/30"
+                            class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/30"
                         />
                     </div>
 
@@ -521,14 +521,14 @@
 
                     <a
                         href="{{ route('admin.managers.show', $managerModel) }}"
-                        class="inline-flex cursor-pointer items-center justify-center rounded-xl border border-[#E8E1DE] bg-white px-5 py-3 text-sm text-[#674040] transition hover:bg-[#F3E9E9]"
+                        class="inline-flex cursor-pointer items-center justify-center rounded-xl border border-[#E8E1DE] bg-white px-5 py-3 text-sm text-[#044f58] transition hover:bg-[#053a41]/10"
                     >
                         پاک کردن فیلترها
                     </a>
 
                     <button
                         type="submit"
-                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#674040] px-6 py-3 text-sm text-white transition hover:bg-[#8d6666] kohan-bold"
+                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#044f58] px-6 py-3 text-sm text-white transition hover:bg-[#1c7c84] kohan-bold"
                     >
                         <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
                             <circle cx="11" cy="11" r="7"/>
@@ -583,7 +583,7 @@
                                 {{-- Document --}}
                                 <td class="px-5 py-4 sm:px-6">
                                     @if($commissionInvoice)
-                                        <div class="text-[#362727] kohan-bold">
+                                        <div class="text-[#053a41] kohan-bold">
                                             {{ $documentType }} {{ $documentFormality }}
                                         </div>
 
@@ -599,7 +599,7 @@
                                 </td>
 
                                 {{-- Document Date --}}
-                                <td class="px-5 py-4 text-[#5F514D]">
+                                <td class="px-5 py-4 text-[#044f58]">
                                     {{ $commission->invoice?->created_at
                                         ? \App\Support\NumberHelper::toPersian(
                                             \App\Support\DateHelper::toPersian($commission->invoice->created_at, 'Y/m/d')
@@ -609,7 +609,7 @@
                                 </td>
 
                                 {{-- Amount --}}
-                                <td class="whitespace-nowrap px-5 py-4 text-[#362727] kohan-bold">
+                                <td class="whitespace-nowrap px-5 py-4 text-[#053a41] kohan-bold">
                                     {{ \App\Support\NumberHelper::toPersian(number_format((float) $commission->amount)) }}
                                 </td>
 
@@ -650,7 +650,7 @@
                                             data-open-commission-modal
                                             data-commission-url="{{ route('admin.commissions.pay', $commission) }}"
                                             data-commission-document="{{ $commissionInvoice?->document_number ?? '—' }}"
-                                            class="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#674040] px-3 py-2 text-xs text-white transition hover:bg-[#8d6666]"
+                                            class="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#044f58] px-3 py-2 text-xs text-white transition hover:bg-[#1c7c84]"
                                         >
                                             ثبت تسویه
                                         </button>
@@ -675,7 +675,7 @@
                 </div>
             @endif
         @else
-            <p class="mt-4 text-sm text-[#362727] kohan-bold">
+            <p class="mt-4 text-sm text-[#053a41] kohan-bold">
                 @if(
                     request()->filled('commission_search') ||
                     request()->filled('commission_date_from') ||
@@ -712,7 +712,7 @@
 
             <div class="flex items-center justify-between border-b border-[#EEE8E5] px-5 py-5 sm:px-6">
                 <div>
-                    <h3 class="text-base text-[#362727] kohan-bold">
+                    <h3 class="text-base text-[#053a41] kohan-bold">
                         دسترسی‌های مدیر
                     </h3>
 
@@ -721,7 +721,7 @@
                     </p>
                 </div>
 
-                <span class="rounded-lg bg-[#F3E9E9] px-3 py-1.5 text-xs text-[#674040] kohan-bold">
+                <span class="rounded-lg bg-[#053a41]/10 px-3 py-1.5 text-xs text-[#044f58] kohan-bold">
                     {{ \App\Support\NumberHelper::toPersian($activePermissions) }} از {{ \App\Support\NumberHelper::toPersian(count($permissions)) }}
                 </span>
             </div>
@@ -735,7 +735,7 @@
                         data-permission-row="{{ $permission['key'] }}"
                     >
 
-                        <span class="text-sm text-[#5F514D]">
+                        <span class="text-sm text-[#044f58]">
                             {{ $permission['label'] }}
                         </span>
 
@@ -764,7 +764,7 @@
 
             <div class="flex flex-col gap-2 border-b border-[#EEE8E5] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                 <div>
-                    <h3 class="text-base text-[#362727] kohan-bold">
+                    <h3 class="text-base text-[#053a41] kohan-bold">
                         آخرین فعالیت‌ها
                     </h3>
 
@@ -773,7 +773,7 @@
                     </p>
                 </div>
 
-                <span class="inline-flex w-fit items-center rounded-lg bg-[#F3E9E9] px-3 py-1.5 text-xs text-[#674040] kohan-bold">
+                <span class="inline-flex w-fit items-center rounded-lg bg-[#053a41]/10 px-3 py-1.5 text-xs text-[#044f58] kohan-bold">
                     {{ \App\Support\NumberHelper::toPersian(number_format($activities->total())) }} فعالیت
                 </span>
             </div>
@@ -812,7 +812,7 @@
 
                         <div class="flex gap-4 py-5">
 
-                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#674040]">
+                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#053a41]/10 text-[#044f58]">
                                 <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.7">
                                     <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
@@ -820,7 +820,7 @@
 
                             <div class="min-w-0 flex-1">
 
-                                <p class="text-sm text-[#362727] kohan-bold">
+                                <p class="text-sm text-[#053a41] kohan-bold">
                                     {{ $actionLabel }}
                                 </p>
 
@@ -841,7 +841,7 @@
                                                     {{ $activityPropertyLabels[$propertyKey] }}
                                                 </span>
 
-                                                <span class="break-words text-[#5F514D] sm:text-left">
+                                                <span class="break-words text-[#044f58] sm:text-left">
                                                     {{ $formatActivityValue($propertyValue, $propertyKey) }}
                                                 </span>
 
@@ -903,14 +903,14 @@
 
                 <div class="flex min-h-[250px] flex-col items-center justify-center px-6 py-10 text-center">
 
-                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F3E9E9] text-[#674040]">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#053a41]/10 text-[#044f58]">
                         <svg viewBox="0 0 24 24" fill="none" class="h-7 w-7" stroke="currentColor" stroke-width="1.6">
                             <path d="M12 8v4l3 2" stroke-linecap="round" stroke-linejoin="round"/>
                             <circle cx="12" cy="12" r="9"/>
                         </svg>
                     </div>
 
-                    <p class="mt-4 text-sm text-[#362727] kohan-bold">
+                    <p class="mt-4 text-sm text-[#053a41] kohan-bold">
                         هنوز فعالیتی ثبت نشده است
                     </p>
 
@@ -943,7 +943,7 @@
             <div class="flex items-center justify-between border-b border-[#EEE8E5] px-5 py-5 sm:px-6">
 
                 <div>
-                    <h3 id="permissions-modal-title" class="text-lg text-[#362727] kohan-bold">
+                    <h3 id="permissions-modal-title" class="text-lg text-[#053a41] kohan-bold">
                         مدیریت دسترسی‌ها
                     </h3>
 
@@ -955,7 +955,7 @@
                 <button
                     type="button"
                     id="close-permissions-modal"
-                    class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#827875] transition hover:bg-[#F3E9E9] hover:text-[#674040]"
+                    class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#827875] transition hover:bg-[#053a41]/10 hover:text-[#044f58]"
                     aria-label="بستن"
                 >
                     <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8">
@@ -978,7 +978,7 @@
                 <div class="max-h-[65vh] overflow-y-auto p-5 sm:p-6">
 
                     <div class="mb-5 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] p-4">
-                        <p class="text-sm text-[#362727] kohan-bold">
+                        <p class="text-sm text-[#053a41] kohan-bold">
                             {{ $manager['name'] }}
                         </p>
 
@@ -988,7 +988,7 @@
                     </div>
 
                     <div class="mb-4 flex items-center justify-between">
-                        <h4 class="text-sm text-[#362727] kohan-bold">
+                        <h4 class="text-sm text-[#053a41] kohan-bold">
                             انتخاب دسترسی‌ها
                         </h4>
 
@@ -1007,7 +1007,7 @@
 
                             <label class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-[#E8E1DE] bg-white p-4 transition hover:border-[#baadad] hover:bg-[#FAF8F7]">
 
-                                <span class="text-sm text-[#5F514D]">
+                                <span class="text-sm text-[#044f58]">
                                     {{ $permission['label'] }}
                                 </span>
 
@@ -1016,7 +1016,7 @@
                                     name="permissions[]"
                                     value="{{ $permission['key'] }}"
                                     data-permission-checkbox
-                                    class="h-4 w-4 cursor-pointer accent-[#674040]"
+                                    class="h-4 w-4 cursor-pointer accent-[#053a41]"
                                     {{ in_array($permission['key'], $selectedPermissions, true) ? 'checked' : '' }}
                                 >
 
@@ -1034,7 +1034,7 @@
                     <button
                         type="button"
                         id="cancel-permissions-modal"
-                        class="cursor-pointer rounded-xl border border-[#E8E1DE] bg-white px-5 py-3 text-sm text-[#674040] transition hover:bg-[#F3E9E9]"
+                        class="cursor-pointer rounded-xl border border-[#E8E1DE] bg-white px-5 py-3 text-sm text-[#044f58] transition hover:bg-[#053a41]/10"
                     >
                         انصراف
                     </button>
@@ -1042,7 +1042,7 @@
                     <button
                         type="submit"
                         id="save-permissions"
-                        class="cursor-pointer rounded-xl bg-[#674040] px-6 py-3 text-sm text-white transition hover:bg-[#8d6666] kohan-bold"
+                        class="cursor-pointer rounded-xl bg-[#044f58] px-6 py-3 text-sm text-white transition hover:bg-[#1c7c84] kohan-bold"
                     >
                         ذخیره تغییرات
                     </button>
@@ -1070,7 +1070,7 @@
             <div class="flex items-center justify-between border-b border-[#EEE8E5] px-5 py-5">
 
                 <div>
-                    <h3 id="commission-settlement-title" class="text-base text-[#362727] kohan-bold">
+                    <h3 id="commission-settlement-title" class="text-base text-[#053a41] kohan-bold">
                         ثبت تسویه پورسانت
                     </h3>
 
@@ -1082,7 +1082,7 @@
                 <button
                     type="button"
                     id="close-commission-settlement-modal"
-                    class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#827875] transition hover:bg-[#F3E9E9] hover:text-[#674040]"
+                    class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#827875] transition hover:bg-[#053a41]/10 hover:text-[#044f58]"
                     aria-label="بستن"
                 >
                     <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8">
@@ -1102,13 +1102,13 @@
 
                         <p class="text-xs text-[#9A8E89]">مدیر</p>
 
-                        <p class="mt-1 text-sm text-[#362727] kohan-bold">
+                        <p class="mt-1 text-sm text-[#053a41] kohan-bold">
                             {{ $manager['name'] }}
                         </p>
 
                         <p class="mt-3 text-xs text-[#9A8E89]">شماره سند</p>
 
-                        <p id="commission-settlement-document" class="mt-1 text-sm text-[#362727] kohan-bold">
+                        <p id="commission-settlement-document" class="mt-1 text-sm text-[#053a41] kohan-bold">
                             —
                         </p>
 
@@ -1116,7 +1116,7 @@
 
                     <div>
 
-                        <label for="commission-paid-at" class="mb-2 block text-sm text-[#5F514D] kohan-bold">
+                        <label for="commission-paid-at" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                             تاریخ تسویه
                         </label>
 
@@ -1124,14 +1124,14 @@
                             name="paid_at"
                             id="commission-paid-at"
                             :value="now()->format('Y-m-d')"
-                            class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#baadad]/30"
+                            class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/30"
                         />
 
                     </div>
 
                     <div>
 
-                        <label for="commission-paid-description" class="mb-2 block text-sm text-[#5F514D] kohan-bold">
+                        <label for="commission-paid-description" class="mb-2 block text-sm text-[#044f58] kohan-bold">
                             توضیحات تسویه
                         </label>
 
@@ -1140,7 +1140,7 @@
                             id="commission-paid-description"
                             rows="3"
                             placeholder="توضیحات مربوط به این تسویه را وارد کنید..."
-                            class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B5AAA6] focus:border-[#8d6666] focus:ring-2 focus:ring-[#baadad]/30"
+                            class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#053a41] outline-none transition placeholder:text-[#B5AAA6] focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/30"
                         ></textarea>
 
                     </div>
@@ -1152,7 +1152,7 @@
                     <button
                         type="button"
                         id="cancel-commission-settlement-modal"
-                        class="cursor-pointer rounded-xl border border-[#E8E1DE] bg-white px-5 py-3 text-sm text-[#674040] transition hover:bg-[#F3E9E9]"
+                        class="cursor-pointer rounded-xl border border-[#E8E1DE] bg-white px-5 py-3 text-sm text-[#044f58] transition hover:bg-[#053a41]/10"
                     >
                         انصراف
                     </button>
@@ -1160,7 +1160,7 @@
                     <button
                         type="submit"
                         id="save-commission-settlement"
-                        class="cursor-pointer rounded-xl bg-[#674040] px-6 py-3 text-sm text-white transition hover:bg-[#8d6666] kohan-bold"
+                        class="cursor-pointer rounded-xl bg-[#044f58] px-6 py-3 text-sm text-white transition hover:bg-[#1c7c84] kohan-bold"
                     >
                         تأیید و ثبت تسویه
                     </button>

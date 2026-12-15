@@ -99,7 +99,7 @@
 @push('styles')
 <style>
     .verification-page {
-        color: #362727;
+        color: #053a41;
         font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
         direction: rtl;
         padding: 28px 16px 48px;
@@ -136,8 +136,8 @@
         min-height: 42px;
         padding: 9px 18px;
         color: #fff;
-        background: #674040;
-        border: 1px solid #674040;
+        background: #044f58;
+        border: 1px solid #044f58;
         border-radius: 9px;
         font: inherit;
         font-size: 13px;
@@ -155,7 +155,7 @@
         min-height: 297mm;
         margin: 0 auto;
         padding: 10mm;
-        color: #362727;
+        color: #053a41;
         background: #fff;
         border: 1px solid #e5e5e5;
         box-shadow: 0 12px 40px rgba(34, 34, 34, .09);
@@ -174,7 +174,7 @@
         align-items: center;
         gap: 12px;
         padding: 5px 0 13px;
-        border-bottom: 2px solid #674040;
+        border-bottom: 2px solid #f67608;
     }
 
     .verification-page .print-brand {
@@ -194,7 +194,7 @@
     }
 
     .verification-page .print-brand-name {
-        color: #362727;
+        color: #053a41;
         font-size: 19px;
         font-weight: 900;
         line-height: 1.5;
@@ -202,7 +202,7 @@
 
     .verification-page .print-subtitle {
         margin-top: 2px;
-        color: #674040;
+        color: #053a41;
         font-size: 9px;
     }
 
@@ -210,7 +210,7 @@
         display: flex;
         flex-direction: column;
         gap: 3px;
-        color: #362727;
+        color: #053a41;
         font-size: 9px;
     }
 
@@ -226,7 +226,7 @@
         flex: 0 0 14px;
         align-items: center;
         justify-content: center;
-        color: #674040;
+        color: #053a41;
         font-weight: bold;
     }
 
@@ -246,7 +246,7 @@
         padding: 9px;
         border: 1px solid #d8dfe4;
         border-radius: 8px;
-        background: #F4F0EE;
+        background: #eef4f5;
     }
 
     .verification-page .print-qr-card img {
@@ -276,7 +276,7 @@
 
     .verification-page .print-document-heading {
         margin: 0 0 8px;
-        color: #362727;
+        color: #053a41;
         font-size: 20px;
         font-weight: 900;
         line-height: 1.5;
@@ -285,7 +285,7 @@
     .verification-page .print-document-number {
         padding: 7px 9px;
         border-radius: 24px;
-        background: #674040;
+        background: #044f58;
         color: #fff;
         font-size: 10px;
         font-weight: bold;
@@ -353,14 +353,14 @@
         gap: 7px;
         min-height: 34px;
         padding: 7px 11px;
-        background: #F4F0EE;
-        color: #362727;
+        background: #eef4f5;
+        color: #053a41;
         font-size: 10px;
         font-weight: bold;
     }
 
     .verification-page .print-card-title .print-card-icon {
-        color: #674040;
+        color: #053a41;
         font-size: 14px;
     }
 
@@ -413,13 +413,13 @@
     }
 
     .verification-page .print-items th {
-        background: #674040;
+        background: #044f58;
         color: #fff;
         font-weight: bold;
     }
 
     .verification-page .print-items tbody tr:nth-child(even) {
-        background: #F4F0EE;
+        background: #eef4f5;
     }
 
     .verification-page .print-items tbody tr {
@@ -433,7 +433,7 @@
     .verification-page .print-product-dimensions {
         display: block;
         margin-top: 2px;
-        color: #8d6666;
+        color: #66888d;
         font-size: 8px;
     }
 
@@ -486,8 +486,8 @@
         padding: 10px;
         border: 0;
         border-radius: 5px;
-        background: #f8e9ec;
-        color: #674040;
+        background: #eef4f5;
+        color: #053a41;
         font-size: 12px;
         font-weight: bold;
     }
@@ -509,7 +509,7 @@
         min-height: 54px;
         padding: 8px;
         border-radius: 8px;
-        background: #674040;
+        background: #044f58;
         color: #fff;
         text-align: center;
     }
@@ -545,7 +545,7 @@
     }
 
     .verification-page .print-footer-brand {
-        color: #362727;
+        color: #053a41;
         font-weight: bold;
         text-align: center;
     }
@@ -553,7 +553,7 @@
     .verification-page .print-bottom-bar {
         margin-top: 3px;
         padding: 12px 8px;
-        background: #674040;
+        background: #044f58;
         color: #fff;
         text-align: center;
         font-size: 10px;
@@ -726,7 +726,7 @@
             padding: 0 !important;
             border: 0 !important;
             box-shadow: none !important;
-            color: #362727 !important;
+            color: #053a41 !important;
             background: #fff !important;
             font-family: Tahoma, Arial, sans-serif !important;
             font-size: 8pt !important;
@@ -1158,7 +1158,7 @@
             </div>
 
             <div class="print-card">
-                <div class="print-card-title" style="background:#674040;color:#fff;">
+                <div class="print-card-title" style="background:#044f58;color:#fff;">
                     جمع کل
                 </div>
 

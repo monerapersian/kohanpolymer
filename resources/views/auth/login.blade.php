@@ -20,6 +20,7 @@
     <style>
         body {
             font-family: 'Vazirmatn', sans-serif;
+            background: #053a41;
         }
 
         .login-grid {
@@ -30,11 +31,11 @@
         }
 
         .login-glow {
-            background: radial-gradient(ellipse, rgba(104,27,33,.24) 0%, rgba(104,27,33,.07) 42%, transparent 72%);
+            background: radial-gradient(ellipse, #003036 0%, rgba(104,27,33,.07) 42%, transparent 72%);
         }
 
         .login-field:focus-within {
-            border-color: #a64c55;
+            border-color: #2a9da6;
             box-shadow: 0 0 0 3px rgba(104,27,33,.15);
         }
 
@@ -57,7 +58,7 @@
     </style>
 </head>
 
-<body class="relative flex min-h-screen items-center justify-center overflow-x-hidden bg-[#222222] px-4 py-10 text-white antialiased sm:px-6">
+<body class="relative flex min-h-screen items-center justify-center overflow-x-hidden bg-[#001518] px-4 py-10 text-white antialiased sm:px-6">
 
     <div class="login-grid pointer-events-none absolute inset-0"></div>
     <div class="login-glow pointer-events-none absolute inset-0"></div>
@@ -65,35 +66,35 @@
     <main class="relative z-10 w-full max-w-[440px]">
 
         <header class="mb-8 flex flex-col items-center text-center">
-            <a href="{{ url('/') }}" class="group mb-5 flex h-[76px] w-[76px] items-center justify-center rounded-[22px] border border-white/10 bg-white p-3 shadow-2xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-[#a64c55]/50">
+            <a href="{{ url('/') }}" class="group flex h-[100px] w-[100px] items-center justify-center rounded-[22px] border border-[#4ea0ab]/10 bg-white p-2 shadow-2xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-[#4ea0ab]/50">
                 <img
-                    src="{{ asset('img/kohan-logo.png') }}"
+                    src="{{ asset('img/kpa-circle.png') }}"
                     alt="لوگوی کهن پلیمر البرز"
                     class="h-full w-full object-contain"
                 >
             </a>
 
-            <h1 class="text-xl font-extrabold tracking-tight sm:text-2xl">
+            <!-- <h1 class="text-xl font-extrabold tracking-tight sm:text-2xl">
                 کهن پلیمر البرز
-            </h1>
+            </h1> -->
 
             <div class="mt-2 flex items-center gap-2">
-                <span class="h-px w-6 bg-[#681b21]"></span>
+                <span class="h-px w-6 bg-[#f67608]"></span>
                 <p class="text-[11px] tracking-wide text-white/40">سامانه مدیریت سازمانی</p>
-                <span class="h-px w-6 bg-[#681b21]"></span>
+                <span class="h-px w-6 bg-[#f67608]"></span>
             </div>
         </header>
 
-        <section class="overflow-hidden rounded-[24px] border border-white/[0.09] bg-[#272727]/95 shadow-2xl shadow-black/30">
+        <section class="overflow-hidden rounded-[24px] border border-white/[0.09] bg-[#00252a]/95 shadow-2xl shadow-black/30">
 
-            <div class="h-[3px] w-full bg-gradient-to-l from-[#681b21] via-[#a64c55] to-transparent"></div>
+            <div class="h-[3px] w-full bg-gradient-to-r from-[#053a41] via-[#f67608] to-[#053a41]"></div>
 
             <div class="p-6 sm:p-9">
 
                 <div class="mb-8">
-                    <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-[#681b21]/40 bg-[#681b21]/15 px-3 py-1.5">
-                        <span class="h-1.5 w-1.5 rounded-full bg-[#c87981] shadow-[0_0_8px_rgba(200,121,129,.6)]"></span>
-                        <span class="text-[10px] font-semibold text-[#d69ba0]">دسترسی کاربران مجاز</span>
+                    <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-[#f67608]/40 bg-[#f67608]/15 px-3 py-1.5">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#f67608] shadow-[0_0_8px_rgba(200,121,129,.6)]"></span>
+                        <span class="text-[10px] font-semibold text-[#f67608]">دسترسی کاربران مجاز</span>
                     </div>
 
                     <h2 class="text-2xl font-extrabold tracking-tight">
@@ -128,7 +129,7 @@
                             آدرس ایمیل
                         </label>
 
-                        <div class="login-field flex h-[54px] items-center gap-3 rounded-xl border border-white/[0.09] bg-[#222222] px-4 transition duration-200">
+                        <div class="login-field flex h-[54px] items-center gap-3 rounded-xl border border-white/[0.09] bg-[#020c0f] px-4 transition duration-200">
                             <svg class="h-[19px] w-[19px] shrink-0 text-white/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect x="3" y="5" width="18" height="14" rx="2"/>
                                 <path d="m3 7 9 6 9-6"/>
@@ -155,13 +156,13 @@
                             </label>
 
                             @if (Route::has('password.request'))
-                                <a href="{{ route('password.request') }}" class="text-[11px] text-[#c87981] transition hover:text-white">
+                                <a href="{{ route('password.request') }}" class="text-[11px] text-[#F67608] transition hover:text-[#F67608]">
                                     فراموشی رمز عبور
                                 </a>
                             @endif
                         </div>
 
-                        <div class="login-field flex h-[54px] items-center gap-3 rounded-xl border border-white/[0.09] bg-[#222222] px-4 transition duration-200">
+                        <div class="login-field flex h-[54px] items-center gap-3 rounded-xl border border-white/[0.09] bg-[#020c0f] px-4 transition duration-200">
                             <svg class="h-[19px] w-[19px] shrink-0 text-white/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect x="4" y="10" width="16" height="11" rx="2"/>
                                 <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
@@ -201,7 +202,7 @@
                     </div>
 
                     {{-- Numeric captcha --}}
-                    <div class="rounded-xl border border-white/[0.08] bg-[#222222]/60 p-4">
+                    <div class="rounded-xl border border-white/[0.08] bg-[#020c0f]/60 p-4">
                         <x-numeric-captcha purpose="login" label="کد امنیتی تصویر" />
                     </div>
 
@@ -210,16 +211,16 @@
                             id="remember_me"
                             name="remember"
                             type="checkbox"
-                            class="h-4 w-4 rounded border-white/20 bg-[#222222] accent-[#a64c55] focus:ring-[#a64c55]"
+                            class="h-4 w-4 rounded border-white/20 bg-[#020c0f]/60 accent-[#2a9da6] focus:ring-[#f67608]"
                         >
                         <span class="text-xs text-white/45">مرا به خاطر بسپار</span>
                     </label>
 
                     <button
                         type="submit"
-                        class="group relative flex h-[54px] w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-[#681b21] px-5 text-sm font-bold text-white transition duration-200 hover:bg-[#7b252d] focus:outline-none focus:ring-4 focus:ring-[#a64c55]/25"
+                        class="group relative flex h-[54px] w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-[#a34b00] px-5 text-sm font-bold text-white transition duration-200 hover:bg-[#f67608] focus:outline-none focus:ring-4 focus:ring-[#a64c55]/25"
                     >
-                        <span class="absolute inset-y-0 right-0 w-1 bg-[#d69ba0] transition-all duration-300 group-hover:w-full group-hover:opacity-10"></span>
+                        <span class="absolute inset-y-0 right-0 w-1 bg-[#d7b79c] transition-all duration-300 group-hover:w-full group-hover:opacity-10"></span>
 
                         <span class="relative">ورود به پنل مدیریت</span>
 
@@ -231,7 +232,7 @@
                 </form>
 
                 <div class="mt-7 flex items-center justify-center gap-2 border-t border-white/[0.07] pt-5">
-                    <svg class="h-4 w-4 text-[#a64c55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="h-4 w-4 text-[#2a9da6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
                         <path d="m9 12 2 2 4-4"/>
                     </svg>

@@ -8,7 +8,7 @@
     <a
         href="{{ route('admin.site-content.edit') }}"
         @if(request()->routeIs('admin.site-content.*')) aria-current="page" @endif
-        class="group flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl py-2 transition duration-200 {{ request()->routeIs('admin.site-content.*') ? 'text-[#542b2e]' : 'text-[#88807D] hover:text-[#542b2e]' }}"
+        class="group flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl py-2 transition duration-200 {{ request()->routeIs('admin.site-content.*') ? 'text-[#053a41]' : 'text-[#88807D] hover:text-[#053a41]' }}"
     >
         <svg class="h-[22px] w-[22px] transition-transform duration-200 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="4" y="3" width="16" height="18" rx="2"/>
@@ -23,7 +23,7 @@
     <a
         href="{{ route('admin.invoices.index') }}"
         @if(request()->routeIs('admin.invoices.*')) aria-current="page" @endif
-        class="group flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl py-2 transition duration-200 {{ request()->routeIs('admin.invoices.*') ? 'text-[#542b2e]' : 'text-[#88807D] hover:text-[#542b2e]' }}"
+        class="group flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl py-2 transition duration-200 {{ request()->routeIs('admin.invoices.*') ? 'text-[#053a41]' : 'text-[#88807D] hover:text-[#053a41]' }}"
     >
         <svg class="h-[22px] w-[22px] transition-transform duration-200 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
@@ -40,7 +40,7 @@
         @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif
         class="group relative -mt-7 flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 transition duration-200 active:scale-95"
     >
-        <span class="flex h-[56px] w-[56px] items-center justify-center rounded-[19px] border border-[#542b2e]/20 bg-[#542b2e] text-white shadow-[0_7px_20px_rgba(84,43,46,0.28)] transition duration-300 group-hover:-translate-y-1">
+        <span class="flex h-[56px] w-[56px] items-center justify-center rounded-[19px] border border-[#053a41]/20 bg-[#053a41] text-white shadow-[0_7px_20px_rgba(84,43,46,0.28)] transition duration-300 group-hover:-translate-y-1">
             <svg class="h-[25px] w-[25px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
                 <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
@@ -48,7 +48,7 @@
                 <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
             </svg>
         </span>
-        <span class="kohan-bold whitespace-nowrap text-[11px] text-[#542b2e]">
+        <span class="kohan-bold whitespace-nowrap text-[11px] text-[#053a41]">
             داشبورد
         </span>
     </a>
@@ -57,7 +57,7 @@
     <a
         href="{{ route('admin.customers.index') }}"
         @if(request()->routeIs('admin.customers.*')) aria-current="page" @endif
-        class="group flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl py-2 transition duration-200 {{ request()->routeIs('admin.customers.*') ? 'text-[#542b2e]' : 'text-[#88807D] hover:text-[#542b2e]' }}"
+        class="group flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl py-2 transition duration-200 {{ request()->routeIs('admin.customers.*') ? 'text-[#053a41]' : 'text-[#88807D] hover:text-[#053a41]' }}"
     >
         <svg class="h-[22px] w-[22px] transition-transform duration-200 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="9" cy="8" r="3.5"/>
@@ -74,7 +74,7 @@
         href="{{ route('admin.settings.edit') }}"
         @if (request()->routeIs('admin.settings.*')) aria-current="page" @endif
         title="تنظیمات"
-        class="group flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl py-2 text-[#716966] transition-colors hover:bg-[#F3E9E9] hover:text-[#542b2e] {{ request()->routeIs('admin.settings.*') ? 'bg-[#F3E9E9] text-[#542b2e]' : '' }}"
+        class="group flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl py-2 text-[#716966] transition-colors hover:bg-[#F3E9E9] hover:text-[#053a41] {{ request()->routeIs('admin.settings.*') ? 'bg-[#F3E9E9] text-[#053a41]' : '' }}"
     >
         <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"/>

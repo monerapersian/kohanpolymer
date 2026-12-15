@@ -27,8 +27,8 @@
         body {
             margin: 0;
             padding: 25px;
-            background: #f4f0ee;
-            color: #362727;
+            background: #e8f2f3;
+            color: #020c0f;
             font-family: 'Kohan', Tahoma, Arial, sans-serif;
             font-size: 12px;
             line-height: 1.9;
@@ -48,7 +48,7 @@
             align-items: center;
             justify-content: space-between;
             padding-bottom: 18px;
-            border-bottom: 3px solid #674040;
+            border-bottom: 3px solid #f67608;
         }
 
         .brand {
@@ -67,11 +67,11 @@
             font-family: 'Kohan', Tahoma, sans-serif;
             font-size: 21px;
             font-weight: bold;
-            color: #362727;
+            color: #020c0f;
         }
 
         .brand-subtitle {
-            color: #8d6666;
+            color: #044f58;
             font-size: 11px;
         }
 
@@ -82,7 +82,7 @@
         .report-heading h1 {
             margin: 0 0 5px;
             font-size: 17px;
-            color: #674040;
+            color: #053a41;
         }
 
         .report-heading p {
@@ -100,31 +100,31 @@
 
         .info-box {
             padding: 10px 12px;
-            background: #f4f0ee;
-            border: 1px solid #e5dcda;
+            background: #e8f2f3;
+            border: 1px solid #d8e3e5;
             border-radius: 6px;
         }
 
         .info-label {
             display: block;
             margin-bottom: 3px;
-            color: #8d6666;
+            color: #044f58;
             font-size: 10px;
         }
 
         .info-value {
             font-weight: bold;
-            color: #362727;
+            color: #020c0f;
             font-size: 12px;
         }
 
         .section-title {
             margin: 20px 0 10px;
             padding-right: 10px;
-            border-right: 3px solid #8d6666;
+            border-right: 3px solid #f67608;
             font-size: 13px;
             font-weight: bold;
-            color: #674040;
+            color: #053a41;
         }
 
         .customer-info {
@@ -132,7 +132,7 @@
             grid-template-columns: 1fr 1fr;
             gap: 8px 20px;
             padding: 13px;
-            border: 1px solid #e5dcda;
+            border: 1px solid #d8e3e5;
             border-radius: 6px;
         }
 
@@ -142,7 +142,7 @@
         }
 
         .customer-item strong {
-            color: #674040;
+            color: #053a41;
             min-width: 85px;
         }
 
@@ -163,18 +163,18 @@
 
         th {
             padding: 10px 6px;
-            background: #674040;
+            background: #053a41;
             color: #fff;
             font-weight: bold;
             text-align: center;
-            border: 1px solid #674040;
+            border: 1px solid #706154;
         }
 
         td {
             padding: 9px 6px;
             text-align: center;
-            border: 1px solid #e5dcda;
-            color: #362727;
+            border: 1px solid #d8e3e5;
+            color: #020c0f;
         }
 
         tbody tr:nth-child(even) {
@@ -203,20 +203,20 @@
             align-items: center;
             margin-top: 18px;
             padding: 12px 15px;
-            background: #f4f0ee;
-            border: 1px solid #e5dcda;
+            background: #e8f2f3;
+            border: 1px solid #d8e3e5;
             border-radius: 6px;
         }
 
         .summary-label {
-            color: #674040;
+            color: #053a41;
             font-weight: bold;
         }
 
         .summary-value {
             font-weight: bold;
             font-size: 14px;
-            color: #362727;
+            color: #020c0f;
         }
 
         .footer {
@@ -240,7 +240,7 @@
             padding: 10px 25px;
             border: 0;
             border-radius: 6px;
-            background: #674040;
+            background: #053a41;
             color: #fff;
             font-family: inherit;
             font-size: 12px;
@@ -249,10 +249,10 @@
 
         .back-button {
             padding: 10px 25px;
-            border: 1px solid #8d6666;
+            border: 1px solid #044f58;
             border-radius: 6px;
             background: #fff;
-            color: #674040;
+            color: #053a41;
             font-family: inherit;
             font-size: 12px;
             cursor: pointer;

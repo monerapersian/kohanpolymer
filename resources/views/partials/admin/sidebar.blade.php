@@ -1,7 +1,7 @@
 <!-- Admin Panel Sidebar -->
 <aside
     dir="rtl"
-    class="hidden md:flex fixed inset-y-3 right-3 z-50 w-[272px] flex-col overflow-hidden rounded-[22px] border border-[#E8E1DE] bg-white p-5 text-[#362727] shadow-[0_12px_40px_rgba(54,39,39,0.07)]"
+    class="hidden md:flex fixed inset-y-3 right-3 z-50 w-[272px] flex-col overflow-hidden rounded-[22px] border border-[#E8E1DE] bg-white p-5 text-[#053a41] shadow-[0_12px_40px_rgba(54,39,39,0.07)]"
 >
     <!-- Dust Particle Background -->
     <div class="sidebar-dust" aria-hidden="true">
@@ -32,22 +32,22 @@
         <!-- Brand -->
         <a
             href="{{ route('admin.dashboard') }}"
-            class="flex min-h-[62px] shrink-0 items-center gap-3 px-1 text-[#362727] no-underline"
+            class="flex min-h-[62px] shrink-0 items-center gap-3 px-1 text-[#053a41] no-underline"
         >
             <img
-                src="{{ asset('img/kohan-logo.png') }}"
+                src="{{ asset('img/kpa-line.jpg') }}"
                 alt="لوگوی کهن پلیمر البرز"
-                class="h-12 w-12 shrink-0 rounded-xl bg-white object-contain"
+                class="h-12 shrink-0 rounded-l bg-white object-contain"
             >
 
-            <div class="flex min-w-0 flex-col gap-1">
+            <!-- <div class="flex min-w-0 flex-col gap-1">
                 <span class="kohan-bold whitespace-nowrap text-[15px] leading-relaxed">
                     کهن پلیمر البرز
                 </span>
                 <span class="text-xs text-[#88807D]">
                     پنل مدیریت
                 </span>
-            </div>
+            </div> -->
         </a>
 
         <div class="my-5 h-px shrink-0 bg-[#EEE8E5]"></div>
@@ -126,7 +126,7 @@
             @foreach ($sidebarGroups as $group)
                 <div class="mt-3 first:mt-0">
 
-                    <span class="kohan-bold mx-3 mb-2 block text-[11px] text-[#9A918D]">
+                    <span class="kohan-bold mx-3 mb-2 block text-[11px] text-[#044f58]">
                         {{ $group['title'] }}
                     </span>
 
@@ -140,8 +140,8 @@
                                     : false;
 
                                 $linkClasses = $isActive
-                                    ? 'border-[#542b2e]/10 bg-[#F3E9E9] text-[#542b2e] before:absolute before:bottom-2.5 before:right-0 before:top-2.5 before:w-[3px] before:rounded-l before:bg-[#542b2e]'
-                                    : 'border-transparent text-[#716966] hover:border-[#E8E1DE] hover:bg-[#FAF8F7] hover:text-[#542b2e] active:scale-[0.985]';
+                                    ? 'border-[#053a41]/10 bg-[#053a41]/10 text-[#f67608] before:absolute before:bottom-2.5 before:right-0 before:top-2.5 before:w-[3px] before:rounded-l before:bg-[#f67608]'
+                                    : 'border-transparent text-[#716966] hover:border-[#E8E1DE] hover:bg-[#FAF8F7] hover:text-[#f67608] active:scale-[0.985]';
                             @endphp
 
                             <a
@@ -223,7 +223,7 @@
             <!-- Admin Profile -->
             <div class="flex items-center gap-3 px-1 pb-4">
 
-                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#542b2e]/10 bg-[#F3E9E9] text-[#542b2e]">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#053a41]/10 bg-[#053a41]/10 text-[#f67608]">
                     <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="8" r="4"/>
                         <path d="M4 21a8 8 0 0 1 16 0"/>
@@ -234,7 +234,7 @@
                     <span class="text-xs text-[#8B827E]">
                         وارد شده به‌عنوان
                     </span>
-                    <strong class="kohan-bold truncate text-sm text-[#362727]">
+                    <strong class="kohan-bold truncate text-sm text-[#053a41]">
                         {{ auth()->user()->name ?? 'مدیر سیستم' }}
                     </strong>
                 </div>
@@ -250,8 +250,8 @@
                     @if (request()->routeIs('admin.settings.*')) aria-current="page" @endif
                     class="flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-xl border px-2 text-xs transition-colors kohan-bold
                         {{ request()->routeIs('admin.settings.*')
-                            ? 'border-[#542b2e]/10 bg-[#F3E9E9] text-[#542b2e]'
-                            : 'border-[#E8E1DE] bg-[#FAF8F7] text-[#77716F] hover:border-[#542b2e]/20 hover:bg-[#F3E9E9] hover:text-[#542b2e]' }}"
+                            ? 'border-[#053a41]/10 bg-[#053a41]/10 text-[#f67608]'
+                            : 'border-[#E8E1DE] bg-[#FAF8F7] text-[#77716F] hover:border-[#542b2e]/20 hover:bg-[#053a41]/10 hover:text-[#f67608]' }}"
                 >
                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="3"/>
@@ -265,7 +265,7 @@
 
                     <button
                         type="submit"
-                        class="flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-2 text-xs text-[#77716F] transition-colors hover:border-[#542b2e]/20 hover:bg-[#F3E9E9] hover:text-[#542b2e] kohan-bold"
+                        class="flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-2 text-xs text-[#77716F] transition-colors hover:border-[#542b2e]/20 hover:bg-[#053a41]/10 hover:text-[#f67608] kohan-bold"
                     >
                         <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M10 17l5-5-5-5M15 12H3"/>

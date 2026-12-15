@@ -16,8 +16,8 @@
 
         <div class="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70">
-                    <span class="h-1.5 w-1.5 rounded-full bg-[#baadad]"></span>
+                <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-[#f67608]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#f67608]"></span>
                     مدیریت اسناد مالی
                 </span>
 
@@ -32,7 +32,7 @@
 
             <a
                 href="{{ route('admin.invoices.create') }}"
-                class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#8d6666] px-5 py-3 text-sm text-white transition duration-300 hover:bg-[#a07878] hover:shadow-lg hover:shadow-black/20 kohan-bold"
+                class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1c7c84] px-5 py-3 text-sm text-white transition duration-300 hover:bg-[#2a9da6] hover:shadow-lg hover:shadow-black/20 kohan-bold"
             >
                 <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8">
                     <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
@@ -56,13 +56,13 @@
                 name="search"
                 value="{{ request('search') }}"
                 placeholder="جست‌وجوی نام مشتری یا شماره سند..."
-                class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#020c0f] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41] focus:bg-white"
             >
 
             {{-- Document Type --}}
             <select
                 name="type"
-                class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666]"
+                class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#053a41]"
             >
                 <option value="">همه اسناد</option>
                 <option value="invoice" @selected(request('type') === 'invoice')>فاکتور</option>
@@ -72,7 +72,7 @@
             {{-- Search Button --}}
             <button
                 type="submit"
-                class="cursor-pointer rounded-xl bg-[#542b2e] px-5 py-3 text-sm text-white transition hover:bg-[#674040] kohan-bold"
+                class="cursor-pointer rounded-xl bg-[#053a41] px-5 py-3 text-sm text-white transition hover:bg-[#044f58] kohan-bold"
             >
                 جست‌وجو
             </button>
@@ -80,7 +80,7 @@
             {{-- Clear Filters --}}
             <a
                 href="{{ route('admin.invoices.index') }}"
-                class="flex cursor-pointer items-center justify-center rounded-xl border border-[#E8E1DE] px-5 py-3 text-sm text-[#827875] transition hover:border-[#d6c5c2] hover:bg-[#FAF8F7] hover:text-[#542b2e]"
+                class="flex cursor-pointer items-center justify-center rounded-xl border border-[#E8E1DE] px-5 py-3 text-sm text-[#827875] transition hover:border-[#053a41] hover:bg-[#053a41]/10 hover:text-[#053a41]"
             >
                 پاک کردن
             </a>
@@ -109,7 +109,7 @@
                 {{-- Table Body --}}
                 <tbody class="divide-y divide-[#F0EBE8] text-[#5F514D]">
                     @forelse ($invoices as $invoice)
-                        <tr class="transition hover:bg-[#FAF8F7]">
+                        <tr class="transition hover:bg-[#053a41]/10">
 
                             {{-- Row Number --}}
                             <td class="px-5 py-4 text-[#A99D98]">
@@ -117,7 +117,7 @@
                             </td>
 
                             {{-- Document Number --}}
-                            <td class="px-5 py-4 text-[#362727] kohan-bold" dir="ltr">
+                            <td class="px-5 py-4 text-[#020c0f] kohan-bold" dir="ltr">
                                 {{ $invoice->document_number }}
                             </td>
 
@@ -161,7 +161,7 @@
                                     {{-- View --}}
                                     <a
                                         href="{{ route('admin.invoices.show', $invoice) }}"
-                                        class="cursor-pointer text-sm text-[#674040] transition hover:text-[#542b2e] kohan-bold"
+                                        class="cursor-pointer text-sm text-[#044f58] transition hover:text-[#053a41] kohan-bold"
                                     >
                                         مشاهده جزئیات
                                     </a>
@@ -172,7 +172,7 @@
                                         @if ($invoice->status !== 'voided')
                                             <a
                                                 href="{{ route('admin.invoices.edit', $invoice) }}"
-                                                class="inline-flex items-center gap-1.5 rounded-lg border border-[#E8E1DE] px-3 py-2 text-xs text-[#674040] transition hover:border-[#8d6666] hover:bg-[#F8F3F1]"
+                                                class="inline-flex items-center gap-1.5 rounded-lg border border-[#E8E1DE] px-3 py-2 text-xs text-[#044f58] transition hover:border-[#053a41] hover:bg-[#053a41]/10"
                                             >
                                                 <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
                                                     <path d="M12 20h9" stroke-linecap="round"/>

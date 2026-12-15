@@ -135,7 +135,7 @@
             min-width: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
-            color: #362727 !important;
+            color: #053a41 !important;
             background: #fff !important;
             direction: rtl !important;
             font-family: 'kohan', Tahoma, Arial, sans-serif !important;
@@ -187,14 +187,14 @@
             align-items: center;
             gap: 12px;
             padding: 5px 0 13px;
-            border-bottom: 2px solid #674040;
+            border-bottom: 2px solid #f67608;
         }
 
         #invoice-print-sheet .print-company-info {
             display: flex;
             flex-direction: column;
             gap: 3px;
-            color: #362727;
+            color: #053a41;
             font-size: 7.5pt;
         }
 
@@ -209,7 +209,7 @@
             flex: 0 0 14px;
             align-items: center;
             justify-content: center;
-            color: #674040;
+            color: #044f58;
             font-weight: bold;
         }
 
@@ -230,7 +230,7 @@
         }
 
         #invoice-print-sheet .print-brand-name {
-            color: #362727;
+            color: #053a41;
             font-size: 19pt;
             font-weight: bold;
             line-height: 1.5;
@@ -238,7 +238,7 @@
 
         #invoice-print-sheet .print-subtitle {
             margin-top: 2px;
-            color: #674040;
+            color: #044f58;
             font-size: 8pt;
         }
 
@@ -258,7 +258,7 @@
             padding: 9px;
             border: 1px solid #d8dfe4;
             border-radius: 8px;
-            background: #F4F0EE !important;
+            background: #eaf0f1 !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
         }
@@ -299,7 +299,7 @@
         #invoice-print-sheet .print-document-heading {
             width: 100%;
             margin: 0 0 8px;
-            color: #362727;
+            color: #053a41;
             font-size: 20pt;
             font-weight: bold;
             line-height: 1.5;
@@ -320,7 +320,7 @@
             max-width: 100%;
             padding: 7px 9px;
             border-radius: 24px;
-            background: #674040 !important;
+            background: #044f58 !important;
             color: #fff !important;
             font-size: 10pt;
             font-weight: bold;
@@ -397,8 +397,8 @@
             gap: 7px;
             min-height: 34px;
             padding: 7px 11px;
-            background: #F4F0EE !important;
-            color: #362727 !important;
+            background: #eaf0f1 !important;
+            color: #053a41 !important;
             font-size: 9pt;
             font-weight: bold;
             -webkit-print-color-adjust: exact !important;
@@ -406,7 +406,7 @@
         }
 
         #invoice-print-sheet .print-card-title .print-card-icon {
-            color: #674040;
+            color: #044f58;
             font-size: 12pt;
         }
 
@@ -465,7 +465,7 @@
         }
 
         #invoice-print-sheet th {
-            background: #674040 !important;
+            background: #044f58 !important;
             color: #fff !important;
             font-weight: bold;
             -webkit-print-color-adjust: exact !important;
@@ -473,7 +473,7 @@
         }
 
         #invoice-print-sheet tbody tr:nth-child(even) {
-            background: #F4F0EE !important;
+            background: #eaf0f1 !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
         }
@@ -549,8 +549,8 @@
             padding: 10px;
             border: 0;
             border-radius: 5px;
-            background: #f8e9ec !important;
-            color: #674040 !important;
+            background: #e1edef !important;
+            color: #044f58 !important;
             font-size: 10pt;
             font-weight: bold;
             -webkit-print-color-adjust: exact !important;
@@ -574,7 +574,7 @@
             min-height: 54px;
             padding: 8px;
             border-radius: 8px;
-            background: #674040 !important;
+            background: #044f58 !important;
             color: #fff !important;
             text-align: center;
             -webkit-print-color-adjust: exact !important;
@@ -612,14 +612,14 @@
         }
 
         #invoice-print-sheet .print-footer-qr a {
-            color: #674040;
+            color: #044f58;
             overflow-wrap: anywhere;
             word-break: break-word;
             text-decoration: none;
         }
 
         #invoice-print-sheet .print-footer-brand {
-            color: #362727;
+            color: #053a41;
             font-weight: bold;
             text-align: center;
         }
@@ -627,7 +627,7 @@
         #invoice-print-sheet .print-bottom-bar {
             margin-top: 3px;
             padding: 12px 8px;
-            background: #674040 !important;
+            background: #044f58 !important;
             color: #fff !important;
             text-align: center;
             font-size: 8pt;
@@ -685,7 +685,7 @@
         <div class="relative z-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
 
             <div>
-                <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs text-white/80 backdrop-blur-sm">
+                <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs text-[#fc931f] backdrop-blur-sm">
                     مدیریت اسناد مالی
                 </span>
 
@@ -737,14 +737,14 @@
             <button
                 type="button"
                 onclick="window.print()"
-                class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#542b2e] px-5 py-3 text-sm text-white transition hover:bg-[#362727]"
+                class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#044f58] px-5 py-3 text-sm text-white transition hover:bg-[#053a41]"
             >
                 <span>چاپ سند</span>
             </button>
 
             <a
                 href="{{ route('admin.invoices.export', $invoice) }}"
-                class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#baadad] bg-white px-5 py-3 text-sm text-[#674040] transition hover:border-[#674040] hover:bg-[#F4F0EE]"
+                class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#acb9bb] bg-white px-5 py-3 text-sm text-[#053a41] transition hover:border-[#053a41] hover:bg-[#053a41]/10"
             >
                 خروجی اکسل
             </a>
@@ -754,7 +754,7 @@
                     href="{{ $verificationUrl }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#baadad] bg-white px-5 py-3 text-sm text-[#674040] transition hover:border-[#674040] hover:bg-[#F4F0EE]"
+                    class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#acb9bb] bg-white px-5 py-3 text-sm text-[#053a41] transition hover:border-[#053a41] hover:bg-[#053a41]/10"
                 >
                     مشاهده صفحه تأیید سند
                 </a>
@@ -766,7 +766,7 @@
                 @if(!$isVoided && ($invoice->type !== 'proforma' || $invoice->convertedTo->isEmpty()))
                     <a
                         href="{{ route('admin.invoices.edit', $invoice) }}"
-                        class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#baadad] bg-white px-5 py-3 text-sm text-[#674040] transition hover:border-[#674040] hover:bg-[#F4F0EE]"
+                        class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#acb9bb] bg-white px-5 py-3 text-sm text-[#053a41] transition hover:border-[#053a41] hover:bg-[#053a41]/10"
                     >
                         <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
                             <path d="M12 20h9" stroke-linecap="round"/>
@@ -807,7 +807,7 @@
     <section class="rounded-2xl border border-[#E8E1DE] bg-white p-5 shadow-sm sm:p-6">
 
         <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-lg text-[#362727] kohan-bold">
+            <h2 class="text-lg text-[#053a41] kohan-bold">
                 اطلاعات سند
             </h2>
 
@@ -830,28 +830,28 @@
 
             <div>
                 <p class="text-sm text-[#9A8E89]">نوع سند</p>
-                <p class="mt-2 text-sm text-[#362727] kohan-bold">
+                <p class="mt-2 text-sm text-[#053a41] kohan-bold">
                     {{ $documentType }}
                 </p>
             </div>
 
             <div>
                 <p class="text-sm text-[#9A8E89]">شماره سند</p>
-                <p class="mt-2 text-sm text-[#362727] kohan-bold">
+                <p class="mt-2 text-sm text-[#053a41] kohan-bold">
                     {{ $formatDigits($invoice->document_number) }}
                 </p>
             </div>
 
             <div>
                 <p class="text-sm text-[#9A8E89]">مشتری</p>
-                <p class="mt-2 text-sm text-[#362727] kohan-bold">
+                <p class="mt-2 text-sm text-[#053a41] kohan-bold">
                     {{ $customerName }}
                 </p>
             </div>
 
             <div>
                 <p class="text-sm text-[#9A8E89]">تاریخ صدور</p>
-                <p class="mt-2 text-sm text-[#362727] kohan-bold">
+                <p class="mt-2 text-sm text-[#053a41] kohan-bold">
                     {{ $invoice->issue_date ? $formatDate($invoice->issue_date) : '—' }}
                 </p>
             </div>
@@ -859,7 +859,7 @@
             @if($invoice->type === 'proforma')
                 <div>
                     <p class="text-sm text-[#9A8E89]">معتبر تا تاریخ</p>
-                    <p class="mt-2 text-sm text-[#362727] kohan-bold">
+                    <p class="mt-2 text-sm text-[#053a41] kohan-bold">
                         {{ $invoice->valid_until ? $formatDate($invoice->valid_until) : '—' }}
                     </p>
                 </div>
@@ -867,7 +867,7 @@
 
             <div>
                 <p class="text-sm text-[#9A8E89]">نوع پرداخت</p>
-                <p class="mt-2 text-sm text-[#362727] kohan-bold">
+                <p class="mt-2 text-sm text-[#053a41] kohan-bold">
                     {{ $invoice->payment_type ?: '—' }}
                 </p>
             </div>
@@ -878,7 +878,7 @@
 
                     <a
                         href="{{ route('admin.invoices.show', $invoice->convertedFrom) }}"
-                        class="mt-2 inline-block cursor-pointer text-sm text-[#674040] transition hover:text-[#362727] hover:underline"
+                        class="mt-2 inline-block cursor-pointer text-sm text-[#053a41] transition hover:text-[#053a41] hover:underline"
                     >
                         {{ $formatDigits($invoice->convertedFrom->document_number) }}
                     </a>
@@ -892,7 +892,7 @@
                     @foreach($invoice->convertedTo as $convertedInvoice)
                         <a
                             href="{{ route('admin.invoices.show', $convertedInvoice) }}"
-                            class="mt-2 block cursor-pointer text-sm text-[#674040] transition hover:text-[#362727] hover:underline"
+                            class="mt-2 block cursor-pointer text-sm text-[#053a41] transition hover:text-[#053a41] hover:underline"
                         >
                             {{ $formatDigits($convertedInvoice->document_number) }}
                         </a>
@@ -908,7 +908,7 @@
                     توضیحات سند
                 </p>
 
-                <p class="mt-3 whitespace-pre-line text-sm leading-8 text-[#5F514D]">
+                <p class="mt-3 whitespace-pre-line text-sm leading-8 text-[#4f5f60]">
                     {{ $invoice->description }}
                 </p>
             </div>
@@ -921,7 +921,7 @@
     <section class="overflow-hidden rounded-2xl border border-[#E8E1DE] bg-white shadow-sm">
 
         <div class="border-b border-[#EEE8E5] p-5 sm:p-6">
-            <h2 class="text-lg text-[#362727] kohan-bold">
+            <h2 class="text-lg text-[#053a41] kohan-bold">
                 اقلام سند
             </h2>
         </div>
@@ -930,7 +930,7 @@
 
             <table class="w-full min-w-[1050px] text-right text-sm">
 
-                <thead class="bg-[#F3E9E9] text-[#674040]">
+                <thead class="bg-[#e9f2f3] text-[#053a41]">
                     <tr>
                         <th class="px-4 py-4 kohan-bold">ردیف</th>
                         <th class="px-4 py-4 kohan-bold">شرح کالا</th>
@@ -949,13 +949,13 @@
                 <tbody class="divide-y divide-[#F0EBE8]">
 
                     @forelse($invoice->items as $item)
-                        <tr class="text-[#5F514D] transition hover:bg-[#FAF8F7]">
+                        <tr class="text-[#4f5f60] transition hover:bg-[#FAF8F7]">
 
                             <td class="px-4 py-4">
                                 {{ $formatDigits($loop->iteration) }}
                             </td>
 
-                            <td class="px-4 py-4 text-[#362727]">
+                            <td class="px-4 py-4 text-[#053a41]">
                                 {{ $item->description }}
                             </td>
 
@@ -991,7 +991,7 @@
                                 {{ $formatNumber($item->vat_amount) }} ریال
                             </td>
 
-                            <td class="whitespace-nowrap px-4 py-4 text-[#674040] kohan-bold">
+                            <td class="whitespace-nowrap px-4 py-4 text-[#053a41] kohan-bold">
                                 {{ $formatNumber($item->grand_total) }} ریال
                             </td>
 
@@ -1008,24 +1008,24 @@
                 </tbody>
 
                 @if($invoice->items->isNotEmpty())
-                    <tfoot class="border-t-2 border-[#baadad] bg-[#F3E9E9]">
+                    <tfoot class="border-t-2 border-[#acb9bb] bg-[#e9f2f3]">
 
                         <tr>
-                            <td colspan="7" class="px-4 py-5 text-left text-[#362727] kohan-bold">
+                            <td colspan="7" class="px-4 py-5 text-left text-[#053a41] kohan-bold">
                                 جمع کل سند
                             </td>
 
-                            <td class="whitespace-nowrap px-4 py-5 text-[#362727] kohan-bold">
+                            <td class="whitespace-nowrap px-4 py-5 text-[#053a41] kohan-bold">
                                 {{ $formatNumber($totalAmount) }} ریال
                             </td>
 
                             <td></td>
 
-                            <td class="whitespace-nowrap px-4 py-5 text-[#362727] kohan-bold">
+                            <td class="whitespace-nowrap px-4 py-5 text-[#053a41] kohan-bold">
                                 {{ $formatNumber($totalVatAmount) }} ریال
                             </td>
 
-                            <td class="whitespace-nowrap px-4 py-5 text-[#674040] kohan-bold">
+                            <td class="whitespace-nowrap px-4 py-5 text-[#053a41] kohan-bold">
                                 {{ $formatNumber($grandTotal) }} ریال
                             </td>
                         </tr>
@@ -1048,7 +1048,7 @@
         <section class="overflow-hidden rounded-2xl border border-[#E8E1DE] bg-white shadow-sm">
 
             <div class="border-b border-[#EEE8E5] p-5 sm:p-6">
-                <h2 class="text-lg text-[#362727] kohan-bold">
+                <h2 class="text-lg text-[#053a41] kohan-bold">
                     تخفیف سند
                 </h2>
             </div>
@@ -1056,21 +1056,21 @@
             <div class="space-y-4 p-5 sm:p-6">
 
                 <div class="flex items-center justify-between gap-4">
-                    <span class="text-sm text-[#8D6666]">
+                    <span class="text-sm text-[#044f58]">
                         مبلغ تخفیف
                     </span>
 
-                    <span class="whitespace-nowrap text-sm text-[#674040] kohan-bold">
+                    <span class="whitespace-nowrap text-sm text-[#053a41] kohan-bold">
                         {{ $formatNumber($discountAmount) }} ریال
                     </span>
                 </div>
 
                 <div class="flex items-center justify-between gap-4 border-t border-[#EEE8E5] pt-4">
-                    <span class="text-base text-[#362727] kohan-bold">
+                    <span class="text-base text-[#053a41] kohan-bold">
                         مبلغ نهایی پس از تخفیف
                     </span>
 
-                    <span class="whitespace-nowrap text-lg text-[#674040] kohan-bold">
+                    <span class="whitespace-nowrap text-lg text-[#053a41] kohan-bold">
                         {{ $formatNumber($payableTotal) }} ریال
                     </span>
                 </div>
@@ -1083,11 +1083,11 @@
     @if($invoice->notes->isNotEmpty())
         <section class="rounded-2xl border border-[#E8E1DE] bg-white p-5 shadow-sm sm:p-6">
 
-            <h2 class="mb-5 text-lg text-[#362727] kohan-bold">
+            <h2 class="mb-5 text-lg text-[#053a41] kohan-bold">
                 توضیحات تکمیلی
             </h2>
 
-            <ol class="list-inside list-decimal space-y-3 text-sm leading-8 text-[#5F514D]">
+            <ol class="list-inside list-decimal space-y-3 text-sm leading-8 text-[#4f5f60]">
                 @foreach($invoice->notes as $note)
                     <li>{{ $note->description }}</li>
                 @endforeach
@@ -1101,7 +1101,7 @@
     @if($invoice->is_formal)
         <section class="rounded-2xl border border-[#E8E1DE] bg-white p-5 shadow-sm sm:p-6">
 
-            <h2 class="mb-5 text-lg text-[#362727] kohan-bold">
+            <h2 class="mb-5 text-lg text-[#053a41] kohan-bold">
                 تأیید اصالت سند با QR
             </h2>
 
@@ -1121,7 +1121,7 @@
 
                 <div class="min-w-0 space-y-3">
 
-                    <p class="text-sm text-[#362727] kohan-bold">
+                    <p class="text-sm text-[#053a41] kohan-bold">
                         وضعیت فعلی: {{ $statusText }}
                     </p>
 
@@ -1133,7 +1133,7 @@
                         href="{{ $verificationUrl }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="block cursor-pointer break-all text-sm text-[#674040] transition hover:text-[#362727] hover:underline"
+                        class="block cursor-pointer break-all text-sm text-[#053a41] transition hover:text-[#053a41] hover:underline"
                     >
                         {{ $verificationUrl }}
                     </a>
@@ -1155,7 +1155,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3">
 
                     <div>
-                        <h2 class="text-lg text-[#362727] kohan-bold">
+                        <h2 class="text-lg text-[#053a41] kohan-bold">
                             سود فاکتور
                         </h2>
 
@@ -1169,7 +1169,7 @@
                             سود ثبت شده
                         </span>
                     @else
-                        <span class="rounded-full border border-[#E8E1DE] bg-[#F4F0EE] px-3 py-2 text-xs text-[#827875]">
+                        <span class="rounded-full border border-[#E8E1DE] bg-[#f0f6f7] px-3 py-2 text-xs text-[#827875]">
                             سود ثبت نشده
                         </span>
                     @endif
@@ -1180,14 +1180,14 @@
             <div class="space-y-6 p-5 sm:p-6">
 
                 {{-- Invoice Total --}}
-                <div class="rounded-2xl border border-[#E8E1DE] bg-[#F4F0EE] p-5">
+                <div class="rounded-2xl border border-[#E8E1DE] bg-[#f0f6f7] p-5">
 
                     <p class="text-sm text-[#827875]">
                         مبلغ نهایی فاکتور
                     </p>
 
                     <div class="mt-3 flex flex-wrap items-baseline gap-2">
-                        <span class="text-2xl text-[#362727] kohan-bold">
+                        <span class="text-2xl text-[#053a41] kohan-bold">
                             {{ $formatNumber(max(0, $grandTotal - (int) $invoice->discount_amount)) }}
                         </span>
 
@@ -1209,7 +1209,7 @@
 
                         <div class="mt-3 flex flex-wrap items-baseline gap-2">
 
-                            <span class="text-xl text-[#674040] kohan-bold">
+                            <span class="text-xl text-[#053a41] kohan-bold">
                                 {{ $profitAmount !== null ? $formatNumber($profitAmount) : '—' }}
                             </span>
 
@@ -1227,7 +1227,7 @@
                             روش تعیین سود
                         </p>
 
-                        <p class="mt-3 text-base text-[#362727] kohan-bold">
+                        <p class="mt-3 text-base text-[#053a41] kohan-bold">
 
                             @if($profitInputType === 'percentage')
                                 درصدی
@@ -1251,7 +1251,7 @@
 
                     <div class="border-t border-[#EEE8E5] pt-6">
 
-                        <h3 class="mb-2 text-base text-[#362727] kohan-bold">
+                        <h3 class="mb-2 text-base text-[#053a41] kohan-bold">
                             میزان سود این فاکتور را مشخص نمایید
                         </h3>
 
@@ -1272,7 +1272,7 @@
                             <div>
                                 <label
                                     for="profit_input_type"
-                                    class="mb-2 block text-sm text-[#5F514D]"
+                                    class="mb-2 block text-sm text-[#4f5f60]"
                                 >
                                     روش تعیین سود
                                 </label>
@@ -1281,7 +1281,7 @@
                                     name="profit_input_type"
                                     id="profit_input_type"
                                     required
-                                    class="h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                                    class="h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 text-sm text-[#053a41] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                                 >
                                     <option
                                         value="percentage"
@@ -1304,7 +1304,7 @@
 
                                 <label
                                     for="profit_percentage"
-                                    class="mb-2 block text-sm text-[#5F514D]"
+                                    class="mb-2 block text-sm text-[#4f5f60]"
                                 >
                                     درصد سود
                                 </label>
@@ -1319,7 +1319,7 @@
                                         value="{{ old('profit_percentage', $profitInputType === 'percentage' ? $profitPercentage : '') }}"
                                         placeholder="مثلاً ۱۵"
                                         autocomplete="off"
-                                        class="h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 pl-12 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                                        class="h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 pl-12 text-sm text-[#053a41] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                                     >
 
                                     <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#827875]">
@@ -1342,7 +1342,7 @@
 
                                 <label
                                     for="profit_amount"
-                                    class="mb-2 block text-sm text-[#5F514D]"
+                                    class="mb-2 block text-sm text-[#4f5f60]"
                                 >
                                     مبلغ سود
                                 </label>
@@ -1357,7 +1357,7 @@
                                         value="{{ old('profit_amount', $profitInputType === 'amount' ? $profitAmount : '') }}"
                                         placeholder="مبلغ سود را وارد کنید"
                                         autocomplete="off"
-                                        class="h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 pl-16 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6668]/10"
+                                        class="h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 pl-16 text-sm text-[#053a41] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#8d6668]/10"
                                     >
 
                                     <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xs text-[#827875]">
@@ -1371,7 +1371,7 @@
                             {{-- Live Calculation --}}
                             <div
                                 id="profit-live-preview"
-                                class="rounded-2xl border border-[#E8E1DE] bg-[#F4F0EE] p-5"
+                                class="rounded-2xl border border-[#E8E1DE] bg-[#f0f6f7] p-5"
                             >
 
                                 <p class="text-sm text-[#827875]">
@@ -1382,7 +1382,7 @@
 
                                     <strong
                                         id="profit-preview-value"
-                                        class="text-2xl text-[#674040] kohan-bold"
+                                        class="text-2xl text-[#053a41] kohan-bold"
                                     >
                                         ۰
                                     </strong>
@@ -1400,7 +1400,7 @@
 
                                 <button
                                     type="submit"
-                                    class="inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#674040] px-6 py-3 text-sm text-white transition hover:bg-[#362727]"
+                                    class="inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#044f58] px-6 py-3 text-sm text-white transition hover:bg-[#053a41]"
                                 >
                                     {{ $profitAmount !== null ? 'ذخیره تغییرات سود' : 'ثبت سود فاکتور' }}
                                 </button>
@@ -1417,7 +1417,7 @@
 
                 @else
 
-                    <div class="rounded-xl border border-[#E8E1DE] bg-[#F4F0EE] p-4 text-sm leading-7 text-[#827875]">
+                    <div class="rounded-xl border border-[#E8E1DE] bg-[#f0f6f7] p-4 text-sm leading-7 text-[#827875]">
                         فقط مدیر اصلی امکان ثبت یا ویرایش سود این فاکتور را دارد.
                     </div>
 
@@ -1437,7 +1437,7 @@
 
             <div class="flex flex-col justify-between gap-3 border-b border-[#EEE8E5] p-5 sm:flex-row sm:items-center sm:p-6">
                 <div>
-                    <h2 class="text-lg text-[#362727] kohan-bold">
+                    <h2 class="text-lg text-[#053a41] kohan-bold">
                         مدیریت پورسانت‌ها
                     </h2>
 
@@ -1446,7 +1446,7 @@
                     </p>
                 </div>
 
-                <span class="inline-flex w-fit rounded-xl bg-[#F3E9E9] px-4 py-2 text-sm text-[#674040] kohan-bold">
+                <span class="inline-flex w-fit rounded-xl bg-[#e9f2f3] px-4 py-2 text-sm text-[#053a41] kohan-bold">
                     {{ $formatDigits($invoice->commissions->count()) }} دریافت‌کننده
                 </span>
             </div>
@@ -1461,7 +1461,7 @@
                             سود مبنای محاسبه
                         </p>
 
-                        <p class="mt-2 text-base text-[#362727] kohan-bold">
+                        <p class="mt-2 text-base text-[#053a41] kohan-bold">
                             {{ $profitAmount !== null ? $formatNumber($profitAmount) : '—' }}
                             <span class="text-xs">ریال</span>
                         </p>
@@ -1472,7 +1472,7 @@
                             مجموع مبالغ پورسانت
                         </p>
 
-                        <p class="mt-2 text-base text-[#674040] kohan-bold">
+                        <p class="mt-2 text-base text-[#053a41] kohan-bold">
                             {{ $formatNumber($commissionTotal) }}
                             <span class="text-xs">ریال</span>
                         </p>
@@ -1499,7 +1499,7 @@
 
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div>
-                                <h3 class="text-base text-[#362727] kohan-bold">
+                                <h3 class="text-base text-[#053a41] kohan-bold">
                                     دریافت‌کنندگان پورسانت
                                 </h3>
 
@@ -1511,7 +1511,7 @@
                             <button
                                 type="button"
                                 id="add-commission-row"
-                                class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#baadad] bg-[#F4F0EE] px-4 py-2.5 text-sm text-[#674040] transition hover:border-[#674040] hover:bg-[#EEE5E2]"
+                                class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#acb9bb] bg-[#f0f6f7] px-4 py-2.5 text-sm text-[#053a41] transition hover:border-[#053a41] hover:bg-[#EEE5E2]"
                             >
                                 <span>＋</span>
                                 افزودن دریافت‌کننده
@@ -1527,7 +1527,7 @@
                                 <div class="commission-row rounded-2xl border border-[#E8E1DE] bg-[#FAF8F7] p-4 sm:p-5">
 
                                     <div class="mb-4 flex items-center justify-between gap-3">
-                                        <span class="text-sm text-[#674040] kohan-bold">
+                                        <span class="text-sm text-[#053a41] kohan-bold">
                                             دریافت‌کننده {{ $formatDigits($index + 1) }}
                                         </span>
 
@@ -1542,13 +1542,13 @@
                                     <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
 
                                         <div>
-                                            <label class="mb-2 block text-sm text-[#5F514D]">
+                                            <label class="mb-2 block text-sm text-[#4f5f60]">
                                                 نوع دریافت‌کننده
                                             </label>
 
                                             <select
                                                 name="commissions[{{ $index }}][recipient_type]"
-                                                class="commission-type h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 text-sm text-[#362727] outline-none focus:border-[#8d6666]"
+                                                class="commission-type h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 text-sm text-[#053a41] outline-none focus:border-[#053a41]"
                                                 required
                                             >
                                                 <option value="user" @selected(($row['recipient_type'] ?? '') === 'user')>
@@ -1562,13 +1562,13 @@
                                         </div>
 
                                         <div class="commission-user-wrapper">
-                                            <label class="mb-2 block text-sm text-[#5F514D]">
+                                            <label class="mb-2 block text-sm text-[#4f5f60]">
                                                 انتخاب مدیر
                                             </label>
 
                                             <select
                                                 name="commissions[{{ $index }}][user_id]"
-                                                class="commission-user h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 text-sm text-[#362727] outline-none focus:border-[#8d6666]"
+                                                class="commission-user h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 text-sm text-[#053a41] outline-none focus:border-[#053a41]"
                                             >
                                                 <option value="">
                                                     انتخاب مدیر
@@ -1587,7 +1587,7 @@
                                         </div>
 
                                         <div class="commission-external-wrapper hidden">
-                                            <label class="mb-2 block text-sm text-[#5F514D]">
+                                            <label class="mb-2 block text-sm text-[#4f5f60]">
                                                 نام رابط خارجی
                                             </label>
 
@@ -1597,12 +1597,12 @@
                                                 value="{{ $row['external_name'] ?? '' }}"
                                                 maxlength="255"
                                                 placeholder="نام دریافت‌کننده"
-                                                class="commission-external-name h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 text-sm text-[#362727] outline-none focus:border-[#8d6666]"
+                                                class="commission-external-name h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 text-sm text-[#053a41] outline-none focus:border-[#053a41]"
                                             >
                                         </div>
 
                                         <div>
-                                            <label class="mb-2 block text-sm text-[#5F514D]">
+                                            <label class="mb-2 block text-sm text-[#4f5f60]">
                                                 درصد پورسانت
                                             </label>
 
@@ -1615,7 +1615,7 @@
                                                     placeholder="مثلاً ۱۰"
                                                     autocomplete="off"
                                                     required
-                                                    class="commission-percentage h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 pl-12 text-sm text-[#362727] outline-none focus:border-[#8d6666]"
+                                                    class="commission-percentage h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 pl-12 text-sm text-[#053a41] outline-none focus:border-[#053a41]"
                                                 >
 
                                                 <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#827875]">
@@ -1631,7 +1631,7 @@
                                             مبلغ پورسانت محاسبه‌شده
                                         </p>
 
-                                        <p class="commission-preview mt-2 text-base text-[#674040] kohan-bold">
+                                        <p class="commission-preview mt-2 text-base text-[#053a41] kohan-bold">
                                             ۰ ریال
                                         </p>
                                     </div>
@@ -1658,7 +1658,7 @@
                             <div class="commission-row rounded-2xl border border-[#E8E1DE] bg-[#FAF8F7] p-4 sm:p-5">
 
                                 <div class="mb-4 flex items-center justify-between gap-3">
-                                    <span class="commission-row-title text-sm text-[#674040] kohan-bold">
+                                    <span class="commission-row-title text-sm text-[#053a41] kohan-bold">
                                         دریافت‌کننده
                                     </span>
 
@@ -1673,13 +1673,13 @@
                                 <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
 
                                     <div>
-                                        <label class="mb-2 block text-sm text-[#5F514D]">
+                                        <label class="mb-2 block text-sm text-[#4f5f60]">
                                             نوع دریافت‌کننده
                                         </label>
 
                                         <select
                                             name="commissions[__INDEX__][recipient_type]"
-                                            class="commission-type h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 text-sm text-[#362727] outline-none focus:border-[#8d6666]"
+                                            class="commission-type h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 text-sm text-[#053a41] outline-none focus:border-[#053a41]"
                                             required
                                         >
                                             <option value="user">مدیر پنل</option>
@@ -1688,13 +1688,13 @@
                                     </div>
 
                                     <div class="commission-user-wrapper">
-                                        <label class="mb-2 block text-sm text-[#5F514D]">
+                                        <label class="mb-2 block text-sm text-[#4f5f60]">
                                             انتخاب مدیر
                                         </label>
 
                                         <select
                                             name="commissions[__INDEX__][user_id]"
-                                            class="commission-user h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 text-sm text-[#362727] outline-none focus:border-[#8d6666]"
+                                            class="commission-user h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 text-sm text-[#053a41] outline-none focus:border-[#053a41]"
                                         >
                                             <option value="">انتخاب مدیر</option>
 
@@ -1708,7 +1708,7 @@
                                     </div>
 
                                     <div class="commission-external-wrapper hidden">
-                                        <label class="mb-2 block text-sm text-[#5F514D]">
+                                        <label class="mb-2 block text-sm text-[#4f5f60]">
                                             نام رابط خارجی
                                         </label>
 
@@ -1717,12 +1717,12 @@
                                             name="commissions[__INDEX__][external_name]"
                                             maxlength="255"
                                             placeholder="نام دریافت‌کننده"
-                                            class="commission-external-name h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 text-sm text-[#362727] outline-none focus:border-[#8d6666]"
+                                            class="commission-external-name h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 text-sm text-[#053a41] outline-none focus:border-[#053a41]"
                                         >
                                     </div>
 
                                     <div>
-                                        <label class="mb-2 block text-sm text-[#5F514D]">
+                                        <label class="mb-2 block text-sm text-[#4f5f60]">
                                             درصد پورسانت
                                         </label>
 
@@ -1734,7 +1734,7 @@
                                                 placeholder="مثلاً ۱۰"
                                                 autocomplete="off"
                                                 required
-                                                class="commission-percentage h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 pl-12 text-sm text-[#362727] outline-none focus:border-[#8d6666]"
+                                                class="commission-percentage h-12 w-full rounded-xl border border-[#E8E1DE] bg-white px-4 pl-12 text-sm text-[#053a41] outline-none focus:border-[#053a41]"
                                             >
 
                                             <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#827875]">
@@ -1750,7 +1750,7 @@
                                         مبلغ پورسانت محاسبه‌شده
                                     </p>
 
-                                    <p class="commission-preview mt-2 text-base text-[#674040] kohan-bold">
+                                    <p class="commission-preview mt-2 text-base text-[#053a41] kohan-bold">
                                         ۰ ریال
                                     </p>
                                 </div>
@@ -1758,7 +1758,7 @@
                             </div>
                         </template>
 
-                        <div class="rounded-xl border border-[#E8E1DE] bg-[#F4F0EE] p-4 text-xs leading-7 text-[#827875]">
+                        <div class="rounded-xl border border-[#E8E1DE] bg-[#f0f6f7] p-4 text-xs leading-7 text-[#827875]">
                             مبلغ پورسانت هر شخص بر اساس درصد او از سود فاکتور محاسبه می‌شود.
                             مجموع درصدها محدودیت ثابتی ندارد.
                             با تغییر سود فاکتور، مبلغ پورسانت‌ها به‌صورت خودکار به‌روزرسانی خواهد شد.
@@ -1767,7 +1767,7 @@
                         <div class="flex flex-wrap items-center gap-3">
                             <button
                                 type="submit"
-                                class="inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#674040] px-6 py-3 text-sm text-white transition hover:bg-[#362727]"
+                                class="inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#044f58] px-6 py-3 text-sm text-white transition hover:bg-[#053a41]"
                             >
                                 ذخیره پورسانت‌ها
                             </button>
@@ -1805,7 +1805,7 @@
 
             <div class="flex flex-col justify-between gap-3 border-b border-[#EEE8E5] p-5 sm:flex-row sm:items-center sm:p-6">
                 <div>
-                    <h2 class="text-lg text-[#362727] kohan-bold">
+                    <h2 class="text-lg text-[#053a41] kohan-bold">
                         پرداخت‌های مشتری
                     </h2>
                     <p class="mt-1 text-xs text-[#9A8E89]">
@@ -1814,7 +1814,7 @@
                 </div>
 
                 @if(!$isVoided)
-                    <span class="inline-flex items-center rounded-xl bg-[#F3E9E9] px-4 py-2 text-sm text-[#674040] kohan-bold">
+                    <span class="inline-flex items-center rounded-xl bg-[#e9f2f3] px-4 py-2 text-sm text-[#053a41] kohan-bold">
                         {{ $formatDigits($invoice->payments->count()) }} پرداخت ثبت‌شده
                     </span>
                 @endif
@@ -1824,7 +1824,7 @@
 
                 <div class="rounded-xl border border-[#EEE8E5] bg-[#FAF8F7] p-4">
                     <p class="text-xs text-[#827875]">مبلغ کل فاکتور</p>
-                    <p class="mt-2 text-base text-[#362727] kohan-bold">
+                    <p class="mt-2 text-base text-[#053a41] kohan-bold">
                         {{ $formatNumber($finalInvoiceTotal) }}
                         <span class="text-xs">ریال</span>
                     </p>
@@ -1832,7 +1832,7 @@
 
                 <div class="rounded-xl border border-[#EEE8E5] bg-[#FAF8F7] p-4">
                     <p class="text-xs text-[#827875]">مجموع پرداخت‌ها</p>
-                    <p class="mt-2 text-base text-[#674040] kohan-bold">
+                    <p class="mt-2 text-base text-[#053a41] kohan-bold">
                         {{ $formatNumber($paidAmount) }}
                         <span class="text-xs">ریال</span>
                     </p>
@@ -1883,7 +1883,7 @@
             @if(!$isVoided)
                 <div class="border-t border-[#EEE8E5] p-5 sm:p-6">
 
-                    <h3 class="mb-5 text-base text-[#362727] kohan-bold">
+                    <h3 class="mb-5 text-base text-[#053a41] kohan-bold">
                         ثبت پرداخت جدید
                     </h3>
 
@@ -1898,7 +1898,7 @@
                         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 
                             <div>
-                                <label for="payment-amount" class="mb-2 block text-sm text-[#5F514D]">
+                                <label for="payment-amount" class="mb-2 block text-sm text-[#4f5f60]">
                                     مبلغ پرداخت (ریال)
                                     <span class="text-red-500">*</span>
                                 </label>
@@ -1912,7 +1912,7 @@
                                     required
                                     value="{{ old('amount') }}"
                                     placeholder="مبلغ پرداخت را وارد کنید"
-                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                                 >
 
                                 @error('amount')
@@ -1921,7 +1921,7 @@
                             </div>
 
                             <div>
-                                <label for="payment-date" class="mb-2 block text-sm text-[#5F514D]">
+                                <label for="payment-date" class="mb-2 block text-sm text-[#4f5f60]">
                                     تاریخ پرداخت
                                     <span class="text-red-500">*</span>
                                 </label>
@@ -1932,7 +1932,7 @@
                                     :value="old('payment_date', now()->toDateString())"
                                     placeholder="تاریخ پرداخت"
                                     :required="true"
-                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                                 />
 
                                 @error('payment_date')
@@ -1941,7 +1941,7 @@
                             </div>
 
                             <div>
-                                <label for="payment-method" class="mb-2 block text-sm text-[#5F514D]">
+                                <label for="payment-method" class="mb-2 block text-sm text-[#4f5f60]">
                                     روش پرداخت
                                     <span class="text-red-500">*</span>
                                 </label>
@@ -1954,7 +1954,7 @@
                                     required
                                     value="{{ old('method') }}"
                                     placeholder="مثلاً کارت به کارت، حواله، نقدی"
-                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                                 >
 
                                 @error('method')
@@ -1963,7 +1963,7 @@
                             </div>
 
                             <div>
-                                <label for="payment-reference" class="mb-2 block text-sm text-[#5F514D]">
+                                <label for="payment-reference" class="mb-2 block text-sm text-[#4f5f60]">
                                     شماره پیگیری / شماره سند
                                 </label>
 
@@ -1974,7 +1974,7 @@
                                     maxlength="255"
                                     value="{{ old('reference_number') }}"
                                     placeholder="شماره پیگیری یا سند پرداخت"
-                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                                 >
 
                                 @error('reference_number')
@@ -1983,7 +1983,7 @@
                             </div>
 
                             <div class="md:col-span-2">
-                                <label for="payment-description" class="mb-2 block text-sm text-[#5F514D]">
+                                <label for="payment-description" class="mb-2 block text-sm text-[#4f5f60]">
                                     توضیحات
                                 </label>
 
@@ -1993,7 +1993,7 @@
                                     rows="3"
                                     maxlength="10000"
                                     placeholder="توضیحات مربوط به این پرداخت..."
-                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:ring-2 focus:ring-[#8d6666]/10"
+                                    class="w-full rounded-xl border border-[#E8E1DE] bg-white px-4 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#053a41] focus:ring-2 focus:ring-[#053a41]/10"
                                 >{{ old('description') }}</textarea>
 
                                 @error('description')
@@ -2002,7 +2002,7 @@
                             </div>
 
                             <div class="md:col-span-2">
-                                <label for="payment-document" class="mb-2 block text-sm text-[#5F514D]">
+                                <label for="payment-document" class="mb-2 block text-sm text-[#4f5f60]">
                                     تصویر یا فایل سند پرداخت
                                 </label>
 
@@ -2011,7 +2011,7 @@
                                     type="file"
                                     name="document"
                                     accept=".pdf,.jpg,.jpeg,.png,.webp"
-                                    class="block w-full rounded-xl border border-[#E8E1DE] bg-white text-sm text-[#5F514D] file:ml-4 file:cursor-pointer file:border-0 file:bg-[#F3E9E9] file:px-4 file:py-3 file:text-[#674040] hover:file:bg-[#EEE0E0]"
+                                    class="block w-full rounded-xl border border-[#E8E1DE] bg-white text-sm text-[#4f5f60] file:ml-4 file:cursor-pointer file:border-0 file:bg-[#e9f2f3] file:px-4 file:py-3 file:text-[#053a41] hover:file:bg-[#dcebed]"
                                 >
 
                                 <p class="mt-2 text-xs text-[#9A8E89]">
@@ -2028,7 +2028,7 @@
                         <div class="flex justify-end">
                             <button
                                 type="submit"
-                                class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#674040] px-6 py-3 text-sm text-white transition hover:bg-[#362727]"
+                                class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#044f58] px-6 py-3 text-sm text-white transition hover:bg-[#053a41]"
                             >
                                 <span>＋</span>
                                 ثبت پرداخت
@@ -2047,7 +2047,7 @@
             {{-- Payment History --}}
             <div class="border-t border-[#EEE8E5] p-5 sm:p-6">
 
-                <h3 class="mb-5 text-base text-[#362727] kohan-bold">
+                <h3 class="mb-5 text-base text-[#053a41] kohan-bold">
                     سوابق پرداخت
                 </h3>
 
@@ -2057,7 +2057,7 @@
                         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
 
                             <div>
-                                <p class="text-base text-[#674040] kohan-bold">
+                                <p class="text-base text-[#053a41] kohan-bold">
                                     {{ $formatNumber($payment->amount) }} ریال
                                 </p>
 
@@ -2067,21 +2067,21 @@
                                 </p>
                             </div>
 
-                            <span class="inline-flex w-fit rounded-lg bg-[#F3E9E9] px-3 py-2 text-xs text-[#674040]">
+                            <span class="inline-flex w-fit rounded-lg bg-[#e9f2f3] px-3 py-2 text-xs text-[#053a41]">
                                 {{ $payment->method }}
                             </span>
 
                         </div>
 
                         @if($payment->reference_number)
-                            <div class="mt-4 text-sm text-[#5F514D]">
+                            <div class="mt-4 text-sm text-[#4f5f60]">
                                 <span class="text-[#9A8E89]">شماره پیگیری / سند:</span>
                                 <span class="font-medium">{{ $payment->reference_number }}</span>
                             </div>
                         @endif
 
                         @if($payment->description)
-                            <p class="mt-3 whitespace-pre-line text-sm leading-7 text-[#5F514D]">
+                            <p class="mt-3 whitespace-pre-line text-sm leading-7 text-[#4f5f60]">
                                 {{ $payment->description }}
                             </p>
                         @endif
@@ -2112,13 +2112,13 @@
                                     </a>
 
                                     <div class="flex flex-col gap-1">
-                                        <span class="text-xs text-[#5F514D]">
+                                        <span class="text-xs text-[#4f5f60]">
                                             تصویر سند پرداخت
                                         </span>
 
                                         <a
                                             href="{{ route('admin.invoices.payments.document', [$invoice, $payment]) }}"
-                                            class="text-xs text-[#8d6666] transition hover:text-[#674040]"
+                                            class="text-xs text-[#044f58] transition hover:text-[#053a41]"
                                         >
                                             مشاهده تصویر
                                         </a>
@@ -2169,7 +2169,7 @@
 
                 <button
                     type="submit"
-                    class="cursor-pointer rounded-xl bg-[#542b2e] px-5 py-3 text-sm text-white transition hover:bg-[#362727]"
+                    class="cursor-pointer rounded-xl bg-[#044f58] px-5 py-3 text-sm text-white transition hover:bg-[#053a41]"
                 >
                     تبدیل به فاکتور
                 </button>
@@ -2476,7 +2476,7 @@
         </div>
 
         <div class="print-card kohan-bold">
-            <div class="print-card-title" style="background:#674040;color:#fff;">
+            <div class="print-card-title" style="background:#044f58;color:#fff;">
                 جمع کل
             </div>
 

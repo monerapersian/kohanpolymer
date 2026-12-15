@@ -195,10 +195,9 @@
     }
 
     .site-footer .footer-brand .brand-symbol {
-        width: 58px;
-        height: 58px;
+        height: 70px;
         flex-shrink: 0;
-        padding: 5px;
+        padding: 4px;
         border-radius: 14px;
         object-fit: contain;
         box-shadow: 0 6px 20px rgba(0,0,0,.2);
@@ -639,7 +638,7 @@
                     <a href="{{ url('/') }}" class="brand footer-brand">
                         @if ($siteContent?->logo)
                             <img
-                                src="{{ \Illuminate\Support\Facades\Storage::url($siteContent->logo) }}"
+                                src="{{ asset('img/kpa-line.jpg') }}"
                                 alt="لوگوی کهن پلیمر البرز"
                                 class="brand-symbol object-contain bg-white"
                                 loading="lazy"
@@ -648,10 +647,10 @@
                             <span class="brand-symbol">ک</span>
                         @endif
 
-                        <span>
+                        <!-- <span>
                             <span class="brand-name block">کهن پلیمر البرز</span>
                             <span class="brand-caption block">تامین کننده مواد اولیه و محصولات پلیمری</span>
-                        </span>
+                        </span> -->
                     </a>
 
                     <p class="footer-description">

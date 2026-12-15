@@ -18,8 +18,8 @@
 
             <div class="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70">
-                        <span class="h-1.5 w-1.5 rounded-full bg-[#baadad]"></span>
+                    <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-[#f67608]">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#f67608]"></span>
                         مدیریت ارتباط با مشتریان
                     </span>
 
@@ -35,7 +35,7 @@
                 <button
                     type="button"
                     onclick="openCustomerModal('create')"
-                    class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#8d6666] px-5 py-3 text-sm text-white kohan-bold transition duration-300 hover:bg-[#a07878] hover:shadow-lg hover:shadow-black/20"
+                    class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1c7c84] px-5 py-3 text-sm text-white kohan-bold transition duration-300 hover:bg-[#2a9da6] hover:shadow-lg hover:shadow-black/20"
                 >
                     <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8">
                         <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
@@ -57,7 +57,7 @@
                         {{ \App\Support\NumberHelper::toPersian(number_format($totalCustomers)) }}
                     </span>
 
-                    <span class="rounded-xl bg-[#F3E9E9] p-3 text-[#674040]">
+                    <span class="rounded-xl bg-[#053a41]/10 p-3 text-[#053a41]">
                         <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" stroke="currentColor" stroke-width="1.7">
                             <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
@@ -126,13 +126,13 @@
                         name="search"
                         value="{{ request('search') }}"
                         placeholder="جست‌وجوی نام، تلفن یا شناسه مشتری..."
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] py-3 pr-11 pl-4 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] py-3 pr-11 pl-4 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41] focus:bg-white"
                     >
                 </div>
 
                 <select
                     name="type"
-                    class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666]"
+                    class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#053a41]"
                 >
                     <option value="">همه</option>
                     <option value="person" @selected(request('type') === 'person')>شخص</option>
@@ -142,7 +142,7 @@
                 <div class="flex gap-2">
                     <button
                         type="submit"
-                        class="flex-1 cursor-pointer rounded-xl bg-[#542b2e] px-5 py-3 text-sm text-white transition hover:bg-[#674040] sm:flex-none kohan-bold"
+                        class="flex-1 cursor-pointer rounded-xl bg-[#053a41] px-5 py-3 text-sm text-white transition hover:bg-[#044f58] sm:flex-none kohan-bold"
                     >
                         جست‌وجو
                     </button>
@@ -150,7 +150,7 @@
                     @if(request()->filled('search') || request()->filled('type'))
                         <a
                             href="{{ route('admin.customers.index') }}"
-                            class="flex cursor-pointer items-center justify-center rounded-xl border border-[#E8E1DE] px-4 py-3 text-sm text-[#827875] transition hover:border-[#d6c5c2] hover:bg-[#FAF8F7] hover:text-[#542b2e]"
+                            class="flex cursor-pointer items-center justify-center rounded-xl border border-[#E8E1DE] px-4 py-3 text-sm text-[#827875] transition hover:border-[#d6c5c2] hover:bg-[#FAF8F7] hover:text-[#053a41]"
                         >
                             پاک‌کردن
                         </a>
@@ -211,7 +211,7 @@
                     <button
                         type="button"
                         onclick="openCustomerModal('create')"
-                        class="mt-5 cursor-pointer rounded-xl bg-[#542b2e] px-5 py-3 text-sm text-white transition hover:bg-[#674040] kohan-bold"
+                        class="mt-5 cursor-pointer rounded-xl bg-[#053a41] px-5 py-3 text-sm text-white transition hover:bg-[#044f58] kohan-bold"
                     >
                         ثبت مشتری جدید
                     </button>
@@ -291,7 +291,7 @@
                                                 'address' => $customer->address,
                                                 'description' => $customer->description,
                                             ]) }});"
-                                            class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-[#E8E1DE] text-[#827875] transition hover:border-[#8d6666] hover:bg-[#F3E9E9] hover:text-[#542b2e]"
+                                            class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-[#E8E1DE] text-[#827875] transition hover:border-[#053a41] hover:bg-[#e4eff1] hover:text-[#053a41]"
                                         >
                                             <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
                                                 <path d="m15 5 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z" stroke-linecap="round" stroke-linejoin="round"/>
@@ -344,7 +344,7 @@
                 <button
                     type="button"
                     onclick="closeCustomerModal()"
-                    class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl text-[#9A8E89] transition hover:bg-[#F3E9E9] hover:text-[#542b2e]"
+                    class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl text-[#9A8E89] transition hover:bg-[#e4eff1] hover:text-[#053a41]"
                     aria-label="بستن"
                 >
                     <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8">
@@ -381,7 +381,7 @@
                         id="customer-type"
                         name="type"
                         required
-                        class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                        class="w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition focus:border-[#053a41] focus:bg-white"
                     >
                         <option value="person">شخص</option>
                         <option value="company">شرکت</option>
@@ -402,7 +402,7 @@
                         maxlength="200"
                         required
                         placeholder="نام مشتری یا شرکت"
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41] focus:bg-white"
                     >
                 </div>
 
@@ -421,7 +421,7 @@
                             maxlength="16"
                             dir="ltr"
                             placeholder="09xxxxxxxxx"
-                            class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-left text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                            class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-left text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41] focus:bg-white"
                         >
                     </div>
 
@@ -441,7 +441,7 @@
                             maxlength="20"
                             dir="ltr"
                             placeholder="کد ملی شخص یا شناسه شرکت"
-                            class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-left text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                            class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-left text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41] focus:bg-white"
                         >
                     </div>
 
@@ -459,7 +459,7 @@
                         rows="2"
                         maxlength="1000"
                         placeholder="آدرس مشتری (اختیاری)"
-                        class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                        class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41] focus:bg-white"
                     ></textarea>
                 </div>
 
@@ -475,7 +475,7 @@
                         rows="3"
                         maxlength="5000"
                         placeholder="توضیحات تکمیلی درباره مشتری (اختیاری)"
-                        class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#8d6666] focus:bg-white"
+                        class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#362727] outline-none transition placeholder:text-[#B0A5A0] focus:border-[#053a41] focus:bg-white"
                     ></textarea>
                 </div>
 
@@ -485,7 +485,7 @@
                     <button
                         type="button"
                         onclick="closeCustomerModal()"
-                        class="cursor-pointer rounded-xl border border-[#E8E1DE] px-5 py-3 text-sm text-[#827875] transition hover:bg-[#FAF8F7] hover:text-[#542b2e] kohan-bold"
+                        class="cursor-pointer rounded-xl border border-[#E8E1DE] px-5 py-3 text-sm text-[#827875] transition hover:bg-[#FAF8F7] hover:text-[#053a41] kohan-bold"
                     >
                         انصراف
                     </button>
@@ -493,7 +493,7 @@
                     <button
                         id="customer-submit-button"
                         type="submit"
-                        class="cursor-pointer rounded-xl bg-[#542b2e] px-6 py-3 text-sm text-white transition hover:bg-[#674040] kohan-bold"
+                        class="cursor-pointer rounded-xl bg-[#053a41] px-6 py-3 text-sm text-white transition hover:bg-[#044f58] kohan-bold"
                     >
                         ثبت مشتری
                     </button>

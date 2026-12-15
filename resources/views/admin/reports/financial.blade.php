@@ -45,8 +45,8 @@
 
             <div>
                 <div class="mb-4 flex items-center gap-2">
-                    <span class="h-2 w-2 rounded-full bg-[#baadad]"></span>
-                    <span class="text-xs text-white/60">مدیریت و بررسی وضعیت مالی</span>
+                    <span class="h-2 w-2 rounded-full bg-[#f67608]"></span>
+                    <span class="text-xs text-[#f67608]">مدیریت و بررسی وضعیت مالی</span>
                 </div>
 
                 <h1 class="text-2xl text-white kohan-bold sm:text-3xl">
@@ -60,7 +60,7 @@
 
             <div class="flex items-center gap-3">
                 <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/10">
-                    <svg class="h-7 w-7 text-[#baadad]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="h-7 w-7 text-[#2a9da6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                             d="M3 3v18h18M7 14l4-4 4 4 6-7" />
                     </svg>
@@ -105,7 +105,7 @@
             <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
                 <div class="flex items-start gap-3">
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#674040]">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eef4f5] text-[#044f58]">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
                                 d="M12 8c-2.2 0-4 1-4 2.5S9.8 13 12 13s4 1 4 2.5S14.2 18 12 18m0-10V6m0 2v10m0 0v2m9-8a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -113,7 +113,7 @@
                     </div>
 
                     <div>
-                        <h2 class="text-sm kohan-bold text-[#362727]">
+                        <h2 class="text-sm kohan-bold text-[#053a41]">
                             تنظیم محاسبه درآمد
                         </h2>
 
@@ -123,7 +123,7 @@
                     </div>
                 </div>
 
-                <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3">
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E8E1DE] bg-[#eef4f5] px-4 py-3">
 
                     <input
                         type="checkbox"
@@ -131,10 +131,10 @@
                         value="1"
                         id="include-unofficial-invoices"
                         @checked($includeUnofficial)
-                        class="h-4 w-4 cursor-pointer accent-[#674040]"
+                        class="h-4 w-4 cursor-pointer accent-[#053a41]"
                     >
 
-                    <span class="text-xs text-[#5F514D]">
+                    <span class="text-xs text-[#053a41]">
                         محاسبه درآمد با احتساب همه فاکتورهای رسمی و غیررسمی
                     </span>
 
@@ -150,7 +150,7 @@
             <button
                 type="button"
                 id="open-income-modal"
-                class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#674040] px-5 py-3 text-sm text-white transition hover:bg-[#362727]"
+                class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#044f58] px-5 py-3 text-sm text-white transition hover:bg-[#053a41]"
             >
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -162,7 +162,7 @@
             <button
                 type="button"
                 id="open-expense-modal"
-                class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#E8E1DE] bg-white px-5 py-3 text-sm text-[#674040] transition hover:bg-[#F3E9E9]"
+                class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#E8E1DE] bg-white px-5 py-3 text-sm text-[#044f58] transition hover:bg-[#eef4f5]"
             >
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -179,7 +179,7 @@
 
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h2 class="text-base kohan-bold text-[#362727]">
+                    <h2 class="text-base kohan-bold text-[#053a41]">
                         خلاصه وضعیت مالی
                     </h2>
 
@@ -198,8 +198,8 @@
                         value="{{ $period['key'] }}"
                         class="period-button shrink-0 cursor-pointer rounded-xl border px-4 py-2.5 text-xs transition
                         {{ $selectedPeriod === $period['key']
-                            ? 'active-period border-[#674040] bg-[#674040] text-white'
-                            : 'border-[#E8E1DE] bg-white text-[#827875] hover:border-[#8d6666]' }}"
+                            ? 'active-period border-[#044f58] bg-[#044f58] text-white'
+                            : 'border-[#E8E1DE] bg-white text-[#827875] hover:border-[#044f58]' }}"
                     >
                         {{ $period['label'] }}
                     </button>
@@ -224,7 +224,7 @@
 
                         <h3
                             id="sales-stat"
-                            class="mt-4 text-xl kohan-bold text-[#362727] sm:text-2xl"
+                            class="mt-4 text-xl kohan-bold text-[#053a41] sm:text-2xl"
                             dir="rtl"
                         >
                             {{ $formatMoney($financialStats['sales'] ?? 0) }}
@@ -258,7 +258,7 @@
 
                         <h3
                             id="expenses-stat"
-                            class="mt-4 text-xl kohan-bold text-[#362727] sm:text-2xl"
+                            class="mt-4 text-xl kohan-bold text-[#053a41] sm:text-2xl"
                             dir="rtl"
                         >
                             {{ $formatMoney($financialStats['expenses'] ?? 0) }}
@@ -292,7 +292,7 @@
 
                         <h3
                             id="income-stat"
-                            class="mt-4 text-xl kohan-bold text-[#362727] sm:text-2xl"
+                            class="mt-4 text-xl kohan-bold text-[#053a41] sm:text-2xl"
                             dir="rtl"
                         >
                             {{ $formatMoney($financialStats['income'] ?? 0) }}
@@ -325,7 +325,7 @@
                 <div class="flex flex-col gap-5">
 
                     <div>
-                        <h2 class="text-base kohan-bold text-[#362727]">
+                        <h2 class="text-base kohan-bold text-[#053a41]">
                             نمودار تحلیل مالی
                         </h2>
 
@@ -346,7 +346,7 @@
                                 id="chart-start-date"
                                 :value="$startDate"
                                 placeholder="تاریخ شروع"
-                                class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-3 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666]"
+                                class="w-full rounded-xl border border-[#E8E1DE] bg-[#eef4f5] px-3 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#053a41]"
                             />
                         </div>
 
@@ -360,7 +360,7 @@
                                 id="chart-end-date"
                                 :value="$endDate"
                                 placeholder="تاریخ پایان"
-                                class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-3 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666]"
+                                class="w-full rounded-xl border border-[#E8E1DE] bg-[#eef4f5] px-3 py-3 text-sm text-[#053a41] outline-none transition focus:border-[#053a41]"
                             />
                         </div>
 
@@ -371,7 +371,7 @@
                             type="submit"
                             name="period"
                             value="custom"
-                            class="cursor-pointer rounded-xl bg-[#674040] px-5 py-2.5 text-xs text-white transition hover:bg-[#362727]"
+                            class="cursor-pointer rounded-xl bg-[#044f58] px-5 py-2.5 text-xs text-white transition hover:bg-[#053a41]"
                         >
                             اعمال بازه انتخاب‌شده
                         </button>
@@ -429,7 +429,7 @@
             <div class="overflow-hidden rounded-2xl border border-[#E8E1DE] bg-white shadow-sm">
                 <div class="flex items-center justify-between border-b border-[#F0EBE8] px-5 py-4">
                     <div>
-                        <h2 class="text-sm kohan-bold text-[#362727]">درآمدهای جانبی ثبت‌شده</h2>
+                        <h2 class="text-sm kohan-bold text-[#053a41]">درآمدهای جانبی ثبت‌شده</h2>
                         <p class="mt-1 text-xs text-[#9A8E89]">{{ $manualIncomes->count() }} رکورد در بازه انتخاب‌شده</p>
                     </div>
                     <span class="rounded-lg bg-blue-50 px-3 py-2 text-xs text-blue-700">درآمد</span>
@@ -439,7 +439,7 @@
                     @forelse($manualIncomes as $incomeRecord)
                         <div class="flex items-start justify-between gap-4 px-5 py-4">
                             <div class="min-w-0">
-                                <p class="truncate text-sm text-[#362727]">{{ $incomeRecord->title }}</p>
+                                <p class="truncate text-sm text-[#053a41]">{{ $incomeRecord->title }}</p>
                                 <p class="mt-1 text-xs text-[#9A8E89]">
                                     {{ \App\Support\DateHelper::toPersian($incomeRecord->transaction_date, 'Y/m/d') }}
                                 </p>
@@ -463,7 +463,7 @@
             <div class="overflow-hidden rounded-2xl border border-[#E8E1DE] bg-white shadow-sm">
                 <div class="flex items-center justify-between border-b border-[#F0EBE8] px-5 py-4">
                     <div>
-                        <h2 class="text-sm kohan-bold text-[#362727]">هزینه‌های ثبت‌شده</h2>
+                        <h2 class="text-sm kohan-bold text-[#053a41]">هزینه‌های ثبت‌شده</h2>
                         <p class="mt-1 text-xs text-[#9A8E89]">{{ $expenseRecords->count() }} رکورد در بازه انتخاب‌شده</p>
                     </div>
                     <span class="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">هزینه</span>
@@ -473,7 +473,7 @@
                     @forelse($expenseRecords as $expenseRecord)
                         <div class="flex items-start justify-between gap-4 px-5 py-4">
                             <div class="min-w-0">
-                                <p class="truncate text-sm text-[#362727]">{{ $expenseRecord->title }}</p>
+                                <p class="truncate text-sm text-[#053a41]">{{ $expenseRecord->title }}</p>
                                 <p class="mt-1 text-xs text-[#9A8E89]">
                                     {{ \App\Support\DateHelper::toPersian($expenseRecord->transaction_date, 'Y/m/d') }}
                                 </p>
@@ -510,11 +510,11 @@
 
         <div class="flex items-center justify-between border-b border-[#F0EBE8] p-5 sm:p-6">
             <div>
-                <h3 class="text-base kohan-bold text-[#362727]">ثبت درآمد جدید</h3>
+                <h3 class="text-base kohan-bold text-[#053a41]">ثبت درآمد جدید</h3>
                 <p class="mt-1 text-xs text-[#9A8E89]">ثبت درآمدهای خارج از فاکتورهای فروش</p>
             </div>
 
-            <button type="button" data-close-modal="income-modal" class="cursor-pointer rounded-lg p-2 text-[#827875] transition hover:bg-[#F3E9E9]">
+            <button type="button" data-close-modal="income-modal" class="cursor-pointer rounded-lg p-2 text-[#827875] transition hover:bg-[#eef4f5]">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m6 6 12 12M18 6 6 18" />
                 </svg>
@@ -532,14 +532,14 @@
             @csrf
 
             <div>
-                <label class="mb-2 block text-xs text-[#5F514D]">عنوان درآمد</label>
+                <label class="mb-2 block text-xs text-[#053a41]">عنوان درآمد</label>
 
                 <input
                     type="text"
                     name="title"
                     value="{{ old('title') }}"
                     placeholder="عنوان درآمد را وارد کنید"
-                    class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm outline-none focus:border-[#8d6666]"
+                    class="w-full rounded-xl border border-[#E8E1DE] bg-[#eef4f5] px-4 py-3 text-sm outline-none focus:border-[#053a41]"
                     required
                 >
             </div>
@@ -547,7 +547,7 @@
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
                 <div>
-                    <label class="mb-2 block text-xs text-[#5F514D]">مبلغ (ریال)</label>
+                    <label class="mb-2 block text-xs text-[#053a41]">مبلغ (ریال)</label>
 
                     <input
                         type="number"
@@ -556,13 +556,13 @@
                         step="any"
                         value="{{ old('amount') }}"
                         placeholder="مثلاً ۵۰۰۰۰۰۰"
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm outline-none focus:border-[#8d6666]"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#eef4f5] px-4 py-3 text-sm outline-none focus:border-[#053a41]"
                         required
                     >
                 </div>
 
                 <div>
-                    <label class="mb-2 block text-xs text-[#5F514D]">تاریخ درآمد</label>
+                    <label class="mb-2 block text-xs text-[#053a41]">تاریخ درآمد</label>
 
                     <x-admin.jalali-date-picker
                         name="transaction_date"
@@ -570,14 +570,14 @@
                         :value="old('transaction_date')"
                         placeholder="تاریخ درآمد"
                         :required="true"
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm outline-none focus:border-[#8d6666]"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#eef4f5] px-4 py-3 text-sm outline-none focus:border-[#053a41]"
                     />
                 </div>
 
             </div>
 
             <div>
-                <label class="mb-2 block text-xs text-[#5F514D]">
+                <label class="mb-2 block text-xs text-[#053a41]">
                     تصویر سند <span class="text-[#9A8E89]">(اختیاری)</span>
                 </label>
 
@@ -585,18 +585,18 @@
                     type="file"
                     name="document"
                     accept="image/jpeg,image/png,image/webp"
-                    class="block w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] p-3 text-xs text-[#827875]"
+                    class="block w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#eef4f5] p-3 text-xs text-[#827875]"
                 >
             </div>
 
             <div>
-                <label class="mb-2 block text-xs text-[#5F514D]">توضیحات</label>
+                <label class="mb-2 block text-xs text-[#053a41]">توضیحات</label>
 
                 <textarea
                     name="description"
                     rows="3"
                     placeholder="توضیحات تکمیلی..."
-                    class="w-full resize-none rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm outline-none focus:border-[#8d6666]"
+                    class="w-full resize-none rounded-xl border border-[#E8E1DE] bg-[#eef4f5] px-4 py-3 text-sm outline-none focus:border-[#053a41]"
                 >{{ old('description') }}</textarea>
             </div>
 
@@ -605,14 +605,14 @@
                 <button
                     type="button"
                     data-close-modal="income-modal"
-                    class="cursor-pointer rounded-xl border border-[#E8E1DE] px-5 py-3 text-sm text-[#827875] hover:bg-[#FAF8F7]"
+                    class="cursor-pointer rounded-xl border border-[#E8E1DE] px-5 py-3 text-sm text-[#827875] hover:bg-[#eef4f5]"
                 >
                     انصراف
                 </button>
 
                 <button
                     type="submit"
-                    class="cursor-pointer rounded-xl bg-[#674040] px-6 py-3 text-sm text-white transition hover:bg-[#362727]"
+                    class="cursor-pointer rounded-xl bg-[#044f58] px-6 py-3 text-sm text-white transition hover:bg-[#053a41]"
                 >
                     ثبت درآمد
                 </button>
@@ -634,11 +634,11 @@
 
         <div class="flex items-center justify-between border-b border-[#F0EBE8] p-5 sm:p-6">
             <div>
-                <h3 class="text-base kohan-bold text-[#362727]">ثبت هزینه جدید</h3>
+                <h3 class="text-base kohan-bold text-[#053a41]">ثبت هزینه جدید</h3>
                 <p class="mt-1 text-xs text-[#9A8E89]">ثبت هزینه‌های مجموعه</p>
             </div>
 
-            <button type="button" data-close-modal="expense-modal" class="cursor-pointer rounded-lg p-2 text-[#827875] transition hover:bg-[#F3E9E9]">
+            <button type="button" data-close-modal="expense-modal" class="cursor-pointer rounded-lg p-2 text-[#827875] transition hover:bg-[#eef4f5]">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m6 6 12 12M18 6 6 18" />
                 </svg>
@@ -656,14 +656,14 @@
             @csrf
 
             <div>
-                <label class="mb-2 block text-xs text-[#5F514D]">عنوان هزینه</label>
+                <label class="mb-2 block text-xs text-[#053a41]">عنوان هزینه</label>
 
                 <input
                     type="text"
                     name="title"
                     value="{{ old('title') }}"
                     placeholder="عنوان هزینه را وارد کنید"
-                    class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm outline-none focus:border-[#8d6666]"
+                    class="w-full rounded-xl border border-[#E8E1DE] bg-[#eef4f5] px-4 py-3 text-sm outline-none focus:border-[#053a41]"
                     required
                 >
             </div>
@@ -671,7 +671,7 @@
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
                 <div>
-                    <label class="mb-2 block text-xs text-[#5F514D]">مبلغ (ریال)</label>
+                    <label class="mb-2 block text-xs text-[#053a41]">مبلغ (ریال)</label>
 
                     <input
                         type="number"
@@ -680,13 +680,13 @@
                         step="any"
                         value="{{ old('amount') }}"
                         placeholder="مثلاً ۳۰۰۰۰۰۰"
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm outline-none focus:border-[#8d6666]"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#eef4f5] px-4 py-3 text-sm outline-none focus:border-[#053a41]"
                         required
                     >
                 </div>
 
                 <div>
-                    <label class="mb-2 block text-xs text-[#5F514D]">تاریخ هزینه</label>
+                    <label class="mb-2 block text-xs text-[#053a41]">تاریخ هزینه</label>
 
                     <x-admin.jalali-date-picker
                         name="transaction_date"
@@ -694,14 +694,14 @@
                         :value="old('transaction_date')"
                         placeholder="تاریخ هزینه"
                         :required="true"
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm outline-none focus:border-[#8d6666]"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#eef4f5] px-4 py-3 text-sm outline-none focus:border-[#053a41]"
                     />
                 </div>
 
             </div>
 
             <div>
-                <label class="mb-2 block text-xs text-[#5F514D]">
+                <label class="mb-2 block text-xs text-[#053a41]">
                     تصویر سند <span class="text-[#9A8E89]">(اختیاری)</span>
                 </label>
 
@@ -709,18 +709,18 @@
                     type="file"
                     name="document"
                     accept="image/jpeg,image/png,image/webp"
-                    class="block w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] p-3 text-xs text-[#827875]"
+                    class="block w-full cursor-pointer rounded-xl border border-[#E8E1DE] bg-[#eef4f5] p-3 text-xs text-[#827875]"
                 >
             </div>
 
             <div>
-                <label class="mb-2 block text-xs text-[#5F514D]">توضیحات</label>
+                <label class="mb-2 block text-xs text-[#053a41]">توضیحات</label>
 
                 <textarea
                     name="description"
                     rows="3"
                     placeholder="توضیحات تکمیلی..."
-                    class="w-full resize-none rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm outline-none focus:border-[#8d6666]"
+                    class="w-full resize-none rounded-xl border border-[#E8E1DE] bg-[#eef4f5] px-4 py-3 text-sm outline-none focus:border-[#053a41]"
                 >{{ old('description') }}</textarea>
             </div>
 
@@ -729,14 +729,14 @@
                 <button
                     type="button"
                     data-close-modal="expense-modal"
-                    class="cursor-pointer rounded-xl border border-[#E8E1DE] px-5 py-3 text-sm text-[#827875] hover:bg-[#FAF8F7]"
+                    class="cursor-pointer rounded-xl border border-[#E8E1DE] px-5 py-3 text-sm text-[#827875] hover:bg-[#eef4f5]"
                 >
                     انصراف
                 </button>
 
                 <button
                     type="submit"
-                    class="cursor-pointer rounded-xl bg-[#674040] px-6 py-3 text-sm text-white transition hover:bg-[#362727]"
+                    class="cursor-pointer rounded-xl bg-[#044f58] px-6 py-3 text-sm text-white transition hover:bg-[#053a41]"
                 >
                     ثبت هزینه
                 </button>

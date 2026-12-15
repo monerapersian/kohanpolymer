@@ -151,8 +151,8 @@
         <div class="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
 
             <div>
-                <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70">
-                    <span class="h-1.5 w-1.5 rounded-full bg-[#baadad]"></span>
+                <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-[#f67608]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#f67608]"></span>
                     نظارت و بررسی عملکرد سیستم
                 </span>
 
@@ -166,7 +166,7 @@
             </div>
 
             <div class="flex shrink-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/10 px-5 py-4">
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-[#baadad]">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-[#2a9da6]">
                     <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" stroke="currentColor" stroke-width="1.7">
                         <path d="M12 8v4l3 2" stroke-linecap="round" stroke-linejoin="round"/>
                         <circle cx="12" cy="12" r="9"/>
@@ -191,14 +191,14 @@
             <div class="flex items-center justify-between">
                 <p class="text-sm text-[#827875]">تعداد نتایج این صفحه</p>
 
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#674040]">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#053a41]/10 text-[#053a41]">
                     <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.7">
                         <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke-linecap="round"/>
                     </svg>
                 </div>
             </div>
 
-            <p class="mt-4 text-2xl text-[#362727] kohan-bold">
+            <p class="mt-4 text-2xl text-[#053a41] kohan-bold">
                 {{ \App\Support\NumberHelper::toPersian($activities->count()) }}
             </p>
 
@@ -211,14 +211,14 @@
             <div class="flex items-center justify-between">
                 <p class="text-sm text-[#827875]">مدیران دارای فعالیت</p>
 
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#674040]">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#053a41]/10 text-[#053a41]">
                     <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.7">
                         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </div>
             </div>
 
-            <p class="mt-4 text-2xl text-[#362727] kohan-bold">
+            <p class="mt-4 text-2xl text-[#053a41] kohan-bold">
                 {{ \App\Support\NumberHelper::toPersian($users->count()) }}
             </p>
 
@@ -234,14 +234,14 @@
 
         <div class="border-b border-[#EEE8E5] px-5 py-5 sm:px-6">
             <div class="flex items-center gap-3">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#674040]">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#053a41]/10 text-[#053a41]">
                     <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.7">
                         <path d="M4 5h16M7 12h10m-7 7h4" stroke-linecap="round"/>
                     </svg>
                 </div>
 
                 <div>
-                    <h2 class="text-base text-[#362727] kohan-bold">
+                    <h2 class="text-base text-[#053a41] kohan-bold">
                         جست‌وجو و فیلتر فعالیت‌ها
                     </h2>
                     <p class="mt-1 text-xs text-[#9A8E89]">
@@ -254,7 +254,7 @@
         <form method="GET" action="{{ route('admin.activity-logs.index') }}" class="space-y-5 p-5 sm:p-6">
 
             <div>
-                <label for="search" class="mb-2 block text-sm text-[#5F514D]">
+                <label for="search" class="mb-2 block text-sm text-[#516462]">
                     جست‌وجو
                 </label>
 
@@ -270,7 +270,7 @@
                         name="search"
                         value="{{ request('search') }}"
                         placeholder="نام مدیر، شرح فعالیت، IP یا شناسه موضوع..."
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] py-3 pr-12 pl-4 text-sm text-[#362727] outline-none transition placeholder:text-[#B5AAA5] focus:border-[#8d6666] focus:bg-white focus:ring-2 focus:ring-[#8d6666]/10"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] py-3 pr-12 pl-4 text-sm text-[#053a41] outline-none transition placeholder:text-[#B5AAA5] focus:border-[#053a41] focus:bg-white focus:ring-2 focus:ring-[#053a41]/10"
                     >
                 </div>
             </div>
@@ -278,14 +278,14 @@
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
                 <div>
-                    <label for="user_id" class="mb-2 block text-sm text-[#5F514D]">
+                    <label for="user_id" class="mb-2 block text-sm text-[#516462]">
                         مدیر
                     </label>
 
                     <select
                         id="user_id"
                         name="user_id"
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#516462] outline-none transition focus:border-[#053a41] focus:bg-white"
                     >
                         <option value="">همه مدیران</option>
 
@@ -301,14 +301,14 @@
                 </div>
 
                 <div>
-                    <label for="action" class="mb-2 block text-sm text-[#5F514D]">
+                    <label for="action" class="mb-2 block text-sm text-[#516462]">
                         نوع فعالیت
                     </label>
 
                     <select
                         id="action"
                         name="action"
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#516462] outline-none transition focus:border-[#053a41] focus:bg-white"
                     >
                         <option value="">همه فعالیت‌ها</option>
 
@@ -324,7 +324,7 @@
                 </div>
 
                 <div>
-                    <label for="from" class="mb-2 block text-sm text-[#5F514D]">
+                    <label for="from" class="mb-2 block text-sm text-[#516462]">
                         از تاریخ
                     </label>
 
@@ -333,12 +333,12 @@
                         id="from"
                         :value="request('from')"
                         placeholder="انتخاب تاریخ"
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#516462] outline-none transition focus:border-[#053a41] focus:bg-white"
                     />
                 </div>
 
                 <div>
-                    <label for="to" class="mb-2 block text-sm text-[#5F514D]">
+                    <label for="to" class="mb-2 block text-sm text-[#516462]">
                         تا تاریخ
                     </label>
 
@@ -348,7 +348,7 @@
                         :value="request('to')"
                         :min="request('from')"
                         placeholder="انتخاب تاریخ"
-                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#5F514D] outline-none transition focus:border-[#8d6666] focus:bg-white"
+                        class="w-full rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#516462] outline-none transition focus:border-[#053a41] focus:bg-white"
                     />
                 </div>
 
@@ -372,14 +372,14 @@
 
                     <a
                         href="{{ route('admin.activity-logs.index') }}"
-                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#E8E1DE] bg-white px-5 py-3 text-sm text-[#674040] transition hover:bg-[#F3E9E9]"
+                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#E8E1DE] bg-white px-5 py-3 text-sm text-[#053a41] transition hover:bg-[#053a41]/10"
                     >
                         پاک کردن فیلترها
                     </a>
 
                     <button
                         type="submit"
-                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#674040] px-6 py-3 text-sm text-white transition hover:bg-[#8d6666] kohan-bold"
+                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#053a41] px-6 py-3 text-sm text-white transition hover:bg-[#044f58] kohan-bold"
                     >
                         <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" stroke="currentColor" stroke-width="1.8">
                             <circle cx="11" cy="11" r="7"/>
@@ -400,7 +400,7 @@
         <div class="flex flex-col gap-3 border-b border-[#EEE8E5] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
 
             <div>
-                <h2 class="text-base text-[#362727] kohan-bold">
+                <h2 class="text-base text-[#053a41] kohan-bold">
                     سوابق فعالیت‌ها
                 </h2>
 
@@ -409,7 +409,7 @@
                 </p>
             </div>
 
-            <span class="inline-flex w-fit items-center rounded-lg bg-[#F3E9E9] px-3 py-2 text-xs text-[#674040] kohan-bold">
+            <span class="inline-flex w-fit items-center rounded-lg bg-[#053a41]/10 px-3 py-2 text-xs text-[#053a41] kohan-bold">
                 {{ \App\Support\NumberHelper::toPersian(number_format($activities->total())) }} نتیجه
             </span>
 
@@ -447,12 +447,12 @@
                                 <td class="px-5 py-5">
                                     <div class="flex items-center gap-3">
 
-                                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3E9E9] text-sm text-[#674040] kohan-bold">
+                                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#053a41]/10 text-sm text-[#053a41] kohan-bold">
                                             {{ mb_substr($activity->actor_name ?: '؟', 0, 1) }}
                                         </div>
 
                                         <div class="min-w-[110px]">
-                                            <p class="text-sm text-[#362727] kohan-bold">
+                                            <p class="text-sm text-[#053a41] kohan-bold">
                                                 {{ $activity->actor_name ?: 'کاربر حذف‌شده' }}
                                             </p>
 
@@ -467,19 +467,19 @@
                                 </td>
 
                                 <td class="px-5 py-5">
-                                    <span class="inline-flex whitespace-nowrap rounded-lg border border-[#E8E1DE] bg-[#F8F4F2] px-3 py-1.5 text-xs text-[#674040]">
+                                    <span class="inline-flex whitespace-nowrap rounded-lg border border-[#E8E1DE] bg-[#F8F4F2] px-3 py-1.5 text-xs text-[#053a41]">
                                         {{ $actionLabels[$activity->action] ?? $activity->action }}
                                     </span>
                                 </td>
 
                                 <td class="max-w-[280px] px-5 py-5">
-                                    <p class="text-sm leading-7 text-[#5F514D]">
+                                    <p class="text-sm leading-7 text-[#516462]">
                                         {{ $activity->description }}
                                     </p>
 
                                     @if(!empty($safeProperties))
                                         <details class="mt-2">
-                                            <summary class="cursor-pointer text-xs text-[#8d6666]">
+                                            <summary class="cursor-pointer text-xs text-[#044f58]">
                                                 مشاهده جزئیات تغییرات
                                             </summary>
 
@@ -491,7 +491,7 @@
                                                             {{ $propertyLabels[$key] ?? $key }}
                                                         </span>
 
-                                                        <span class="max-w-[65%] break-words text-left text-[#5F514D]">
+                                                        <span class="max-w-[65%] break-words text-left text-[#516462]">
                                                             {{ $formatPropertyValue($value) }}
                                                         </span>
                                                     </div>
@@ -504,7 +504,7 @@
 
                                 <td class="px-5 py-5">
                                     @if($subjectLabel)
-                                        <p class="text-xs text-[#5F514D]">
+                                        <p class="text-xs text-[#516462]">
                                             {{ $subjectLabel }}
                                         </p>
 
@@ -525,7 +525,7 @@
                                 </td>
 
                                 <td class="whitespace-nowrap px-5 py-5">
-                                    <p class="text-xs text-[#5F514D]">
+                                    <p class="text-xs text-[#516462]">
                                         {{ \App\Support\NumberHelper::toPersian(\App\Support\DateHelper::toPersian($activity->created_at, 'Y/m/d')) }}
                                     </p>
 
@@ -558,12 +558,12 @@
                         <div class="flex items-start justify-between gap-3">
 
                             <div class="flex min-w-0 items-center gap-3">
-                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3E9E9] text-[#674040] kohan-bold">
+                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#053a41]/10 text-[#053a41] kohan-bold">
                                     {{ mb_substr($activity->actor_name ?: '؟', 0, 1) }}
                                 </div>
 
                                 <div class="min-w-0">
-                                    <p class="truncate text-sm text-[#362727] kohan-bold">
+                                    <p class="truncate text-sm text-[#053a41] kohan-bold">
                                         {{ $activity->actor_name ?: 'کاربر حذف‌شده' }}
                                     </p>
 
@@ -575,20 +575,20 @@
                                 </div>
                             </div>
 
-                            <span class="shrink-0 rounded-lg border border-[#E8E1DE] bg-[#F8F4F2] px-2.5 py-1.5 text-[10px] text-[#674040]">
+                            <span class="shrink-0 rounded-lg border border-[#E8E1DE] bg-[#F8F4F2] px-2.5 py-1.5 text-[10px] text-[#053a41]">
                                 {{ $actionLabels[$activity->action] ?? $activity->action }}
                             </span>
 
                         </div>
 
                         <div>
-                            <p class="text-sm leading-7 text-[#5F514D]">
+                            <p class="text-sm leading-7 text-[#516462]">
                                 {{ $activity->description }}
                             </p>
 
                             @if(!empty($safeProperties))
                                 <details class="mt-2">
-                                    <summary class="cursor-pointer text-xs text-[#8d6666]">
+                                    <summary class="cursor-pointer text-xs text-[#044f58]">
                                         مشاهده جزئیات تغییرات
                                     </summary>
 
@@ -600,7 +600,7 @@
                                                     {{ $propertyLabels[$key] ?? $key }}
                                                 </span>
 
-                                                <span class="max-w-[65%] break-words text-left text-[#5F514D]">
+                                                <span class="max-w-[65%] break-words text-left text-[#516462]">
                                                     {{ $formatPropertyValue($value) }}
                                                 </span>
                                             </div>
@@ -615,7 +615,7 @@
 
                             <div>
                                 <p class="text-[11px] text-[#A99D98]">موضوع</p>
-                                <p class="mt-1 text-xs text-[#5F514D]">
+                                <p class="mt-1 text-xs text-[#516462]">
                                     {{ $subjectLabel ?: '—' }}
 
                                     @if($activity->subject_id)
@@ -628,7 +628,7 @@
 
                             <div>
                                 <p class="text-[11px] text-[#A99D98]">نشانی IP</p>
-                                <p class="mt-1 text-xs text-[#5F514D]" dir="ltr">
+                                <p class="mt-1 text-xs text-[#516462]" dir="ltr">
                                     {{ $activity->ip_address ?: '—' }}
                                 </p>
                             </div>
@@ -663,14 +663,14 @@
             {{-- Empty State --}}
             <div class="flex min-h-[300px] flex-col items-center justify-center px-6 py-12 text-center">
 
-                <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F3E9E9] text-[#674040]">
+                <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#053a41]/10 text-[#053a41]">
                     <svg viewBox="0 0 24 24" fill="none" class="h-8 w-8" stroke="currentColor" stroke-width="1.6">
                         <path d="M12 8v4l3 2" stroke-linecap="round" stroke-linejoin="round"/>
                         <circle cx="12" cy="12" r="9"/>
                     </svg>
                 </div>
 
-                <h3 class="mt-5 text-base text-[#362727] kohan-bold">
+                <h3 class="mt-5 text-base text-[#053a41] kohan-bold">
                     فعالیتی پیدا نشد
                 </h3>
 
@@ -681,7 +681,7 @@
                 @if(request()->hasAny(['search', 'user_id', 'action', 'from', 'to']))
                     <a
                         href="{{ route('admin.activity-logs.index') }}"
-                        class="mt-5 inline-flex items-center justify-center rounded-xl bg-[#674040] px-5 py-3 text-sm text-white transition hover:bg-[#8d6666]"
+                        class="mt-5 inline-flex items-center justify-center rounded-xl bg-[#053a41] px-5 py-3 text-sm text-white transition hover:bg-[#044f58]"
                     >
                         پاک کردن فیلترها
                     </a>

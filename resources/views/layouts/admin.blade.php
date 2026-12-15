@@ -10,7 +10,7 @@
     <meta name="description" content="@yield('description', 'پنل مدیریت کهن پلیمر البرز')">
 
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
-    <link rel="icon" type="image/png" href="{{ asset('img/kohan-logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('img/kpa-circle.png') }}">
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
