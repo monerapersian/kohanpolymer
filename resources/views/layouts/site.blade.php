@@ -4,16 +4,51 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#362727">
+    <meta name="theme-color" content="#044f58">
 
-    <title>@yield('title', 'کهن پلیمر البرز | مهندسی آینده در صنعت پلیمر')</title>
+    @php
+        $seoTitle = trim($__env->yieldContent('title'))
+            ?: 'کهن پلیمر البرز | مهندسی آینده در صنعت پلیمر';
 
-    <meta
-        name="description"
-        content="@yield('description', 'کهن پلیمر البرز؛ تولید و عرضه محصولات پلیمری صنعتی با تمرکز بر کیفیت، دوام و عملکرد.')"
-    >
+        $seoDescription = trim($__env->yieldContent('description'))
+            ?: 'کهن پلیمر البرز؛ عرضه محصولات پلیمری صنعتی، نوار نقاله و ورق‌های لاستیکی با تمرکز بر کیفیت، دوام و عملکرد.';
 
-    <meta name="theme-color" content="#ffffff">
+        $seoCanonical = trim($__env->yieldContent('canonical'))
+            ?: url()->current();
+
+        $seoImage = trim($__env->yieldContent('og_image'))
+            ?: asset('img/kpa-circle.png');
+
+        $seoRobots = trim($__env->yieldContent('robots'))
+            ?: 'index,follow';
+
+        $seoImageAlt = trim($__env->yieldContent('og_image_alt'))
+            ?: 'کهن پلیمر البرز';
+    @endphp
+
+    <title>{{ $seoTitle }}</title>
+
+    <meta name="description" content="{{ $seoDescription }}">
+    <meta name="robots" content="{{ $seoRobots }}">
+
+    <link rel="canonical" href="{{ $seoCanonical }}">
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:site_name" content="کهن پلیمر البرز">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:url" content="{{ $seoCanonical }}">
+    <meta property="og:image" content="{{ $seoImage }}">
+    <meta property="og:image:alt" content="{{ $seoImageAlt }}">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+    <meta name="twitter:image" content="{{ $seoImage }}">
+    <meta name="twitter:image:alt" content="{{ $seoImageAlt }}">
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 

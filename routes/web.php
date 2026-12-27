@@ -28,6 +28,23 @@ use App\Http\Controllers\BlogPostController;
 use App\Http\Controllers\PublicBlogPostController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\CaptchaController;
+use App\Http\Controllers\SitemapController;
+
+// Sitemap
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])
+    ->name('sitemap');
+
+// Robots.txt
+Route::get('/robots.txt', function () {
+    $content = "User-agent: *\n";
+    $content .= "Disallow: /admin/\n";
+    $content .= "Disallow: /captcha/\n";
+    $content .= "\n";
+    $content .= "Sitemap: " . rtrim(config('app.url'), '/') . "/sitemap.xml\n";
+
+    return response($content, 200)
+        ->header('Content-Type', 'text/plain; charset=UTF-8');
+})->name('robots');
 
 // Shared Numeric Captcha
 Route::get('/captcha/{purpose}', [CaptchaController::class, 'image'])
