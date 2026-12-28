@@ -311,24 +311,6 @@ class InvoiceController extends Controller
                 ]);
             }
 
-            if ($lockedInvoice->payments()->exists()) {
-                throw ValidationException::withMessages([
-                    'invoice' => 'این سند دارای سابقه پرداخت است و امکان حذف آن وجود ندارد.',
-                ]);
-            }
-
-            if ($lockedInvoice->commissions()->exists()) {
-                throw ValidationException::withMessages([
-                    'invoice' => 'این سند دارای سوابق پورسانت است و امکان حذف آن وجود ندارد.',
-                ]);
-            }
-
-            if ($lockedInvoice->convertedTo()->exists()) {
-                throw ValidationException::withMessages([
-                    'invoice' => 'این سند به سند دیگری تبدیل شده و قابل حذف نیست.',
-                ]);
-            }
-
             $documentType = $lockedInvoice->type === 'invoice'
                 ? 'فاکتور'
                 : 'پیش‌فاکتور';
@@ -349,6 +331,17 @@ class InvoiceController extends Controller
                     'status' => $lockedInvoice->status,
                 ]
             );
+
+            // Keep converted documents intact when the source document is deleted.
+            Invoice::query()
+                ->where('converted_from_id', $lockedInvoice->id)
+                ->update(['converted_from_id' => null]);
+
+            // Remove related records explicitly as well as via database cascades.
+            $lockedInvoice->items()->delete();
+            $lockedInvoice->notes()->delete();
+            $lockedInvoice->payments()->delete();
+            $lockedInvoice->commissions()->delete();
 
             $lockedInvoice->delete();
         }, 5);

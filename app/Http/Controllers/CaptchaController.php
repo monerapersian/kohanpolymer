@@ -28,7 +28,7 @@ class CaptchaController extends Controller
             $x2 = random_int(0, $width);
             $y2 = random_int(0, $height);
 
-            $svg .= '<line x1="' . $x1 . '" y1="' . $y1 . '" x2="' . $x2 . '" y2="' . $y2 . '" stroke="#8d6666" stroke-width="1" opacity="0.35"/>';
+            $svg .= '<line x1="' . $x1 . '" y1="' . $y1 . '" x2="' . $x2 . '" y2="' . $y2 . '" stroke="#1c7c84" stroke-width="1" opacity="0.35"/>';
         }
 
         for ($i = 0; $i < 30; $i++) {
@@ -36,10 +36,10 @@ class CaptchaController extends Controller
             $y = random_int(2, $height - 2);
             $radius = random_int(1, 2);
 
-            $svg .= '<circle cx="' . $x . '" cy="' . $y . '" r="' . $radius . '" fill="#674040" opacity="0.25"/>';
+            $svg .= '<circle cx="' . $x . '" cy="' . $y . '" r="' . $radius . '" fill="#044f58" opacity="0.25"/>';
         }
 
-        $svg .= '<text x="75" y="36" text-anchor="middle" font-family="monospace" font-size="29" font-weight="bold" letter-spacing="7" fill="#362727">';
+        $svg .= '<text x="75" y="36" text-anchor="middle" font-family="monospace" font-size="29" font-weight="bold" letter-spacing="7" fill="#053a41">';
 
         foreach (str_split($code) as $index => $digit) {
             $x = 30 + ($index * 23);

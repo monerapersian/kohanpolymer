@@ -203,7 +203,7 @@
 
                     {{-- Numeric captcha --}}
                     <div class="rounded-xl border border-white/[0.08] bg-[#020c0f]/60 p-4">
-                        <x-numeric-captcha purpose="login" label="کد امنیتی تصویر" />
+                        <x-numeric-captcha purpose="login" label="کد امنیتی تصویر" variant="dark" />
                     </div>
 
                     <label for="remember_me" class="flex w-fit cursor-pointer items-center gap-2.5 py-1">

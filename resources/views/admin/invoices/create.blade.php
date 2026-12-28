@@ -4,6 +4,21 @@
 @php
     $isEditing = isset($invoice);
 
+    $defaultDescription = "تحویل کالا پس از پرداخت مبلغ پیش فاکتور میباشد .\nمحل تحویل کالا درب انبار فروشنده میباشد .";
+
+    $defaultNotes = [
+        'بانک اقتصاد نوین : بنام خانم النـاز نـوری',
+        'شماره کارت : 1818  6832  1211 _ 6274',
+        'شماره حساب : 160280034078981',
+        'شماره شباء : IR960550160280003407898001',
+    ];
+
+    $hasOldInput = session()->hasOldInput();
+
+    $descriptionValue = $hasOldInput
+        ? old('description', '')
+        : ($isEditing ? ($invoice->description ?? '') : $defaultDescription);
+
     $selectedCustomerId = old('customer_id', $invoice->customer_id ?? '');
     $selectedCustomer = $customers->firstWhere('id', $selectedCustomerId);
 
@@ -19,11 +34,16 @@
         ])->values()->all()
         : []);
 
-    $formNotes = old('notes', $isEditing
-        ? $invoice->notes->map(fn ($note) => [
-            'description' => $note->description,
-        ])->values()->all()
-        : []);
+    $formNotes = $hasOldInput
+        ? old('notes', [])
+        : ($isEditing
+            ? $invoice->notes->map(fn ($note) => [
+                'description' => $note->description,
+            ])->values()->all()
+            : array_map(
+                fn ($note) => ['description' => $note],
+                $defaultNotes
+            ));
 @endphp
 
 <div class="space-y-6 pb-24" dir="rtl" id="invoice-form-page">
@@ -226,9 +246,9 @@
                     <textarea
                         id="description"
                         name="description"
-                        rows="2"
+                        rows="3"
                         class="w-full resize-y rounded-xl border border-[#E8E1DE] bg-[#FAF8F7] px-4 py-3 text-sm text-[#020c0f] outline-none transition focus:border-[#053a41]"
-                    >{{ old('description', $invoice->description ?? '') }}</textarea>
+                    >{{ $descriptionValue }}</textarea>
                 </div>
 
             </div>

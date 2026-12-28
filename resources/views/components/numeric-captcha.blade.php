@@ -1,10 +1,24 @@
 @props([
     'purpose',
     'label' => 'کد امنیتی',
+    'variant' => 'light',
 ])
 
+@php
+    $isDark = $variant === 'dark';
+
+    $labelClass = $isDark ? 'text-white/70' : 'text-[#053a41]';
+    $imageClass = $isDark ? 'border-white/10' : 'border-[#b7ced1]';
+    $refreshClass = $isDark
+        ? 'border-white/10 bg-[#020c0f]/60 text-[#4ea0ab] hover:border-[#2a9da6] hover:bg-[#0b2f34] hover:text-[#f67608]'
+        : 'border-[#b7ced1] bg-white text-[#044f58] hover:border-[#044f58] hover:bg-[#F4F0EE]';
+    $inputClass = $isDark
+        ? 'border-white/10 bg-[#020c0f] text-white placeholder:text-white/25 focus:border-[#2a9da6] focus:ring-[#2a9da6]/30'
+        : 'border-[#b7ced1] bg-white text-[#053a41] placeholder:text-[#7a9497] focus:border-[#044f58] focus:ring-[#044f58]/25';
+@endphp
+
 <div class="space-y-2">
-    <label for="captcha-{{ $purpose }}" class="block text-sm font-medium text-[#362727]">
+    <label for="captcha-{{ $purpose }}" class="block text-sm font-medium {{ $labelClass }}">
         {{ $label }}
     </label>
 
@@ -14,13 +28,13 @@
                 id="captcha-image-{{ $purpose }}"
                 src="{{ route('captcha.image', ['purpose' => $purpose]) }}"
                 alt="کد امنیتی"
-                class="h-[52px] w-[150px] rounded-lg border border-[#baadad] bg-[#F4F0EE]"
+                class="h-[52px] w-[150px] rounded-lg border bg-[#F4F0EE] {{ $imageClass }}"
             >
 
             <button
                 type="button"
                 onclick="refreshNumericCaptcha('{{ $purpose }}')"
-                class="group flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-lg border border-[#baadad] bg-white text-[#674040] transition-all duration-200 hover:border-[#674040] hover:bg-[#F4F0EE] active:scale-95"
+                class="group flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-lg border transition-all duration-200 active:scale-95 {{ $refreshClass }}"
                 aria-label="تغییر کد امنیتی"
                 title="تغییر کد امنیتی"
             >
@@ -51,7 +65,7 @@
             maxlength="5"
             required
             placeholder="کد تصویر را وارد کنید"
-            class="min-w-[180px] flex-1 rounded-lg border border-[#baadad] bg-white px-3 py-2 text-sm text-[#362727] outline-none transition focus:border-[#674040] focus:ring-1 focus:ring-[#674040]"
+            class="min-w-[180px] flex-1 rounded-lg border px-3 py-2 text-sm outline-none transition focus:ring-1 {{ $inputClass }}"
         >
     </div>
 

@@ -777,7 +777,7 @@
                 @endif
 
                 {{-- Delete --}}
-                @if($isVoided && $invoice->payments->isEmpty() && $invoice->commissions->isEmpty() && $invoice->convertedTo->isEmpty())
+                @if($isVoided)
                     <form
                         action="{{ route('admin.invoices.destroy', $invoice) }}"
                         method="POST"
